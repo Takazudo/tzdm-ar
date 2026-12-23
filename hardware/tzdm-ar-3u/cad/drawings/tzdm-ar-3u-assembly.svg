@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="683.2" height="1059.2" viewBox="0 0 85.4 132.4">
+<svg xmlns="http://www.w3.org/2000/svg" width="683.2" height="1080" viewBox="0 0 85.4 135">
 <style>text{font:1.8px sans-serif;fill:#111}.note{font-size:1.4px}.ref{font-size:2px;font-weight:bold;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:.35}.small{font-size:1px;stroke-width:.25}rect,circle{fill:none;stroke:#111;stroke-width:.1}.edge{stroke-width:.25}.hidden{stroke-dasharray:.6 .4;stroke:#777}.pad{fill:#fff}.mark{fill:#111}</style>
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <text x="6" y="10">Front</text>
@@ -840,5 +840,6 @@
 <text x="67.4" y="65.445" class="ref">U12</text>
 <text x="6" y="126.8" class="note">tzdm-ar-3u</text>
 <text x="6" y="129.4" class="note">Filled pads: jack tip, pin 1, diode cathode.</text>
-<text x="6" y="132" class="note">Rear parts are seen from the back. The button goes on after the board has been cleaned and before the panel; it must not be washed.</text>
+<text x="6" y="132" class="note">Rear parts are seen from the back. The button goes on after the board has been cleaned.</text>
+<text x="6" y="134.6" class="note">Fit the button before the panel, and do not wash it.</text>
 </svg>
