@@ -1,0 +1,12 @@
+* Data sheet fits, not vendor SPICE models. D_BAT54 and D_SS14_TYP are copied from Takazudo/tzdm-sh@79781c2 hardware/shared/sim/diodes.lib.
+* BAT54S and BAT54A: Nexperia data sheet VF maxima at 25 C (0.24 V at 0.1 mA, 0.32 V at 1 mA, 0.4 V at 10 mA).
+.model D_BAT54 D (IS=1.03e-7 N=1.35 RS=1.5 EG=0.69 XTI=2 CJO=10p M=0.4 TT=5n BV=30 IBV=2u)
+* SS14: Vishay SS12-SS16 data sheet Fig. 3, typical readings.
+.model D_SS14_TYP D (IS=3.1177e-07 N=1.00 RS=0.07 EG=0.69 XTI=2 CJO=200p M=0.5 TT=10n BV=40 IBV=0.2m)
+* Red lamp: 1.9 V at 1 mA and 2.0 V at 20 mA, near the typical curve of the Everlight data sheet; only the load it makes on ENV matters.
+.model D_LAMP D (IS=1e-17 N=2.3 RS=2 CJO=20p)
+* 2N7002: a switch that is on at the 5 V of the logic. Threshold 2.4 V and 2.8 ohm are the data sheet maximum and typical values.
+.model M_2N7002 NMOS (LEVEL=1 VTO=2.4 KP=0.14 LAMBDA=0.01)
+* BCM857BS: read from the typical curves of the data sheet at 25 C. Figure 5 gives 0.577 V at 0.1 mA and 0.637 V at 1 mA, 60 mV per decade: an
+* emission coefficient of 1.0. Figures 6 to 8 give fT and the capacitances. The Early voltage is an assumption. HFE is set by the deck.
+.model Q_BCM857BS PNP (IS=1.7e-14 NF=1 BF={HFE} VAF=50 IKF=0.1 BR=4 RB=50 RE=0.5 RC=1 CJE=12.4p VJE=0.7 MJE=0.36 CJC=6p VJC=0.5 MJC=0.4 TF=0.8n EG=1.11 XTI=3 XTB=1.5)

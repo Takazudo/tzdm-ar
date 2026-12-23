@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tzdm-ar") (type "KiCad") (uri "${KIPRJMOD}/../../shared/lib/tzdm-ar.pretty") (options "") (descr "Shared library"))
+)
