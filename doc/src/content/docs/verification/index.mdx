@@ -72,7 +72,7 @@ What the numbers do not cover:
 | Check | Command | Result |
 | --- | --- | --- |
 | Rebuild, design rules, copper, 7 faults | `hardware/tzdm-ar-3u/test/check.sh`, part of `kicad.sh` | 0 violations, 0 unconnected, 85 separate nets |
-| Fit and placement, 69 faults | `hardware/tzdm-ar-3u/test/offline.sh`, part of `validate.sh` | 81 checks pass |
+| Fit and placement, 69 faults | `hardware/tzdm-ar-3u/test/offline.sh`, part of `validate.sh` | 77 checks pass |
 | Phase margin with the capacitance of the real tracks | `test/stray.py` (ngspice); `--check` confirms that the record belongs to the present tracks | 65.8 degrees at the worst loop, limit 45 |
 
 The 3D model is pinned by its hash, and the parts list is checked against the board and the parts inventory. `node verification/browser.mjs` opens the viewer and the pages in a browser, in desktop and mobile width, light and dark.

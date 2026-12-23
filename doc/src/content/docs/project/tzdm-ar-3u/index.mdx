@@ -10,12 +10,12 @@ Eurorack 3U attack-release envelope. **Physical hold:** nothing is ordered, buil
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 128.50 mm (6HP), drawn 1.6 mm thick |
+| Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 4 layers, 1.6 mm |
 | Parts | 145: seven jacks, two potentiometers, three toggles, a button and two lamps on the front, everything else on the rear |
 | Rows | Jacks 14.20 mm apart, columns 14.60 mm apart, toggles 9.50 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Four M3 holes, Ø3.2 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with two lamps, two potentiometers, three toggles, the button, seven jacks and the power header](/img/tzdm-ar-3u/layout.svg)
 
@@ -29,9 +29,15 @@ Eurorack 3U attack-release envelope. **Physical hold:** nothing is ordered, buil
 | 3 | EOC | | STG |
 | 4 | ENV | | BIP |
 
-The toggle positions assume that the lever points to the contact it closes. The maker's drawing does not say so, and that is a hold. The bare panel names nothing; the later artwork must do that. The board names every panel part and the TIME trimmer on its rear side.
+The toggle positions assume that the lever points to the contact it closes. The maker's drawing does not say so, and that is a hold. The panel names every control and jack; the two lamps stand above RISE and FALL. The board names every panel part and the TIME trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-ar-3u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-ar-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-ar-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-ar/tree/main/hardware/tzdm-ar-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -110,11 +116,11 @@ The panel widths come from [Doepfer's construction details](https://doepfer.de/a
 | Rear parts to pads soldered by hand | 0.355 mm or more, limit 0.35 mm |
 | 100 nF capacitors | 1.8 mm or less from the supply pins, between pad edges |
 | TIME trimmer to the plugged power cable | 32 mm |
-| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Thread in front of the jack nut | 1.4 mm |
 | Thread in front of the toggle nut | 2.0 and 1.6 mm |
 | Toggle thread in its panel hole | 0.285 mm on each side, 0.035 mm left after tolerances |
-| Shaft in front of the panel | 14.4 and 14.0 mm |
-| Pressed button in front of the panel | 2.1 and 1.7 mm, with an assumed travel of 0.3 mm |
+| Shaft in front of the panel | 14.0 mm |
+| Pressed button in front of the panel | 1.7 mm, with an assumed travel of 0.3 mm |
 | Between two toggle levers | 6.96 mm |
 | Lever to a Ø12 mm knob, lever to a Ø8 mm plug | 7.2 and 7.6 mm with the lever at 15 degrees |
 | Ø8 mm plugs | 6.2 mm between plugs, 7.9 mm to the same module next door |
@@ -141,5 +147,5 @@ The checks also reject 76 deliberate faults, such as a toggle that is turned aro
 | Stiffness: the jack and toggle nuts hold the board. The header is 15.8 mm below the last jacks | Plug and unplug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Nut, washer, knob, screw head and plug sizes, lever angle, button travel | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Times, leakage, lamps and noise | Bench tests, see [verification](/docs/verification/) |

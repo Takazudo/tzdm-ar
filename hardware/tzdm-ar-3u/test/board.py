@@ -14,7 +14,7 @@ import tempfile
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 VARIANT = 'tzdm-ar-3u'
-SOURCES = {'layout.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
+SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
            f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch', 'power.kicad_sch', 'logic.kicad_sch', 'speed.kicad_sch', 'envelope.kicad_sch'}
 
 
