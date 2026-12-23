@@ -776,6 +776,24 @@ def other_pair(trim, run):
     return True, {'TIME': round(own, 3), 'left, ms': ms(left), 'middle, ms': ms(middle), 'right, s': round(right, 2)}
 
 
+@gate('converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the knob at 25 C; its range, drift and the times at the CV limits are reported')
+def converter(trim, run):
+    def current(item):
+        knob, cv, celsius = item
+        d = point('vb1 vb2 i_exp iabc', static=ON, knobs={'RISE': knob, 'TIME': trim}, sources={'RISE CV': f'DC {cv}'}, celsius=celsius)
+        return 1e3 * (d['vb1'] - d['vb2']), (d['i_exp'] - d['iabc']) / ohms(find('i_exp', 'iabc'))
+    marks = (FAST, 0.25, 0.5, 0.75, SLOW)
+    cases = [(k, 0, c) for c in (5, 25, 45) for k in marks] + [(FAST, -5, 25), (SLOW, 5, 25)]
+    got = dict(zip(cases, run(current, cases)))
+    (v1, i1), (v2, i2), (v3, i3) = (got[k, 0, 25] for k in marks[1:4])
+    slopes = [(v1 - v2) / math.log10(i1 / i2), (v2 - v3) / math.log10(i2 / i3)]
+    short, long = run(lambda a: stage_guess('RISE', knobs={'RISE': a[0], 'TIME': trim}, sources={'RISE CV': f'DC {a[1]}'}), ((FAST, -5), (SLOW, 5)))
+    return all(58 <= x <= 61 for x in slopes), {
+        'mV for ten times': [round(float(x), 1) for x in slopes], 'current at equal bases, uA': round(1e6 * float(i2 * 10 ** (-v2 / slopes[0])), 1),
+        **{f'current at {c} C, uA': {f'{k:.0%}': float(f'{1e6 * got[k, 0, c][1]:.3g}') for k in marks} for c in (5, 25, 45)},
+        'current at the CV limits, uA': [float(f'{1e6 * got[k][1]:.3g}') for k in cases[-2:]], 'rise at the CV limits, s': [float(f'{x:.3g}') for x in (short, long)]}
+
+
 def build(only: list[str]) -> dict:
     LIBRARIES[:] = models()
     with ThreadPoolExecutor(os.cpu_count() or 2) as pool:

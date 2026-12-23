@@ -17,6 +17,8 @@ Run with KiCad 10.0.9, `/usr/bin/python3` (for `pcbnew`), numpy 2.5.3 and trimes
 
 ## The exponential converter
 
+The [converter page](../../doc/src/content/docs/architecture/exponential-converter.mdx) has its law, limits, drift and the files to copy.
+
 `exponential_converter()` in `gen/spec.py` draws the converter alone: one op amp, a matched PNP pair and four passive parts. Another
 module can copy it. Its base voltages and its load are described there, and its loop, range and spread are in `sim/run.py`.
 

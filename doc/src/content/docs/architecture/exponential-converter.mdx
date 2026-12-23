@@ -1,0 +1,100 @@
+---
+title: "Exponential converter"
+description: "The voltage-to-current cell that sets the times: law, range, limits, trimming, drift, stability, weaknesses and files."
+sidebar_position: 3
+---
+
+This cell turns a small voltage into a current that changes tenfold for every 60 mV. The envelope uses it for its times. tzdm-vcf is planned to start from it.
+
+**It is simulated, not built.** The results belong to the values of this module. Another module has to repeat them for its own.
+
+## One transistor holds the reference, the other delivers the current
+
+```mermaid
+flowchart TB
+  R["620 kΩ to −12 V: 19 µA"] --> H["Collector of transistor 1, held at 0 V"]
+  H --> A["Op amp, 1 nF"]
+  A --> E["2.2 kΩ to both emitters"]
+  B1["VB1, base of transistor 1"] --> T["Matched PNP pair"]
+  B2["VB2, base of transistor 2"] --> T
+  E --> T
+  T --> O["Collector of transistor 2: output current"]
+  O --> L["6.8 kΩ to the LM13700 bias pin"]
+```
+
+The op amp moves the emitters until transistor 1 carries the reference current. Transistor 2 has the same emitter voltage, so its current depends only on the difference of the two bases.
+
+| Property | Value |
+| --- | --- |
+| Law | about 23 µA × 10^((VB1 − VB2) / 59.4 mV) at 25 °C. A higher `VB1` gives more current and a shorter time |
+| Why 23 and not 19 µA | Transistor 2 has 11 V across it, transistor 1 none. The higher voltage adds about 20 %, a constant factor |
+| Range | 5 nA to 1.6 mA in the simulation. The knobs use 46 nA to 0.42 mA |
+| Bases | 0 to about 0.35 V, from a low impedance |
+| Ceiling | 6.8 kΩ in series with the output: 1.74 mA at most on a 12.6 V bus. It protects the LM13700, whose limit is 2 mA |
+| Second limit | 2.2 kΩ at the emitters limits the sum of both currents |
+| Load | The output must stay below about +0.4 V |
+| Slope | 59.3 to 59.4 mV for ten times the current, between 0.5 and 50 µA |
+
+## The input divider sets one octave per volt
+
+In this module the control voltages meet at a summing amplifier (`_speed()` in the circuit source). A diode pair limits its output to 0 to +5 V, and a divider brings it down to the base:
+
+| Step | Factor |
+| --- | --- |
+| CV jack to summing amplifier | −100 / 357 |
+| Summing amplifier to `VB1` | 1 / 15.7 (4.7 kΩ and 10 kΩ over 1 kΩ) |
+| CV jack to `VB1` | −17.8 mV per volt, one octave |
+
+The sign is negative because a higher CV means a longer time. A filter needs the opposite sign.
+
+## The trimmer shifts the whole range
+
+TIME moves `VB2`. This multiplies the current by one factor everywhere and leaves the slope as it is. The travel needed for the spread of the pair, the LM13700, the capacitor and the resistors is 13 to 79 %.
+
+There is no trimmer for the slope. The slope follows the resistors, up to 4 % with 1 % parts.
+
+## Temperature changes the slope
+
+The 59.4 mV grow by 0.34 % per degree. The error is larger the further the current is from the reference:
+
+| Knob | Output current at 5 °C | 25 °C | 45 °C |
+| --- | --- | --- | --- |
+| Left | 500 µA | 421 µA | 360 µA |
+| Middle | 4.3 µA | 4.8 µA | 5.3 µA |
+| Right | 29 nA | 46 nA | 69 nA |
+
+Both transistors are in one package, so their own drift cancels. Keep the pair away from warm parts all the same.
+
+## The loop is stable at every current
+
+With 1 nF from the op amp output to its input and 2.2 kΩ to the emitters, the phase margin is 65 degrees from the smallest to the largest current, with the OPA4197 model of TI. The capacitance of the real tracks is included.
+
+## Weaknesses
+
+- **It is not compensated for temperature.** See above.
+- **The reference current follows the −12 V rail.** 1 % on the rail is 1 % in the current.
+- **The base current flows through the dividers**, about 0.95 kΩ. It shifts the bases by some millivolts at large currents: the output is 5 % below the law at 0.42 mA and 10 % below at 0.75 mA. Above that the 6.8 kΩ limit takes over.
+- **The model of the pair is a fit to its data sheet.** Nexperia's model could not be fetched. With onsemi's model of a similar pair the longest time by knob is 3.4 s instead of 8.5 s. The real part decides on the bench.
+- **Leakage limits the low end.** The converter itself reaches 5 nA in the simulation, but flux residue and the LM13700 add currents of a similar size.
+
+## What is missing for 1 V/oct
+
+An envelope may be off by 10 %, a tuned filter may not: one semitone is 6 % and one cent 0.06 %. For 1 V/oct a module has to add:
+
+1. **Temperature compensation of the slope**, for example a resistor of +3300 ppm/K in thermal contact with the pair, in the place of the lower 1 kΩ of the `VB1` divider. Without it the current shifts by about 4 cents per degree for each octave away from the reference.
+2. **A stable reference current** from a voltage reference instead of the −12 V rail.
+3. **A trimmer for the slope** besides the one for the range, and 0.1 % resistors with low drift in the summing amplifier and the divider.
+4. **A stiffer drive of both bases**, with lower divider resistances or buffers, so that the base current does not bend the law at high currents.
+5. **No diode limit in the used range.** The BAT54S leaks and conducts softly near its ends.
+6. **A tracking simulation in cents** over range and temperature, and a tuning procedure. This project checks only the factor for 1 V, 1.97 to 1.99 instead of 2. That error is 9 to 26 cents per octave.
+
+## Files to copy
+
+| File | What to take |
+| --- | --- |
+| `hardware/shared/gen/spec.py` | `exponential_converter()` for the cell; `_speed()` for the summing amplifier, limits, dividers and trimmer; `PAIR` for the pin map |
+| `hardware/shared/gen/library.py` | Symbol of the pair |
+| `hardware/shared/gen/verify.py` | The converter rules and the faults named "converter" and "pair" in `MUTATIONS` |
+| `hardware/shared/sim/run.py` | The pair model in `deck()`; the gates `converter`, `trim_range`, `cv_law`, `phase_margin`, `bias_current` and `other_pair` |
+| `hardware/tzdm-ar-3u/test/fit.py` | The distance limit between the pair and warm parts |
+| `.claude/skills/component-nexperia-bcm857bs-115/` | Data sheet facts and pin map |

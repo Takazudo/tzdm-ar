@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "aad40da6b9317c8e52aeba4602e494e4d98aa727294cde84b1057ff59d0f1b5a",
+ "circuit_sha256": "bf81d70192656f2ed1aa49914ccf8225170729528ecbbb0bc0c25721ab6e2018",
  "models": [
   {
    "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -308,6 +308,46 @@
     "left, ms": 0.95,
     "middle, ms": 52.349,
     "right, s": 3.38
+   }
+  },
+  "converter": {
+   "limit": "converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the knob at 25 C; its range, drift and the times at the CV limits are reported",
+   "status": "PASS",
+   "found": {
+    "mV for ten times": [
+     59.4,
+     59.3
+    ],
+    "current at equal bases, uA": 22.9,
+    "current at 5 C, uA": {
+     "0%": 499.0,
+     "25%": 50.6,
+     "50%": 4.26,
+     "75%": 0.35,
+     "100%": 0.0294
+    },
+    "current at 25 C, uA": {
+     "0%": 421.0,
+     "25%": 48.3,
+     "50%": 4.79,
+     "75%": 0.466,
+     "100%": 0.0462
+    },
+    "current at 45 C, uA": {
+     "0%": 360.0,
+     "25%": 46.4,
+     "50%": 5.32,
+     "75%": 0.598,
+     "100%": 0.0687
+    },
+    "current at the CV limits, uA": [
+     1630.0,
+     0.00511
+    ],
+    "rise at the CV limits, s": [
+     0.000246,
+     79.5
+    ]
    }
   }
  }

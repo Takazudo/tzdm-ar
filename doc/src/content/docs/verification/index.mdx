@@ -34,6 +34,7 @@ All results are checks on committed files and simulations. There are no bench me
 | EOC pulses for one fall with 2 mV of hum | 1 | 1 |
 | Fastest LOOP | no missed cycle | 194 Hz linear, 181 Hz curved |
 | Phase margin of every loop, 0 to 10 nF at the outputs | 45 degrees or more | 65 degrees |
+| Converter slope at 25 °C | 58 to 61 mV for ten times the current | 59.3 and 59.4 mV |
 | LM13700 bias current on a 12.6 V bus | 1.8 mA or less | 1.74 mA |
 | Power-on, ramps of 1 to 100 ms and interruptions of 5 and 50 ms | EOC and STG below 1 V | 0.4 V in 31 cases |
 | Logic nodes behind diodes, 0 to 50 °C | below the guaranteed threshold | smallest reserve 30 mV |
@@ -73,6 +74,8 @@ What the numbers do not cover:
 | Rebuild, design rules, copper, 7 faults | `hardware/tzdm-ar-3u/test/check.sh`, part of `kicad.sh` | 0 violations, 0 unconnected, 85 separate nets |
 | Fit and placement, 69 faults | `hardware/tzdm-ar-3u/test/offline.sh`, part of `validate.sh` | 81 checks pass |
 | Phase margin with the capacitance of the real tracks | `test/stray.py` (ngspice); `--check` confirms that the record belongs to the present tracks | 65.8 degrees at the worst loop, limit 45 |
+
+The 3D model is pinned by its hash, and the parts list is checked against the board and the parts inventory. `node verification/browser.mjs` opens the viewer and the pages in a browser, in desktop and mobile width, light and dark.
 
 The [board page](/docs/project/tzdm-ar-3u/) has the sizes and the tightest results.
 
