@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" font-family="system-ui, sans-serif" font-size="13">
 <title>Time against knob travel, simulated</title>
-<desc>Simulated, not measured. Circuit dca28be712f52b0dd4974d19ae2037755c56725d80beebc05a0c5f47f2115be1</desc>
+<desc>Simulated, not measured. Circuit aad40da6b9317c8e52aeba4602e494e4d98aa727294cde84b1057ff59d0f1b5a</desc>
 <rect width="680" height="400" rx="6" fill="#ffffff"/>
 <text x="80.0" y="32.0" fill="#1f2328" font-weight="600">Length of a linear rise, 0 V at the CV input</text>
 <line x1="80" x2="640" y1="344.0" y2="344.0" stroke="#d8dee4"/>

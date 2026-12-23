@@ -12,6 +12,14 @@
     {
       "path": "simulation/time-law.svg",
       "reason": "Simulated curve drawn by hardware/shared/sim/plots.py; not a measurement."
+    },
+    {
+      "path": "img/tzdm-ar-3u/layout.svg",
+      "reason": "Parts layout of tzdm-ar-3u: copied from hardware/tzdm-ar-3u/cad/drawings/tzdm-ar-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "viewer/tzdm-ar-3u/tzdm-ar-3u-assembly.glb",
+      "reason": "3D viewer model of tzdm-ar-3u, pinned in circuit/publication/viewers.json and checked by doc/viewer/build.mjs. Project-generated geometry and generic KiCad package models, not vendor CAD."
     }
   ]
 }

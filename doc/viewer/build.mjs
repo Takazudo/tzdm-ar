@@ -93,7 +93,7 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks, pots, toggles, button and lamps', rear: 'Rear parts and power header', hardware: 'Knobs, nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks, potentiometers, toggles, button and lamps', rear: 'Rear parts and power header', hardware: 'Knobs, nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
 const HIDDEN = new Set(['harness']);
 const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
@@ -152,7 +152,7 @@ function page(spec, variant, nodes) {
 <ul class="notes">
 <li>Board and panel come from the KiCad files. Copper under the solder mask is not drawn.</li>
 <li>Jacks, potentiometers and the power header are built from their manufacturer drawings. They are not vendor CAD, and the terminals, knobs, nuts, washers and the power cable use trial sizes.</li>
-<li>The other rear parts are generic KiCad package models. The two trimmers are plain blocks of the largest size.</li>
+<li>The other rear parts are generic KiCad package models. The TIME trimmer is a plain block of the largest size.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>
 <details><summary>Model and source hashes (SHA-256)</summary>

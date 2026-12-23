@@ -2,5 +2,16 @@
   "schema_version": 1,
   "site": "https://tzdm-ar.zudolab.dev",
   "three": "0.180.0",
-  "variants": []
+  "variants": [
+    {
+      "id": "tzdm-ar-3u",
+      "sha256": "624820c3c86aef5222b522cb543707ff9e705f6cfe30d63d901a0231151316d3",
+      "bytes": 4113032,
+      "sources": {
+        "hardware/tzdm-ar-3u/cad/tzdm-ar-3u.kicad_pcb": "1599a29aab45981ad21c2765602c8cd2c85f5dbeb2b4289006075cd8a925b387",
+        "hardware/tzdm-ar-3u/cad/tzdm-ar-3u-panel.kicad_pcb": "7ed2806b64d970f5bbf8a8c78bdc9554ef2f3963d28b8d7b431296d2c57d28ed",
+        "hardware/shared/gen/model_geometry.py": "cbf34ad1f60c7c0cd6ab922bb3c6118ae69bc9c38a2a04a6244f949e36338df8"
+      }
+    }
+  ]
 }
