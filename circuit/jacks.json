@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-ar",
+  "jacks": {
+    "SIG": {"direction": "in", "kinds": ["gate"], "ohm": 70000.0, "safe_v": [-12, 12], "high_v": 2.0, "low_v": 1.2, "sheet": "", "settings": {}},
+    "RISE CV": {"direction": "in", "kinds": ["cv"], "ohm": 350000.0, "safe_v": [-12, 12], "sheet": "", "settings": {}},
+    "FALL CV": {"direction": "in", "kinds": ["cv"], "ohm": 350000.0, "safe_v": [-12, 12], "sheet": "", "settings": {}},
+    "ENV": {"direction": "out", "kinds": ["cv"], "ohm": 1000, "volts": [-0.1, 8.45], "sheet": "", "settings": {}},
+    "BIP": {"direction": "out", "kinds": ["cv"], "ohm": 1000, "volts": [-5.3, 5.3], "sheet": "", "settings": {}},
+    "EOC": {"direction": "out", "kinds": ["gate"], "ohm": 1000, "volts": [-0.1, 5.3], "high_v": 4.7, "low_v": 0.1, "sheet": "", "settings": {}},
+    "STG": {"direction": "out", "kinds": ["gate"], "ohm": 1000, "volts": [-0.1, 5.3], "high_v": 4.7, "low_v": 0.1, "sheet": "", "settings": {}}
+  }
+}
