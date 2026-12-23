@@ -1,0 +1,45 @@
+---
+title: "Truth table"
+description: "What the envelope does in every mode, state and event."
+sidebar_position: 2
+---
+
+## The owner confirmed this behaviour
+
+It comes from the [owner's decision](https://github.com/Takazudo/zudo-osc-hole-field/issues/31#issuecomment-6736413844) in the original project. The gate is SIG or the button. Pressing the button while SIG is high is not a new edge.
+
+| Mode | State | Gate rises | Gate falls | No edge |
+| --- | --- | --- | --- | --- |
+| ASR | Idle | Rise | – | Stays idle |
+| ASR | Rise | Goes on | Fall at once | At the top, hold while the gate is high |
+| ASR | Hold | – | Fall | Holds |
+| ASR | Fall | Rise from the present level | Goes on | Ends at the bottom |
+| AR | Idle | Rise | – | Stays idle |
+| AR | Rise | Goes on | Goes on | At the top, fall |
+| AR | Fall | Rise from the present level | Goes on | Ends at the bottom |
+| LOOP | Idle | Rise | – | Rise when the EOC pulse has ended |
+| LOOP | Rise | Goes on | Goes on | At the top, fall |
+| LOOP | Fall | Rise from the present level | Goes on | At the bottom, idle |
+
+Changing MODE keeps the present level:
+
+- Leaving ASR while it holds starts the fall.
+- Entering ASR with a low gate during a rise starts the fall.
+- Entering LOOP from idle starts a rise.
+
+| Output | |
+| --- | --- |
+| EOC | One pulse when a fall reaches the bottom. None for an interrupted fall |
+| STG | High during the part selected by STAGE, low while holding and idle |
+| Lamps | Follow the envelope during their own part, dark while holding and idle |
+| After power-on | Idle, ENV near 0 V, EOC and STG low for about 40 ms. Then LOOP starts, and a gate that is already high counts as one edge |
+
+## Special cases of this circuit
+
+- **A gate edge right at the top is ignored.** In AR and LOOP the fall begins at the top. Until the level has dropped by about 20 mV, a new edge changes nothing.
+- **Exact ties are open.** When an edge and the end of a part come within the same microsecond, either may win. The module never gets stuck.
+- **A gap in the gate shorter than about 20 µs** in ASR can start the fall without a new rise.
+- **A new cycle that ends during the EOC pulse** of the last one gives only one pulse.
+- **ASR with a very short gate** gives an EOC pulse if the gate ends before the level has left the bottom.
+
+`hardware/shared/sim/logic.py` holds this table as a state machine and compares it with the gates of the netlist. See [verification](/docs/verification/).

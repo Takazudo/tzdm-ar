@@ -1,0 +1,41 @@
+---
+title: "Decisions"
+description: "Accepted choices for the envelope and their reasons."
+sidebar_position: 1
+---
+
+## What stayed and what changed from the original draft
+
+The original is one of the envelopes of the paused zudo-osc-hole-field project. It was never built.
+
+| Decision | Reason |
+| --- | --- |
+| Same behaviour as the original | The owner confirmed its truth table |
+| One flip-flop and four logic chips instead of 28 chips with a clock | It fits on one small board, and there is no clock to miss a short trigger |
+| A speed-limited follower instead of an integrator with clamps | It settles at the top and at the bottom by itself |
+| One exponential converter, switched between RISE and FALL | Both parts get the same law, and one trimmer sets both |
+| LOOP waits for the end of the EOC pulse | Part of the confirmed behaviour. It limits LOOP to about 190 Hz |
+| EOC from the true output of the CD74HC221 | The original draft had the true and inverted outputs swapped |
+| TIME trimmer is optional | It only shifts both ranges together. Without it the times are off by a factor of up to about three |
+
+## Values that the simulation changed
+
+| Part | First value | Now | Reason |
+| --- | --- | --- | --- |
+| Feedback divider of the follower | 20 kΩ / 10 kΩ | 10 kΩ / 4.99 kΩ | Both LM13700 inputs must see the same 3.3 kΩ, or the input current shifts the peak |
+| Top comparator | 7.9 V | 7.8 V | Keeps 61 mV between the peak and the threshold in the worst case |
+| Pull-up of the clear input | 4.7 kΩ | 2.2 kΩ | The edge must be fast enough for the flip-flop |
+| TIME trimmer | 28 kΩ and 100 kΩ | 30 kΩ and 62 kΩ | Has to cover the spread of the LM13700 and of the transistor pair |
+| Envelope amplifier and curve inverter | no capacitor | 22 pF | Phase margin was 42 and 13 degrees, now 76 and 71 |
+| Output resistors | 0.25 W | 0.5 W | 12 V forced on ENV at its peak makes 0.4 W |
+| STG at power-on | not masked | held low for 40 ms | It gave a short pulse |
+
+## Form
+
+| Decision | Reason |
+| --- | --- |
+| 3U, 6HP, one board | The width that takes two columns of jacks, and three toggles side by side |
+| Shrouded power header | The board has room, and a shroud stops a shifted cable |
+| Lamps only for RISE and FALL | They show what the module does; an input lamp would not add much |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |

@@ -1,0 +1,48 @@
+---
+title: "Attack-release envelope"
+description: "Attack-release envelope for Eurorack 3U, 6HP. Digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) attack-release envelope. A gate or a button starts a voltage that rises to 8 V and falls back to 0 V. RISE and FALL set how long each part takes, by knob and by voltage.
+
+**The circuit is designed and simulated.** The board is not laid out yet. Nothing is ordered, built or measured.
+
+## Three modes
+
+| MODE | What a gate does |
+| --- | --- |
+| ASR | Rises, holds the top while the gate is high, then falls |
+| AR | One full rise and fall for each gate, however long the gate is |
+| LOOP | Repeats by itself. A gate during the fall starts the next rise early |
+
+The [truth table](/docs/architecture/truth-table/) has every case.
+
+## Panel
+
+| Part | Function |
+| --- | --- |
+| RISE, FALL | Length of each part. Clockwise is longer |
+| RISE CV, FALL CV | +1 V makes that part twice as long, −1 V half as long |
+| MODE | ASR, AR, LOOP |
+| SHAPE | Curved or linear |
+| STAGE | Which part the STG output shows, RISE or FALL |
+| SIG, TRIG | Gate input and push button. Either one is the gate |
+| ENV | The envelope, 0 to 8 V |
+| BIP | The same envelope from −5 to +5 V |
+| EOC | A pulse of about 3.3 ms when a fall is complete |
+| STG | High (+5 V) during the selected part |
+| Two lamps | Follow the strength of the envelope, one during the rise and one during the fall |
+
+| | |
+| --- | --- |
+| Format | Eurorack 3U, 6HP, one board |
+| Shortest rise or fall | About 0.9 ms linear, 1.1 ms curved (simulated) |
+| Longest rise or fall by knob | About 8 s linear, 10 s curved (simulated); 6 to 16 s over part tolerances |
+| Fastest LOOP | About 190 Hz (simulated) |
+| Trimmer on the rear | TIME, optional |
+| Power | 10-pin shrouded header, ±12 V |
+
+## Made from an earlier draft
+
+The envelope comes from the paused [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field) instrument, which was never built. The behaviour is the same, the circuit is new. The [decisions](/docs/decisions/) page says what changed. [Next actions](/docs/project/next-actions/) lists what holds a prototype order.

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-sn74hc132pwr",
+      "record_id": "rec-sn74hc132pwr",
+      "symbol": "SN74HC132",
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1A",
+          "footprint_pad": "1",
+          "function": "Schmitt input",
+          "net": "U7: GATE, U8: ASR, U9: UP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "1B",
+          "footprint_pad": "2",
+          "function": "Schmitt input",
+          "net": "U7: READY, U8: ASR, U9: TOP_N"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "1Y",
+          "footprint_pad": "3",
+          "function": "output",
+          "net": "U7: GATE_N, U8: ASR_N, U9: RISE_N"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "2A",
+          "footprint_pad": "4",
+          "function": "Schmitt input",
+          "net": "U7: GATE_D, U8: LOOP, U9: UP_N"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "2B",
+          "footprint_pad": "5",
+          "function": "Schmitt input",
+          "net": "U7: GATE_D, U8: IDLE_D, U9: BOT_N"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "2Y",
+          "footprint_pad": "6",
+          "function": "output",
+          "net": "U7: CLK, U8: PRE_N, U9: FALL_N"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "GND",
+          "footprint_pad": "7",
+          "function": "ground",
+          "net": "U7/U8/U9: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "3Y",
+          "footprint_pad": "8",
+          "function": "output",
+          "net": "U7: REL_N, U8: TOP_N, U9: STG"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "3A",
+          "footprint_pad": "9",
+          "function": "Schmitt input",
+          "net": "U7: ASR, U8: TOP, U9: STAGE_N"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "3B",
+          "footprint_pad": "10",
+          "function": "Schmitt input",
+          "net": "U7: GATE_N, U8: TOP, U9: STAGE_N"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "4Y",
+          "footprint_pad": "11",
+          "function": "output",
+          "net": "U7: PEAK_N, U8: BOT_N, U9: no connection"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "4A",
+          "footprint_pad": "12",
+          "function": "Schmitt input",
+          "net": "U7: TOP, U8: BOT, U9: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "4B",
+          "footprint_pad": "13",
+          "function": "Schmitt input",
+          "net": "U7: ASR_N, U8: BOT, U9: GND"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "VCC",
+          "footprint_pad": "14",
+          "function": "positive supply",
+          "net": "U7/U8/U9: +5V"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

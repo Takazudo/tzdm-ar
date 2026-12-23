@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-nexperia-2n7002-215",
+      "record_id": "rec-nexperia-2n7002-215",
+      "symbol": "2N7002",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "G",
+          "footprint_pad": "1",
+          "function": "gate",
+          "net": "Q2: RISE_N, Q3: FALL_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "S",
+          "footprint_pad": "2",
+          "function": "source",
+          "net": "Q2/Q3: GND"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "D",
+          "footprint_pad": "3",
+          "function": "drain",
+          "net": "Q2: RISE_L, Q3: FALL_L"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

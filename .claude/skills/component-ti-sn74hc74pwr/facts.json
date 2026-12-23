@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-sn74hc74pwr-manufacturer",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "src-sn74hc74pwr-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-orderable-identity",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "SN74HC74PWR",
+        "package": "TSSOP (PW) 14",
+        "packing": "2000, large tape and reel"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock. Rated -40 to 85 C.",
+      "locator": "Package option addendum table row SN74HC74PWR",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-pinout",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "1CLR 1; 1D 2; 1CLK 3; 1PRE 4; 1Q 5; 1Q inverted 6; GND 7; 2Q inverted 8; 2Q 9; 2PRE 10; 2CLK 11; 2D 12; 2CLR 13; VCC 14",
+      "unit": "NONE",
+      "conditions": "PW package, top view. CLR and PRE are active low.",
+      "locator": "src-sn74hc74pwr-ds: section 5 Pin Configuration and Functions, physical PDF index 2, printed 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-absolute-maximum",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCC_min_V": -0.5,
+        "VCC_max_V": 7,
+        "IIK_mA": 20,
+        "IOK_mA": 20,
+        "IO_mA": 25
+      },
+      "unit": "V / mA",
+      "conditions": "Stress rating, not an operating condition.",
+      "locator": "src-sn74hc74pwr-ds: section 6.1 Absolute Maximum Ratings table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-operating",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VCC_min_V": 2,
+        "VCC_max_V": 6,
+        "input_transition_max_ns": 500
+      },
+      "unit": "V / ns",
+      "conditions": "The transition limit is the one at VCC 4.5 V. It is the reason for the 2.2 k pull-up at the clear input.",
+      "locator": "src-sn74hc74pwr-ds: section 6.3 Recommended Operating Conditions table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-input-levels",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VIH_min_V": 3.15,
+        "VIL_max_V": 1.35
+      },
+      "unit": "V",
+      "conditions": "VCC 4.5 V.",
+      "locator": "src-sn74hc74pwr-ds: section 6.3 Recommended Operating Conditions table, VIH and VIL rows, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-output-levels",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VOH_min_V": 3.84,
+        "VOL_max_V": 0.33
+      },
+      "unit": "V",
+      "conditions": "VCC 4.5 V, 4 mA, -40 to 85 C; 4.4 V and 0.1 V at 20 uA.",
+      "locator": "src-sn74hc74pwr-ds: section 6.5 Electrical Characteristics table, VOH and VOL rows, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-timing",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "clear_or_preset_to_Q_max_ns": 58,
+        "clock_to_Q_max_ns": 44,
+        "clear_pulse_min_ns": 25,
+        "clear_inactive_before_clock_min_ns": 6
+      },
+      "unit": "ns",
+      "conditions": "VCC 4.5 V, -40 to 85 C. The clock delay of about 10 us covers the time between clear and clock.",
+      "locator": "src-sn74hc74pwr-ds: section 6.7 Timing Requirements and section 6.9 Switching Characteristics tables, physical PDF index 5 and 6, printed 6 and 7",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-quiescent",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 40,
+      "unit": "uA",
+      "conditions": "Maximum at VCC 6 V, -40 to 85 C, inputs at a rail.",
+      "locator": "src-sn74hc74pwr-ds: section 6.5 Electrical Characteristics table, ICC row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-lcsc-identity",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C6761",
+        "manufacturer": "Texas Instruments",
+        "mpn": "SN74HC74PWR",
+        "variant": "listed model SN74HC74PWR, brand Texas Instruments, package TSSOP-14; JLCPCB library Extended; stock 5278 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C6761",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-application",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-project",
+      "class": "PROJECT_STATE",
+      "value": "One half is the state of the envelope, up or down. The other half is tied off. Placed as U10.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-procurement",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C6761: 1 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc74pwr-mechanical-fit",
+      "record_id": "rec-sn74hc74pwr",
+      "source_id": "src-sn74hc74pwr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

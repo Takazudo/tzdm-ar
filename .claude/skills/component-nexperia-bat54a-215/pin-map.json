@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bat54a-215",
+      "record_id": "rec-bat54a-215",
+      "symbol": "BAT54A",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K1",
+          "footprint_pad": "1",
+          "function": "cathode",
+          "net": "D12: GATE_P, D14: REL_N, D15/D81/D82: READY, D16: EOC_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "K2",
+          "footprint_pad": "2",
+          "function": "cathode",
+          "net": "D12: GATE_P, D14: PEAK_N, D15/D81/D82: no connection, D16: READY"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "A",
+          "footprint_pad": "3",
+          "function": "common anode",
+          "net": "D12: BTN, D14/D15: CLR_N, D16: IDLE_D, D81: EOC_P, D82: STG_P"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

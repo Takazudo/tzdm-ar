@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-rt0603brd072k8l-exact-orderable-identity",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-manufacturer",
+        "fact-rt0603brd072k8l-orderable-identity",
+        "fact-rt0603brd072k8l-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd072k8l-package-and-land",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd072k8l-electrical-limits",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-ratings",
+        "fact-rt0603brd072k8l-tolerance-tcr",
+        "fact-rt0603brd072k8l-stability",
+        "fact-rt0603brd072k8l-resistance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd072k8l-project-operating-point",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd072k8l-procurement",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd072k8l-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd072k8l-mechanical-fit",
+      "record_id": "rec-rt0603brd072k8l",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-rt0603brd072k8l-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd072k8l-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-exact-orderable-identity",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-manufacturer",
+        "fact-rt0603brd074k99l-orderable-identity",
+        "fact-rt0603brd074k99l-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-package-and-land",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-electrical-limits",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-ratings",
+        "fact-rt0603brd074k99l-tolerance-tcr",
+        "fact-rt0603brd074k99l-stability",
+        "fact-rt0603brd074k99l-resistance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-project-operating-point",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-procurement",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd074k99l-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd074k99l-mechanical-fit",
+      "record_id": "rec-rt0603brd074k99l",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-rt0603brd074k99l-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd074k99l-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-exact-orderable-identity",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-manufacturer",
+        "fact-rt0603brd076k2l-orderable-identity",
+        "fact-rt0603brd076k2l-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-package-and-land",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-electrical-limits",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-ratings",
+        "fact-rt0603brd076k2l-tolerance-tcr",
+        "fact-rt0603brd076k2l-stability",
+        "fact-rt0603brd076k2l-resistance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-project-operating-point",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-procurement",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd076k2l-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd076k2l-mechanical-fit",
+      "record_id": "rec-rt0603brd076k2l",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-rt0603brd076k2l-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd076k2l-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-exact-orderable-identity",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-manufacturer",
+        "fact-rt0603brd077k15l-orderable-identity",
+        "fact-rt0603brd077k15l-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-package-and-land",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-electrical-limits",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-ratings",
+        "fact-rt0603brd077k15l-tolerance-tcr",
+        "fact-rt0603brd077k15l-stability",
+        "fact-rt0603brd077k15l-resistance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-project-operating-point",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-procurement",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd077k15l-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd077k15l-mechanical-fit",
+      "record_id": "rec-rt0603brd077k15l",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-rt0603brd077k15l-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd077k15l-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-exact-orderable-identity",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "exact orderable identity",
+      "status": "COVERED",
+      "reason": "The manufacturer document and the listing name the exact orderable.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-manufacturer",
+        "fact-rt0603brd0710kl-orderable-identity",
+        "fact-rt0603brd0710kl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-package-and-land",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "package and land",
+      "status": "COVERED",
+      "reason": "The outline rests on the manufacturer document; the project land is compared with it.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-electrical-limits",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "electrical limits",
+      "status": "COVERED",
+      "reason": "The limits used in the circuit review are retained from the manufacturer document.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-ratings",
+        "fact-rt0603brd0710kl-tolerance-tcr",
+        "fact-rt0603brd0710kl-stability",
+        "fact-rt0603brd0710kl-resistance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-project-operating-point",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-procurement",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd0710kl-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-rt0603brd0710kl-mechanical-fit",
+      "record_id": "rec-rt0603brd0710kl",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-rt0603brd0710kl-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-rt0603brd0710kl-mechanical-fit"
+      ]
+    }
+  ]
+}

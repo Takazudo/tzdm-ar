@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" font-family="system-ui, sans-serif" font-size="13">
+<title>Time against knob travel, simulated</title>
+<desc>Simulated, not measured. Circuit dca28be712f52b0dd4974d19ae2037755c56725d80beebc05a0c5f47f2115be1</desc>
+<rect width="680" height="400" rx="6" fill="#ffffff"/>
+<text x="80.0" y="32.0" fill="#1f2328" font-weight="600">Length of a linear rise, 0 V at the CV input</text>
+<line x1="80" x2="640" y1="344.0" y2="344.0" stroke="#d8dee4"/>
+<text x="72.0" y="348.0" fill="#59636e" text-anchor="end">0.1 ms</text>
+<line x1="80" x2="640" y1="294.0" y2="294.0" stroke="#d8dee4"/>
+<text x="72.0" y="298.0" fill="#59636e" text-anchor="end">1 ms</text>
+<line x1="80" x2="640" y1="244.0" y2="244.0" stroke="#d8dee4"/>
+<text x="72.0" y="248.0" fill="#59636e" text-anchor="end">10 ms</text>
+<line x1="80" x2="640" y1="194.0" y2="194.0" stroke="#d8dee4"/>
+<text x="72.0" y="198.0" fill="#59636e" text-anchor="end">100 ms</text>
+<line x1="80" x2="640" y1="144.0" y2="144.0" stroke="#d8dee4"/>
+<text x="72.0" y="148.0" fill="#59636e" text-anchor="end">1 s</text>
+<line x1="80" x2="640" y1="94.0" y2="94.0" stroke="#d8dee4"/>
+<text x="72.0" y="98.0" fill="#59636e" text-anchor="end">10 s</text>
+<line x1="80" x2="640" y1="44.0" y2="44.0" stroke="#d8dee4"/>
+<text x="72.0" y="48.0" fill="#59636e" text-anchor="end">100 s</text>
+<line x1="80.0" x2="80.0" y1="44" y2="344" stroke="#d8dee4"/>
+<text x="80.0" y="362.0" fill="#59636e" text-anchor="middle">0 %</text>
+<line x1="220.0" x2="220.0" y1="44" y2="344" stroke="#d8dee4"/>
+<text x="220.0" y="362.0" fill="#59636e" text-anchor="middle">25 %</text>
+<line x1="360.0" x2="360.0" y1="44" y2="344" stroke="#d8dee4"/>
+<text x="360.0" y="362.0" fill="#59636e" text-anchor="middle">50 %</text>
+<line x1="500.0" x2="500.0" y1="44" y2="344" stroke="#d8dee4"/>
+<text x="500.0" y="362.0" fill="#59636e" text-anchor="middle">75 %</text>
+<line x1="640.0" x2="640.0" y1="44" y2="344" stroke="#d8dee4"/>
+<text x="640.0" y="362.0" fill="#59636e" text-anchor="middle">100 %</text>
+<polyline points="80.0,295.1 108.0,287.6 136.0,277.9 164.0,268.0 192.0,258.1 220.0,248.1 248.0,238.1 276.0,228.0 304.0,218.0 332.0,208.0 360.0,197.9 388.0,187.9 416.0,177.8 444.0,167.7 472.0,157.5 500.0,147.3 528.0,137.0 556.0,126.7 584.0,116.2 612.0,105.7 640.0,97.1" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<text x="360.0" y="384.0" fill="#59636e" text-anchor="middle">RISE knob, share of its travel</text>
+</svg>

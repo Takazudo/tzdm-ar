@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-sn74hc132pwr-diode-levels",
+      "record_ids": [
+        "rec-sn74hc132pwr"
+      ],
+      "fact_ids": [
+        "fact-sn74hc132pwr-thresholds"
+      ],
+      "conditions": "The low level behind a Schottky diode against the lowest negative threshold, 0 to 50 C, is calculated in hardware/shared/sim/results.json.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

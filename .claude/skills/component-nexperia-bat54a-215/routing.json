@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-bat54a-215",
+      "record_id": "rec-bat54a-215",
+      "aliases": {
+        "mpn": [
+          "BAT54A,215"
+        ],
+        "lcsc": [
+          "C130910"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "common-anode Schottky pair"
+        ]
+      },
+      "positive": [
+        "check BAT54A,215 pinout",
+        "common-anode Schottky pair BAT54A,215",
+        "audit C130910"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-toggle-2ms1t1b1m2qes-5",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "aliases": {
+        "mpn": [
+          "2MS1T1B1M2QES-5"
+        ],
+        "lcsc": [
+          "C908280"
+        ],
+        "manufacturer": [
+          "Dailywell"
+        ],
+        "function": [
+          "two-position panel toggle"
+        ]
+      },
+      "positive": [
+        "check 2MS1T1B1M2QES-5 pinout",
+        "two-position panel toggle 2MS1T1B1M2QES-5",
+        "audit C908280"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-toggle-2ms3t1b1m2qes",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "aliases": {
+        "mpn": [
+          "2MS3T1B1M2QES"
+        ],
+        "lcsc": [],
+        "manufacturer": [
+          "Dailywell"
+        ],
+        "function": [
+          "three-position panel toggle"
+        ]
+      },
+      "positive": [
+        "check 2MS3T1B1M2QES pinout",
+        "three-position panel toggle 2MS3T1B1M2QES"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

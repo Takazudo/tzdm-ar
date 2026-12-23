@@ -1,0 +1,314 @@
+{
+ "circuit_sha256": "dca28be712f52b0dd4974d19ae2037755c56725d80beebc05a0c5f47f2115be1",
+ "models": [
+  {
+   "part": "OPA4197IPWR (the model covers OPAx197)",
+   "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+   "url": "https://www.ti.com/lit/zip/SBOMA34",
+   "sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5"
+  },
+  {
+   "part": "LM13700MX/NOPB",
+   "title": "National Semiconductor LM13700 model, copy in Takazudo/zudo-osc-hole-field",
+   "url": "https://raw.githubusercontent.com/Takazudo/zudo-osc-hole-field/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/design/spec/modules/spice/filter-model/LM13700.MOD",
+   "sha256": "666df501773da5e65f7fd3b3c806b2c1ae7770784685dd8191a9df33b382f390"
+  },
+  {
+   "part": "BC857BDW1T1, a PNP pair of the same type family, for comparison with BCM857BS,115",
+   "title": "onsemi BC857BDW1T1 model, 21 February 2001",
+   "url": "https://www.onsemi.com/download/models/lib/bc857bdw1t1.lib",
+   "sha256": "d60c9b26f80dfca65e5925ff6fba7f1fe89c62f34a46258e1acd6f1bcb911cbb"
+  }
+ ],
+ "conditions": "Digital simulation with typical models; nothing was measured. The op amps are a simple 10 MHz model except in the phase margin gate. The logic is XSPICE with data sheet levels. The diodes and the PNP pair are fits to the data sheets.",
+ "gates": {
+  "shortest": {
+   "limit": "1.2 ms or less for both stages, linear and curved, with TIME trimmed for a rise of 0.95 ms",
+   "status": "PASS",
+   "found": {
+    "linear": {
+     "rise, ms": 0.922,
+     "fall, ms": 0.918
+    },
+    "curved": {
+     "rise, ms": 1.096,
+     "fall, ms": 1.131
+    }
+   }
+  },
+  "longest": {
+   "limit": "5 to 20 s at the right end of the knob over part tolerances, TIME trimmed at the left end; the drift from 5 to 45 C is reported",
+   "status": "PASS",
+   "found": {
+    "linear, s": [
+     8.46,
+     8.39
+    ],
+    "curved, s": [
+     10.36,
+     10.79
+    ],
+    "over tolerances, s": [
+     5.57,
+     16.25
+    ],
+    "length against 25 C": {
+     "left, 5 C": 0.84,
+     "left, 45 C": 1.17,
+     "middle, 5 C": 1.12,
+     "middle, 45 C": 0.9,
+     "right, 5 C": 1.57,
+     "right, 45 C": 0.67
+    }
+   }
+  },
+  "cv_law": {
+   "limit": "+1 V changes the time by 1.9 to 2.1 times with the knob at 25, 50 and 75 %",
+   "status": "PASS",
+   "found": {
+    "25%": [
+     1.975,
+     1.973
+    ],
+    "50%": [
+     1.988,
+     1.988
+    ],
+    "75%": [
+     1.992,
+     1.99
+    ]
+   }
+  },
+  "equal_stages": {
+   "limit": "RISE and FALL within 10 % at equal settings with typical parts; the 1 % resistor corners are reported",
+   "status": "PASS",
+   "found": {
+    "fall / rise": {
+     "0%": 0.995,
+     "25%": 0.993,
+     "50%": 0.991,
+     "75%": 0.993,
+     "100%": 0.992
+    },
+    "all 1 % corners together, factor": 1.08
+   }
+  },
+  "curve_length": {
+   "limit": "curved and linear durations within 40 %",
+   "status": "PASS",
+   "found": {
+    "0%": [
+     1.188,
+     1.232
+    ],
+    "50%": [
+     1.224,
+     1.283
+    ],
+    "100%": [
+     1.224,
+     1.285
+    ]
+   }
+  },
+  "trim_range": {
+   "limit": "TIME reaches 0.95 ms inside 3 to 97 % of its travel over the LM13700 output current, the transistor matching, the capacitor, hFE and the resistors",
+   "status": "PASS",
+   "found": {
+    "typical": 0.48,
+    "travel": [
+     0.126,
+     0.789
+    ],
+    "resistors as base voltage, mV": 13.3
+   }
+  },
+  "thresholds": {
+   "limit": "30 mV or more at ENV between the resting level and the comparator, over resistors, offsets, bias currents and the logic level",
+   "status": "PASS",
+   "found": {
+    "peak typical, V": 8.014,
+    "peak worst, V": 7.909,
+    "TOP rising worst, V": 7.847,
+    "margin at TOP, mV": 61,
+    "idle worst, mV": 19,
+    "BOT falling worst, mV": 89,
+    "margin at BOT, mV": 70,
+    "contours with the offset limit, s": [
+     0.0009,
+     0.0009,
+     0.0009,
+     0.0009,
+     8.4992,
+     8.4045,
+     8.4408,
+     8.4041
+    ]
+   }
+  },
+  "headroom": {
+   "limit": "peak reached at 11.4 V bus and +5 V at its upper limit of 5.25 V, inside the guaranteed LM13700 output range",
+   "status": "PASS",
+   "found": {
+    "VCC, V": 11.04,
+    "capacitor, V": 4.224,
+    "ENV, V": 8.448,
+    "room, V": 6.82,
+    "room the data sheet needs, V": 3.0
+   }
+  },
+  "sustain": {
+   "limit": "8.0 V within 1 % of 1.6 x +5 V while ASR holds, typical parts",
+   "status": "PASS",
+   "found": {
+    "ENV, V": 8.015
+   }
+  },
+  "leakage": {
+   "limit": "the longest contour completes with the typical leakage; the longest stage that completes at the data sheet limit is reported",
+   "status": "PASS",
+   "found": {
+    "typical 0.2 nA, s": [
+     8.5,
+     8.36
+    ],
+    "shift of the held level, mV": -0.67,
+    "leakage that the longest setting tolerates, nA": 30,
+    "data sheet limit 100 nA: right-most knob that completes": "85%, 2.2 s without leakage"
+   }
+  },
+  "eoc_width": {
+   "limit": "EOC between 2 and 5 ms over tolerances",
+   "status": "PASS",
+   "found": {
+    "nominal, ms": 3.29,
+    "range, ms": [
+     2.546,
+     4.359
+    ]
+   }
+  },
+  "eoc_count": {
+   "limit": "one EOC pulse for every completed fall, also with 2 mV of interference at 50 Hz on the envelope at the longest fall",
+   "status": "PASS",
+   "found": {
+    "EOC pulses": 1,
+    "falls": 1
+   }
+  },
+  "fastest_loop": {
+   "limit": "the fastest LOOP repeats without a missed cycle, one EOC pulse for each; the frequency is reported",
+   "status": "PASS",
+   "found": {
+    "linear": {
+     "Hz": 194.2,
+     "cycles": 21,
+     "EOC pulses": 21
+    },
+    "curved": {
+     "Hz": 180.7,
+     "cycles": 19,
+     "EOC pulses": 19
+    }
+   }
+  },
+  "phase_margin": {
+   "limit": "45 degrees or more in every loop; the op amp under test uses the TI model",
+   "status": "PASS",
+   "found": {
+    "RISE summing amplifier": 72.0,
+    "FALL summing amplifier": 72.6,
+    "curve inverter": 70.9,
+    "BIP amplifier": 73.0,
+    "converter, smallest current": 65.2,
+    "converter, right": 65.1,
+    "converter, middle": 65.1,
+    "converter, left": 65.3,
+    "converter, largest current": 65.3,
+    "follower, largest current": 89.3,
+    "follower, middle": 90.0,
+    "ENV, 0 nF": 76.2,
+    "ENV, 0.1 nF": 79.6,
+    "ENV, 1 nF": 80.0,
+    "ENV, 10 nF": 80.0,
+    "BIP, 0 nF": 73.0,
+    "BIP, 0.1 nF": 78.1,
+    "BIP, 1 nF": 78.1,
+    "BIP, 10 nF": 78.1,
+    "EOC, 0 nF": 66.6,
+    "EOC, 0.1 nF": 69.7,
+    "EOC, 1 nF": 69.9,
+    "EOC, 10 nF": 69.9,
+    "STG, 0 nF": 66.6,
+    "STG, 0.1 nF": 69.7,
+    "STG, 1 nF": 69.9,
+    "STG, 10 nF": 69.9
+   }
+  },
+  "bias_current": {
+   "limit": "1.8 mA or less into the LM13700 bias pin with any input on a 12.6 V bus",
+   "status": "PASS",
+   "found": {
+    "largest, mA": 1.74
+   }
+  },
+  "power_up": {
+   "limit": "EOC and STG stay below 1 V until READY, and one trigger afterwards gives one full contour; supply ramps of 1 to 100 ms and interruptions of 5 and 50 ms",
+   "status": "PASS",
+   "found": {
+    "cases": 31,
+    "wrong": [],
+    "largest voltage at EOC or STG before READY, V": 0.4
+   }
+  },
+  "diode_levels": {
+   "limit": "diode-AND nodes stay below the guaranteed low threshold from 0 to 50 C, +5 V at 5.25 V",
+   "status": "PASS",
+   "found": {
+    "clear by a gate": [
+     0.71,
+     1.35
+    ],
+    "clear by READY": [
+     0.93,
+     1.35
+    ],
+    "restart by EOC": [
+     0.65,
+     0.9
+    ],
+    "restart by READY": [
+     0.87,
+     0.9
+    ],
+    "READY sinks, mA": 3.6
+   }
+  },
+  "faults": {
+   "limit": "outputs shorted, and 12 V of either sign on every jack with the module off and on: every part inside its ratings",
+   "status": "PASS",
+   "found": {
+    "shorted output, mA": 8.0,
+    "12 V into an output, mA": 20.0,
+    "output resistor, mW": 402,
+    "input current, uA": 118,
+    "comparator input, V": [
+     -0.25,
+     10.89
+    ],
+    "LM13700 differential input, V": 0.21
+   }
+  },
+  "other_pair": {
+   "limit": "reported: the same times with the model of another maker for the PNP pair",
+   "status": "PASS",
+   "found": {
+    "TIME": 0.306,
+    "left, ms": 0.95,
+    "middle, ms": 52.349,
+    "right, s": 3.38
+   }
+  }
+ }
+}

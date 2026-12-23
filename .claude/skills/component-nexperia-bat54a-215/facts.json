@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-bat54a-215-manufacturer",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Title block, PDF index 0",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-exact-identity",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "BAT54A in SOT23. The packing suffix \",215\" is named by the listing, not by this data sheet.",
+      "unit": "NONE",
+      "conditions": "Ordering table. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 3 Ordering information, PDF index 1",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-pinout",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 cathode of diode 1; 2 cathode of diode 2; 3 common anode",
+      "unit": "NONE",
+      "conditions": "SOT23. BAT54S and BAT54C have other pin maps in the same package. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 2 Pinning information, PDF index 1, printed 2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-limits",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VR_V": 30,
+        "IF_mA": 200,
+        "Ptot_mW": 250
+      },
+      "unit": "V / mA / mW",
+      "conditions": "Tamb 25 C, one diode loaded. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 5 Limiting values, PDF index 2, printed 3",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-forward-voltage",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "max_mV_0.1mA": 240,
+        "max_mV_1mA": 320,
+        "max_mV_10mA": 400
+      },
+      "unit": "mV",
+      "conditions": "Tamb 25 C, pulsed. The level budget in hardware/shared/sim/run.py adds the temperature. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 7 Characteristics, VF rows, PDF index 3, printed 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-reverse",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "IR_max_uA_25V": 2,
+        "Cd_max_pF_1V": 10
+      },
+      "unit": "uA / pF",
+      "conditions": "Tamb 25 C. LCSC copy of the Nexperia data sheet; not read on a Nexperia host.",
+      "locator": "Table 7 Characteristics, IR and Cd rows, PDF index 3, printed 4",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-lcsc-identity",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C130910",
+        "manufacturer": "Nexperia",
+        "mpn": "BAT54A,215",
+        "variant": "listed model BAT54A,215, brand Nexperia, package SOT-23; JLCPCB library Extended; stock 144544 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C130910",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-application",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Pulls logic nodes low from two outputs, and lifts the gate input when the button is pressed. Placed as D12, D14, D15, D16, D81, D82.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-procurement",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C130910: 6 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-bat54a-215-mechanical-fit",
+      "record_id": "rec-bat54a-215",
+      "source_id": "src-bat54a-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

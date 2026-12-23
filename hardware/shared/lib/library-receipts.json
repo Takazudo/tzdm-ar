@@ -1,0 +1,358 @@
+{
+  "sources": {
+    "osc": {
+      "repository": "https://github.com/Takazudo/tzdm-osc",
+      "commit": "87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e"
+    },
+    "sh": {
+      "repository": "https://github.com/Takazudo/tzdm-sh",
+      "commit": "79781c23db9d405501b81880876ecd2f0b8c37b0"
+    },
+    "mix5": {
+      "repository": "https://github.com/Takazudo/tzdm-mix5",
+      "commit": "aa8e61a5211c5c0986691e627845dd5e6c908db0"
+    }
+  },
+  "files": {
+    "packages/C_0603_1608Metric.glb": {
+      "sha256": "b852295fdefc4da028a65ed4570998840bf578b30525cccfd62b0ebcb8a328f3",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/C_0603_1608Metric.glb",
+      "source_sha256": "b852295fdefc4da028a65ed4570998840bf578b30525cccfd62b0ebcb8a328f3",
+      "change": "none",
+      "fidelity": "family: generic 0603 chip capacitor; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "step_sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1"
+    },
+    "packages/C_1206_3216Metric.glb": {
+      "sha256": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/C_1206_3216Metric.glb",
+      "source_sha256": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5",
+      "change": "none",
+      "fidelity": "family: generic 1206 chip capacitor; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+      "step_sha256": "11e948c72c90e2b6322436b72745f40ff4e8ba0da64fb2a0df943dfa61e89c1a"
+    },
+    "packages/D_SMA.glb": {
+      "sha256": "67b2000f0fbd0ffc7217a43f51ad83152bfdac9ee95137006bff90478dcf60bb",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/D_SMA.glb",
+      "source_sha256": "67b2000f0fbd0ffc7217a43f51ad83152bfdac9ee95137006bff90478dcf60bb",
+      "change": "none",
+      "fidelity": "family: generic SMA (DO-214AC); display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Diode_SMD.3dshapes/D_SMA.step",
+      "step_sha256": "1cfddd4e3b1bf22b8fc6ee3258c2aade882ed7b85b528e23b9db42437775a1db"
+    },
+    "packages/R_0603_1608Metric.glb": {
+      "sha256": "8d107196c7111f7cbd65935c4a4a8c992717ffc1c6f21dd305d11694a753d621",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/R_0603_1608Metric.glb",
+      "source_sha256": "8d107196c7111f7cbd65935c4a4a8c992717ffc1c6f21dd305d11694a753d621",
+      "change": "none",
+      "fidelity": "family: generic 0603 chip resistor; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "step_sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861"
+    },
+    "packages/R_1206_3216Metric.glb": {
+      "sha256": "1d6ba00dd80642db9e087f24434883ba6f5ab2f7366adf6d1fd4b03de510bf14",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/R_1206_3216Metric.glb",
+      "source_sha256": "1d6ba00dd80642db9e087f24434883ba6f5ab2f7366adf6d1fd4b03de510bf14",
+      "change": "none",
+      "fidelity": "family: generic 1206 chip resistor; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+      "step_sha256": "f5d1ea5c47935091292bd1c6c698e0df88d3d4bbf92bf66b4c97e49df5be9ebc"
+    },
+    "packages/SOIC-16_3.9x9.9mm_P1.27mm.glb": {
+      "sha256": "a43c407bd353a773d7153a3b67fd58db31d41a080a84b99ac24b453f158dee04",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/SOIC-16_3.9x9.9mm_P1.27mm.glb",
+      "source_sha256": "a43c407bd353a773d7153a3b67fd58db31d41a080a84b99ac24b453f158dee04",
+      "change": "none",
+      "fidelity": "family: generic SOIC-16; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.step",
+      "step_sha256": "d5eeddb4c0b304dc61950919b126fc61d7586abd5f16ab71a2a79759ec6498bf"
+    },
+    "packages/SOIC-8_3.9x4.9mm_P1.27mm.glb": {
+      "sha256": "0bee70fd12737ece0ed543a817543e5d4b3f3ba33f526936273b11140d8c78f5",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+      "source_sha256": "0bee70fd12737ece0ed543a817543e5d4b3f3ba33f526936273b11140d8c78f5",
+      "change": "none",
+      "fidelity": "family: generic SOIC-8; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step",
+      "step_sha256": "07f46cff378d30e6c27dfd5a03092c795323f86d91c71fc7e743f4f418dc553a"
+    },
+    "packages/SOT-23.glb": {
+      "sha256": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/SOT-23.glb",
+      "source_sha256": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b",
+      "change": "none",
+      "fidelity": "family: generic SOT-23-3; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "step_sha256": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0"
+    },
+    "packages/SOT-363_SC-70-6.glb": {
+      "sha256": "1a919546a175ed91249f21f6b8ba6c4744f9b0b0da9330d24515a15191dd4812",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/SOT-363_SC-70-6.glb",
+      "source_sha256": "1a919546a175ed91249f21f6b8ba6c4744f9b0b0da9330d24515a15191dd4812",
+      "change": "none",
+      "fidelity": "family: generic SOT-363; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step",
+      "step_sha256": "045cc95e18ee7a13d1623c3ce6604fc833049bdb4f952f68c26e3c5767d122e4"
+    },
+    "packages/TSSOP-14_4.4x5mm_P0.65mm.glb": {
+      "sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/TSSOP-14_4.4x5mm_P0.65mm.glb",
+      "source_sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
+      "change": "none",
+      "fidelity": "family: generic TSSOP-14 (PW); display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/TSSOP-14_4.4x5mm_P0.65mm.step",
+      "step_sha256": "19b9b2166b135541d1becff84430790f016da306c8a8b90f925b2e66d0bbaee5"
+    },
+    "packages/TSSOP-16_4.4x5mm_P0.65mm.glb": {
+      "sha256": "92c3cf83b94a12816512b8983db02f2c263dfdc15b87c9f4d4ffcc436fd048fe",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/TSSOP-16_4.4x5mm_P0.65mm.glb",
+      "source_sha256": "92c3cf83b94a12816512b8983db02f2c263dfdc15b87c9f4d4ffcc436fd048fe",
+      "change": "none",
+      "fidelity": "family: generic TSSOP-16; display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/TSSOP-16_4.4x5mm_P0.65mm.step",
+      "step_sha256": "6ad5e98224d02a427d9a6b929a28dbc158b9925fba5adec12db05079f1016948"
+    },
+    "packages/TSSOP-8_4.4x3mm_P0.65mm.glb": {
+      "sha256": "977c79050b04da48a995c8e4760ebede853d3ca8a7db4c689d34b56da4202cdb",
+      "repository": "osc",
+      "from": "hardware/shared/lib/packages/TSSOP-8_4.4x3mm_P0.65mm.glb",
+      "source_sha256": "977c79050b04da48a995c8e4760ebede853d3ca8a7db4c689d34b56da4202cdb",
+      "change": "none",
+      "fidelity": "family: generic TSSOP-8 (PW); display only, not proven for the fitted part",
+      "licence": "KiCad libraries licence: https://www.kicad.org/libraries/license/",
+      "step": "kicad-packages3D 10.0.9 Package_SO.3dshapes/TSSOP-8_4.4x3mm_P0.65mm.step",
+      "step_sha256": "2299fb3b85d686800712b24f5411cd4896ad7de29f3aab656d6dc1006211629b"
+    },
+    "tzdm-ar.3dshapes/IC_SOIC-16_3.9x9.9.wrl": {
+      "sha256": "d486f0aca58d01d382495a6c9bd403e6470df79d84f59c180ea18010e8784c9c",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_SOIC-16_3.9x9.9.wrl",
+      "source_sha256": "d486f0aca58d01d382495a6c9bd403e6470df79d84f59c180ea18010e8784c9c",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IC_SOIC-8_3.9x4.9.wrl": {
+      "sha256": "657b1cd3a59d79393bb371ad26d538e99f8cfd4fe2a9c28e8114eaea7dfd6547",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_SOIC-8_3.9x4.9.wrl",
+      "source_sha256": "657b1cd3a59d79393bb371ad26d538e99f8cfd4fe2a9c28e8114eaea7dfd6547",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IC_SOT-23.wrl": {
+      "sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_SOT-23.wrl",
+      "source_sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IC_SOT-363_SC-70-6.wrl": {
+      "sha256": "7874d2fe7c54a83fec433683ad5b1718482fc6640b54e2b1d0cd775eece47c4f",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_SOT-363_SC-70-6.wrl",
+      "source_sha256": "7874d2fe7c54a83fec433683ad5b1718482fc6640b54e2b1d0cd775eece47c4f",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IC_TSSOP-14_4.4x5.0.wrl": {
+      "sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_TSSOP-14_4.4x5.0.wrl",
+      "source_sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IC_TSSOP-16_4.4x5.0.wrl": {
+      "sha256": "dac91472f7dfe969cd28ec89ebcbf62a62f4f176fdc5e68d133a20b247915a2c",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.3dshapes/IC_TSSOP-16_4.4x5.0.wrl",
+      "source_sha256": "dac91472f7dfe969cd28ec89ebcbf62a62f4f176fdc5e68d133a20b247915a2c",
+      "change": "none"
+    },
+    "tzdm-ar.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": {
+      "sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
+      "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": {
+      "sha256": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/PTV09A-4020F.wrl": {
+      "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/SW_CK_PTS645_SMTR92.wrl": {
+      "sha256": "f7edc066af701b74ab906bd911bd361f20451224e3f1ad76908af0ca98f809a1",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/Toggle_Dailywell_2MS_T1B1M2.wrl": {
+      "sha256": "5a2c16832da750e41618701cce50710a8d07fc29e2f2c7cb275ec8c7c4e2c40e",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.kicad_sym": {
+      "sha256": "062fd2d5198a6b15782ea906896fca05e4ea06524f2651dea522fb3c3a90f991",
+      "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
+      "source_sha256": {
+        "osc: hardware/shared/lib/tzdm-osc.kicad_sym": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
+        "sh: hardware/shared/lib/tzdm-sh.kicad_sym": "6db3c3c368a6fa82fadd01c039036bde582f11f003cf29d2203f58e552d12257",
+        "mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4"
+      }
+    },
+    "tzdm-ar.pretty/C_0603_1608Metric.kicad_mod": {
+      "sha256": "df808e66eb4b67c93215edf87335f68a95d1e00471bf0668d635bb3b9ecfdaf2",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/C_0603_1608Metric.kicad_mod",
+      "source_sha256": "df808e66eb4b67c93215edf87335f68a95d1e00471bf0668d635bb3b9ecfdaf2",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/C_1206_3216Metric.kicad_mod": {
+      "sha256": "a62bd54aa2e8f3d6e69124422e8c3bfe983290e024b5f8138277eb45700c2f38",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/C_1206_3216Metric.kicad_mod",
+      "source_sha256": "a62bd54aa2e8f3d6e69124422e8c3bfe983290e024b5f8138277eb45700c2f38",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/D_SMA.kicad_mod": {
+      "sha256": "e38127b390506ddb3100d421258126fb2d9695c9b04b113fb991391159f6094c",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/D_SMA.kicad_mod",
+      "source_sha256": "e38127b390506ddb3100d421258126fb2d9695c9b04b113fb991391159f6094c",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": {
+      "sha256": "87d88db27505bb003d956cd5c9fb248df5f5554f0cdafc43631034a7a268246a",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod",
+      "source_sha256": "31e89293955a79d2f8daed87bd4b6e3bc1f880f8b85807124df7347990efe405",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
+      "sha256": "b6de67800e677d17c1f0a63c3c8b0f44d6b3eae3a50948d284567896eeb8caa3",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
+      "source_sha256": "c1be6dbc50b93a563e72c93702b9e8fa9f8c4e79a4a4127b004f21c2d41262fd",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": {
+      "sha256": "5a12b4ed65b8e9b97907db433c74496359dd0bb331b6cc832f7515022a8d06d1",
+      "repository": "mix5",
+      "from": "hardware/shared/lib/tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod",
+      "source_sha256": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/PTV09A-4020F.kicad_mod": {
+      "sha256": "db2bc45d0d2cb204b265feadcc0cd36cf5c668c21ba3a8a79a2e403546712c78",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod",
+      "source_sha256": "50674de18085dba78db9d35450f99fb521e3fe0c113d9f4338761a069675b8f1",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/Potentiometer_Bourns_TC33X_Vertical.kicad_mod": {
+      "sha256": "f21f7dc38797a77839ca9a8af5f79774ea724cb1996e8e8ac8d0007831e3d851",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/Potentiometer_Bourns_TC33X_Vertical.kicad_mod",
+      "source_sha256": "f21f7dc38797a77839ca9a8af5f79774ea724cb1996e8e8ac8d0007831e3d851",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/R_0603_1608Metric.kicad_mod": {
+      "sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/R_0603_1608Metric.kicad_mod",
+      "source_sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/R_1206_3216Metric.kicad_mod": {
+      "sha256": "7e267afc6b70b443c753d339f7d743ad09084ab8f34c7890f081a7aa076bc830",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/R_1206_3216Metric.kicad_mod",
+      "source_sha256": "7e267afc6b70b443c753d339f7d743ad09084ab8f34c7890f081a7aa076bc830",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod": {
+      "sha256": "b63d65d837871fe3fca91b9d3328257337dc5ced988d3dafc7e1be77aef98f04",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "20da4ec2f85458b93b318b44c6a1560c6c0ca503c2c0c6d2db0a69e10d14cf70",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod": {
+      "sha256": "3521efaab9eebcdf19ac6f2ae284174b5af2ba3811f24c562fbc5220dc3d7875",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "ffa03cbba4deb8991e32331720eee5bdc0f02560918685ffc8e2779e59ba7cf7",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/SOT-23.kicad_mod": {
+      "sha256": "9ae1a7fd6bf89585f4b32fbd788c1434cc62a786ba29a597b46add688d85f405",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/SOT-23.kicad_mod",
+      "source_sha256": "5c50dcd28e0b0edb897c0a51c52baebad94478e8aba827bf6e32d2df11aa2148",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/SOT-363_SC-70-6.kicad_mod": {
+      "sha256": "b0776937e4298c1c987dc8c01dd1cfdef2a9e92d8eb32b0b6b3394fd729759bf",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/SOT-363_SC-70-6.kicad_mod",
+      "source_sha256": "69b1864f2a90d78a91757eada5d954be487ef2b54abf4aeac84d18952dd716c5",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/SW_CK_PTS645_SMTR92.kicad_mod": {
+      "sha256": "506554016f188792ed851f203335095e3092e8b3014dd1cc014970f2691fb7a4",
+      "repository": "sh",
+      "from": "hardware/shared/lib/tzdm-sh.pretty/SW_CK_PTS645_SMTR92.kicad_mod",
+      "source_sha256": "42f2108e976e66b4c59d1d183aa688eefc1dc0b3484b788101396babe419b609",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {
+      "sha256": "99a5858c7793d5f883b817b0032554b484545af394eb310876597a3def8fe713",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "source_sha256": "fac055d85650e936cf2cd8de292ad5da7e240d2bed9b15006e7e13d040f13944",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod": {
+      "sha256": "8adcba9ef710dfb2be0951b2fcc89bf7c7cca3db4eb88bcc9391f388571b6daa",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+      "source_sha256": "f3129d4b0ede085282cdfc6f9df61db5483b35626ef6d85ccb218ee8f2873ece",
+      "change": "library name only"
+    },
+    "tzdm-ar.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod": {
+      "sha256": "032e7054e68c287eebe73c4f7e4f6a88703581f8dfa49948cd9ba268cc4e0d5f",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "source_sha256": "032e7054e68c287eebe73c4f7e4f6a88703581f8dfa49948cd9ba268cc4e0d5f",
+      "change": "none"
+    },
+    "tzdm-ar.pretty/Toggle_Dailywell_2MS_T1B1M2.kicad_mod": {
+      "sha256": "f44445b66744d02fa8e7d7e5e3105f5f8cdd6599c57663cdf3efc9a22f37f001",
+      "repository": "osc",
+      "from": "hardware/shared/lib/tzdm-osc.pretty/Toggle_Dailywell_2MS_T1B1M2.kicad_mod",
+      "source_sha256": "332945081d8442984943d8d1a571d33de1ede29e1a311b1026792c4233e7b44b",
+      "change": "library name only"
+    }
+  }
+}

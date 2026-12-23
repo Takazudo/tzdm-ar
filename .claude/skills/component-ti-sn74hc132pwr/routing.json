@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-sn74hc132pwr",
+      "record_id": "rec-sn74hc132pwr",
+      "aliases": {
+        "mpn": [
+          "SN74HC132PWR"
+        ],
+        "lcsc": [
+          "C132995"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "quad Schmitt NAND gate"
+        ]
+      },
+      "positive": [
+        "check SN74HC132PWR pinout",
+        "quad Schmitt NAND gate SN74HC132PWR",
+        "audit C132995"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

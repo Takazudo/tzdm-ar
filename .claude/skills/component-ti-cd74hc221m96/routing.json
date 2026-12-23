@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-cd74hc221m96",
+      "record_id": "rec-cd74hc221m96",
+      "aliases": {
+        "mpn": [
+          "CD74HC221M96"
+        ],
+        "lcsc": [
+          "C133954"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "end-of-cycle one-shot"
+        ]
+      },
+      "positive": [
+        "check CD74HC221M96 pinout",
+        "end-of-cycle one-shot CD74HC221M96",
+        "audit C133954"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

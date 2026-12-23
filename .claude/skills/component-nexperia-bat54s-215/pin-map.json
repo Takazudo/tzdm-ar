@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-bat54s-215",
+      "record_id": "rec-bat54s-215",
+      "symbol": "BAT54S",
+      "footprint": "SOT-23",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "A1",
+          "footprint_pad": "1",
+          "function": "anode of diode 1",
+          "net": "D11/D51: GND, D13: POR"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "K2",
+          "footprint_pad": "2",
+          "function": "cathode of diode 2",
+          "net": "D11: VCC, D13/D51: +5V"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "K1/A2",
+          "footprint_pad": "3",
+          "function": "cathode of diode 1 and anode of diode 2",
+          "net": "D11: GATE_P, D13: +5V, D51: V_LIM"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

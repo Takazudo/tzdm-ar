@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-sn74hc132pwr-manufacturer",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "Texas Instruments",
+      "unit": "NONE",
+      "conditions": "Manufacturer of the exact orderable.",
+      "locator": "src-sn74hc132pwr-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-orderable-identity",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "SN74HC132PWR",
+        "package": "TSSOP (PW) 14",
+        "packing": "2000, large tape and reel"
+      },
+      "unit": "NONE",
+      "conditions": "Exact orderable row; not stock. Rated -40 to 85 C.",
+      "locator": "Package option addendum table row SN74HC132PWR",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-pinout",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "PROJECT_STATE",
+      "value": "1A 1; 1B 2; 1Y 3; 2A 4; 2B 5; 2Y 6; GND 7; 3Y 8; 3A 9; 3B 10; 4Y 11; 4A 12; 4B 13; VCC 14",
+      "unit": "NONE",
+      "conditions": "PW package, top view. The outputs of gates 3 and 4 are pins 8 and 11.",
+      "locator": "src-sn74hc132pwr-ds: section 5 Pin Configuration and Functions, physical PDF index 2, printed 3",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-absolute-maximum",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VCC_min_V": -0.5,
+        "VCC_max_V": 7,
+        "IIK_mA": 20,
+        "IOK_mA": 20,
+        "IO_mA": 25
+      },
+      "unit": "V / mA",
+      "conditions": "Stress rating, not an operating condition.",
+      "locator": "src-sn74hc132pwr-ds: section 6.1 Absolute Maximum Ratings table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-operating",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "VCC_min_V": 2,
+        "VCC_max_V": 6
+      },
+      "unit": "V",
+      "conditions": "Inputs between 0 V and VCC.",
+      "locator": "src-sn74hc132pwr-ds: section 6.3 Recommended Operating Conditions table, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-thresholds",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VT_plus_V": "1.55 to 3.15",
+        "VT_minus_V": "0.9 to 2.45",
+        "hysteresis_V": "0.4 to 2.1"
+      },
+      "unit": "V",
+      "conditions": "VCC 4.5 V, -40 to 85 C. The diode-AND nodes must stay below the lowest VT-, which is 1.0 V at 5 V.",
+      "locator": "src-sn74hc132pwr-ds: section 6.5 Electrical Characteristics table, VT+, VT- and hysteresis rows, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-output-levels",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VOH_min_V": 3.84,
+        "VOL_max_V": 0.33
+      },
+      "unit": "V",
+      "conditions": "VCC 4.5 V, 4 mA, -40 to 85 C; 4.4 V and 0.1 V at 20 uA.",
+      "locator": "src-sn74hc132pwr-ds: section 6.5 Electrical Characteristics table, VOH and VOL rows, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-propagation-delay",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "typ_ns": 18,
+        "max_ns": 31
+      },
+      "unit": "ns",
+      "conditions": "VCC 4.5 V, 50 pF; typical at 25 C, maximum from -40 to 85 C. The truth-table check uses 2 to 37 ns.",
+      "locator": "src-sn74hc132pwr-ds: section 6.7 Switching Characteristics table, tpd row, physical PDF index 5, printed 6",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-quiescent",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 20,
+      "unit": "uA",
+      "conditions": "Maximum at VCC 6 V, -40 to 85 C, inputs at a rail.",
+      "locator": "src-sn74hc132pwr-ds: section 6.5 Electrical Characteristics table, ICC row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-lcsc-identity",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C132995",
+        "manufacturer": "Texas Instruments",
+        "mpn": "SN74HC132PWR",
+        "variant": "listed model SN74HC132PWR, brand Texas Instruments, package TSSOP-14; JLCPCB library Extended; stock 3715 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C132995",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-application",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-project",
+      "class": "PROJECT_STATE",
+      "value": "Eleven gates of the state logic; one gate is unused. Placed as U7, U8, U9.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-procurement",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C132995: 3 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-sn74hc132pwr-mechanical-fit",
+      "record_id": "rec-sn74hc132pwr",
+      "source_id": "src-sn74hc132pwr-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

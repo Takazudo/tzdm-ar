@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-2n7002-215",
+  "records": [
+    {
+      "record_id": "rec-nexperia-2n7002-215",
+      "line_id": "line-nexperia-2n7002-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "2N7002,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C65189",
+      "package": "SOT23",
+      "source_ids": [
+        "src-nexperia-2n7002-215-ds",
+        "src-nexperia-2n7002-215-jlcpcb",
+        "src-nexperia-2n7002-215-project"
+      ],
+      "fact_ids": [
+        "fact-nexperia-2n7002-215-manufacturer",
+        "fact-nexperia-2n7002-215-type-identity",
+        "fact-nexperia-2n7002-215-opn-suffix",
+        "fact-nexperia-2n7002-215-pinout",
+        "fact-nexperia-2n7002-215-limits",
+        "fact-nexperia-2n7002-215-threshold",
+        "fact-nexperia-2n7002-215-on-resistance",
+        "fact-nexperia-2n7002-215-lcsc-identity",
+        "fact-nexperia-2n7002-215-application",
+        "fact-nexperia-2n7002-215-procurement",
+        "fact-nexperia-2n7002-215-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-nexperia-2n7002-215-off-state"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

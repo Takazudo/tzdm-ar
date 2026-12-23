@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-lm13700mx-nopb-leakage",
+      "record_ids": [
+        "rec-lm13700mx-nopb"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-output"
+      ],
+      "conditions": "Leakage at the timing capacitor competes with the 40 nA of the longest stage. Simulated in hardware/shared/sim/results.json; it depends on a clean board.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-lm13700mx-nopb-drift",
+      "record_ids": [
+        "rec-lm13700mx-nopb"
+      ],
+      "fact_ids": [
+        "fact-lm13700mx-nopb-transconductance"
+      ],
+      "conditions": "The times follow the temperature: about 0.67 to 1.57 of the length at 25 C for the longest setting between 45 and 5 C, by simulation.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

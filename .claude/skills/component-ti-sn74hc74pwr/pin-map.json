@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-sn74hc74pwr",
+      "record_id": "rec-sn74hc74pwr",
+      "symbol": "SN74HC74",
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1CLR inverted",
+          "footprint_pad": "1",
+          "function": "active-low clear",
+          "net": "U10: CLR_N"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "1D",
+          "footprint_pad": "2",
+          "function": "data",
+          "net": "U10: +5V"
+        },
+        {
+          "symbol_pin": "3",
+          "name": "1CLK",
+          "footprint_pad": "3",
+          "function": "rising-edge clock",
+          "net": "U10: CLK"
+        },
+        {
+          "symbol_pin": "4",
+          "name": "1PRE inverted",
+          "footprint_pad": "4",
+          "function": "active-low preset",
+          "net": "U10: PRE_N"
+        },
+        {
+          "symbol_pin": "5",
+          "name": "1Q",
+          "footprint_pad": "5",
+          "function": "output",
+          "net": "U10: UP"
+        },
+        {
+          "symbol_pin": "6",
+          "name": "1Q inverted",
+          "footprint_pad": "6",
+          "function": "inverted output",
+          "net": "U10: UP_N"
+        },
+        {
+          "symbol_pin": "7",
+          "name": "GND",
+          "footprint_pad": "7",
+          "function": "ground",
+          "net": "U10: GND"
+        },
+        {
+          "symbol_pin": "8",
+          "name": "2Q inverted",
+          "footprint_pad": "8",
+          "function": "inverted output",
+          "net": "U10: no connection"
+        },
+        {
+          "symbol_pin": "9",
+          "name": "2Q",
+          "footprint_pad": "9",
+          "function": "output",
+          "net": "U10: no connection"
+        },
+        {
+          "symbol_pin": "10",
+          "name": "2PRE inverted",
+          "footprint_pad": "10",
+          "function": "active-low preset",
+          "net": "U10: +5V"
+        },
+        {
+          "symbol_pin": "11",
+          "name": "2CLK",
+          "footprint_pad": "11",
+          "function": "rising-edge clock",
+          "net": "U10: GND"
+        },
+        {
+          "symbol_pin": "12",
+          "name": "2D",
+          "footprint_pad": "12",
+          "function": "data",
+          "net": "U10: GND"
+        },
+        {
+          "symbol_pin": "13",
+          "name": "2CLR inverted",
+          "footprint_pad": "13",
+          "function": "active-low clear",
+          "net": "U10: +5V"
+        },
+        {
+          "symbol_pin": "14",
+          "name": "VCC",
+          "footprint_pad": "14",
+          "function": "positive supply",
+          "net": "U10: +5V"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"
+    }
+  ]
+}

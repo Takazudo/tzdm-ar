@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill": "component-nexperia-bat54a-215",
+  "records": [
+    {
+      "record_id": "rec-bat54a-215",
+      "line_id": "line-bat54a-215",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "BAT54A,215",
+      "manufacturer": "Nexperia",
+      "lcsc": "C130910",
+      "package": "SOT23",
+      "source_ids": [
+        "src-bat54a-215-ds",
+        "src-bat54a-215-primary-unavailable",
+        "src-bat54a-215-jlcpcb",
+        "src-bat54a-215-project"
+      ],
+      "fact_ids": [
+        "fact-bat54a-215-manufacturer",
+        "fact-bat54a-215-exact-identity",
+        "fact-bat54a-215-pinout",
+        "fact-bat54a-215-limits",
+        "fact-bat54a-215-forward-voltage",
+        "fact-bat54a-215-reverse",
+        "fact-bat54a-215-lcsc-identity",
+        "fact-bat54a-215-application",
+        "fact-bat54a-215-procurement",
+        "fact-bat54a-215-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-bat54a-215-levels"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}
