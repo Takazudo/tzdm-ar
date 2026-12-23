@@ -6,7 +6,7 @@ Attack-release envelope for Takazudo Modular (tzdm): Eurorack 3U, 6HP, one board
 
 The circuit and the board are designed and pass their digital checks. Nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewer](https://tzdm-ar.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Board](hardware/tzdm-ar-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md), with the exponential converter that other modules can copy
 - [Workflow](circuit/WORKFLOW.md)
