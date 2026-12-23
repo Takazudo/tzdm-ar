@@ -66,10 +66,20 @@ What the numbers do not cover:
 
 `bash verification/validate.sh` checks the logic, the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
+## The board passes its checks
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild, design rules, copper, 7 faults | `hardware/tzdm-ar-3u/test/check.sh`, part of `kicad.sh` | 0 violations, 0 unconnected, 85 separate nets |
+| Fit and placement, 69 faults | `hardware/tzdm-ar-3u/test/offline.sh`, part of `validate.sh` | 81 checks pass |
+| Phase margin with the capacitance of the real tracks | `test/stray.py` (ngspice); `--check` confirms that the record belongs to the present tracks | 65.8 degrees at the worst loop, limit 45 |
+
+The [board page](/docs/project/tzdm-ar-3u/) has the sizes and the tightest results.
+
 ## Physical checks: NOT RUN
 
 | Check | Reason |
 | --- | --- |
 | Times, levels, lamps, supply current, brownout | No board exists |
 | Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Board, panel, knob and power cable fit | The board is not laid out yet |
+| Board, panel, knob, toggle, button and power cable fit | No board or panel exists; the checks above are calculations from drawings |

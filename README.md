@@ -2,9 +2,10 @@
 
 Attack-release envelope for Takazudo Modular (tzdm): Eurorack 3U, 6HP, one board. Three modes (ASR, AR, LOOP), voltage control of RISE and FALL, linear or curved shape, end-of-cycle and stage outputs.
 
-The circuit is designed and simulated. The board is not laid out yet. Nothing is ordered, built or measured.
+The circuit and the board are designed and pass their digital checks. Nothing is ordered, built or measured.
 
 - [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Board](hardware/tzdm-ar-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md), with the exponential converter that other modules can copy
 - [Workflow](circuit/WORKFLOW.md)
 

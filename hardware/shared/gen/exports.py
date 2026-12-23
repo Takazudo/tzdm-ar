@@ -96,7 +96,7 @@ def placement(pcb: Path, out: Path) -> None:
 
     Rotations are KiCad's. The assembly house has to confirm them against its own part library."""
     rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,Bottom,{p["rot"] % 360:g}'
-            for p in parts(pcb).values() if p['footprint'] not in spec.THROUGH_FP]
+            for p in parts(pcb).values() if p['footprint'] not in spec.THROUGH_FP | spec.FRONT_FP]
     out.write_text('\n'.join(['Designator,Mid X,Mid Y,Layer,Rotation', *rows]) + '\n')
 
 
@@ -134,6 +134,9 @@ def assembly_drawing(pcb: Path, out: Path, title: str, notes: list[str], scale: 
             for name in G.pads(fp):
                 # Pin 1 and cathodes are filled; so is the tip of a jack.
                 items.append(draw(G.place(G.pad_shape(name, fp), *where), 'pad mark' if name in ('1', 'T') and fp[:2] not in ('R_', 'C_') else 'pad'))
+            if outline[0] == 'circle':
+                _, x, y, d = outline
+                outline = ('rect', x - d / 2, y - d / 2, x + d / 2, y + d / 2)
             cx, cy = (outline[1] + outline[3]) / 2, (outline[2] + outline[4]) / 2
             if here:
                 small = min(outline[3] - outline[1], outline[4] - outline[2]) < 4

@@ -1,0 +1,145 @@
+---
+title: "tzdm-ar-3u"
+description: "Eurorack 3U, 6HP attack-release envelope: size, layout, nets, power cable, checks and holds."
+sidebar_position: 4
+---
+
+Eurorack 3U attack-release envelope. **Physical hold:** nothing is ordered, built or measured.
+
+## It fits 6HP on one four-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 30.00 × 128.50 mm (6HP), drawn 1.6 mm thick |
+| Board | 29.7 × 109.8 mm, 4 layers, 1.6 mm |
+| Parts | 145: seven jacks, two potentiometers, three toggles, a button and two lamps on the front, everything else on the rear |
+| Rows | Jacks 14.20 mm apart, columns 14.60 mm apart, toggles 9.50 mm apart |
+| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | Four M3 holes, Ø3.2 mm |
+
+![Front and rear views of the board with two lamps, two potentiometers, three toggles, the button, seven jacks and the power header](/img/tzdm-ar-3u/layout.svg)
+
+| Row, from the top | Left | Middle | Right |
+| --- | --- | --- | --- |
+| Lamps | RISE | | FALL |
+| Knobs | RISE | | FALL |
+| Toggles | MODE: ASR up, AR middle, LOOP down | SHAPE: curved up, linear down | STAGE: RISE up, FALL down |
+| 1 | SIG | | TRIG button |
+| 2 | RISE CV | | FALL CV |
+| 3 | EOC | | STG |
+| 4 | ENV | | BIP |
+
+The toggle positions assume that the lever points to the contact it closes. The maker's drawing does not say so, and that is a hold. The bare panel names nothing; the later artwork must do that. The board names every panel part and the TIME trimmer on its rear side.
+
+[Parts list](/docs/project/tzdm-ar-3u/bom/)
+
+## 3D view
+
+<iframe src="/viewer/tzdm-ar-3u/" title="tzdm-ar-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+## Four layers give an unbroken ground
+
+The parts can be connected on two layers, but then the ground copper on the rear breaks into dozens of pieces and covers only 40 % of the board, against a limit of 50 %. With four layers it covers 84 % in one piece.
+
+| Layer | Use |
+| --- | --- |
+| Front | Tracks and ground |
+| Inner 1 | Supplies, some tracks and ground |
+| Inner 2, next to the rear parts | Ground only, no tracks |
+| Rear | Parts, most tracks and ground |
+
+## The slow current stays on 5 mm of track
+
+At the longest setting only about 40 nA charge the timing capacitor, so its net `CAP` is the sensitive one.
+
+- It has 4.8 mm of track on the rear layer only. The nearest logic track on that layer is 3.2 mm away.
+- It has no guard ring. The next pin of the LM13700 is −12 V, so a ring cannot close around the node. Clean board material leaks far less than 40 nA; flux residue may not. **Clean the board before the button goes on.**
+- It has no test point, because a probe would change the time.
+
+The matched transistor pair sets both times and reacts to heat. It stands 26 mm away from the regulator, the fuses, the power diodes and the lamps.
+
+The logic stands above the converter, so its ground current passes the converter on the way to the header. The ground plane makes that harmless: by calculation 10 mA shift the ground points of the converter by about 2 µV against each other, less than 0.01 % of the current it sets.
+
+## Nets
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/logic/SIG` | J1.T, R11.1, R12.1 | Gate input |
+| `/logic/GATE` | U5.1, R17.1, R18.2, U7.1 | Test point: high with SIG or TRIG |
+| `UP` | U10.5, U9.1, U11.1, U12.1, R81.1 | Test point: high during the rise |
+| `TOP` | U6.1, U7.12, U8.9, U8.10, R92.1, R93.2 | Test point |
+| `BOT` | U6.7, U8.12, U8.13, U11.2, R23.1, R96.1, R97.2 | Test point |
+| `READY` | U5.7, U7.2, R20.2, D15.1, D16.2, D81.1, D82.1 | Test point: high after power-on |
+| `/speed/VB1` | Q1.2, R64.2, R65.1 | Test point: control voltage of the converter |
+| `/envelope/CAP` | U3.5, U2.3, C81.1 | No test point |
+| `/envelope/ENV_CORE` | U2.1, R83.1, R85.1, R87.1, R88.1, R98.1, R108.1, R109.1, C82.1 | Test point: the envelope before its output resistor |
+| `/envelope/ENV_J` | R87.2, J6.T | ENV output |
+| `/power/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
+| `/power/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
+
+`VCC`, `VEE`, `+5V` and `GND` have marked test points too. Each test point is the pad at the end of the short line beside its name. The [architecture](/docs/architecture/) page lists the other nets.
+
+## The red stripe goes to the left
+
+Pin 1 and the red stripe are at the **left**, seen from the front of the installed module. From the rear that is the right side, marked `-12 V RED STRIPE`. Pins 1, 3, 5, 7 and 9 are the upper row.
+
+The header drawing shows the key slot in the middle of one long side but does not mark pin 1. The project assumes the slot is on the odd-pin side, so the key should face up. **Check the slot against pin 1 on the real part, and against your cable, before soldering the header.** The diodes block a reversed cable. The whole cable socket stays inside the panel width and ends 11.2 mm above the lower panel edge.
+
+## 5HP is too narrow
+
+| Width | Board | Left at the knobs | Left at the toggles | Left beside the header | Rear area in use |
+| --- | --- | --- | --- | --- | --- |
+| 5HP | 24.7 mm | −2.40 mm | −0.70 mm | −3.50 mm | 61 % |
+| **6HP, chosen** | 29.7 mm | +2.60 mm | +4.30 mm | +1.50 mm | 51 % |
+| 8HP | 40.0 mm | +12.90 mm | +14.60 mm | +11.80 mm | 38 % |
+
+The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 85 nets is one separate piece, and every open pin is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Phase margin with the tracks | 65.8 degrees or more in every loop |
+| Clockwise end of both knobs, contact 3 of every toggle | At the right, and at the top |
+| Bodies, terminals, knobs and cable | No collision, also with the same module next door |
+| Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
+| Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
+| Rear parts to pads soldered by hand | 0.355 mm or more, limit 0.35 mm |
+| 100 nF capacitors | 1.8 mm or less from the supply pins, between pad edges |
+| TIME trimmer to the plugged power cable | 32 mm |
+| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Thread in front of the toggle nut | 2.0 and 1.6 mm |
+| Toggle thread in its panel hole | 0.285 mm on each side, 0.035 mm left after tolerances |
+| Shaft in front of the panel | 14.4 and 14.0 mm |
+| Pressed button in front of the panel | 2.1 and 1.7 mm, with an assumed travel of 0.3 mm |
+| Between two toggle levers | 6.96 mm |
+| Lever to a Ø12 mm knob, lever to a Ø8 mm plug | 7.2 and 7.6 mm with the lever at 15 degrees |
+| Ø8 mm plugs | 6.2 mm between plugs, 7.9 mm to the same module next door |
+| Ø10 mm plugs, reported only | 4.2 mm between plugs, 5.9 mm to the same module next door |
+
+The checks also reject 76 deliberate faults, such as a toggle that is turned around, a cut timing node or a missing ground plane.
+
+## Clean the board before the button goes on
+
+1. Fit the rear surface-mount parts.
+2. Fit the header on the rear and solder it from the front.
+3. Clean the board, above all around U3, U2 and C81.
+4. Solder the button to the front. From here on do not wash the board: the button must stay dry.
+5. Put the jacks, toggles, potentiometers and lamps into the front of the board without solder. MODE takes the toggle with three positions, which looks like the other two. The short lead of a lamp goes to the pad marked `K`.
+6. Fit the panel and tighten the jack nuts, then the toggle nuts. The jacks set the distance between the panel and the board, 9.0 mm.
+7. Press the potentiometers flat on the board and the lamps against the panel. Solder all panel parts from the rear with no-clean solder.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Lever position against the closed contact | Try both toggle types |
+| Stiffness: the jack and toggle nuts hold the board. The header is 15.8 mm below the last jacks | Plug and unplug the power cable on a real board |
+| Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Nut, washer, knob, screw head and plug sizes, lever angle, button travel | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Times, leakage, lamps and noise | Bench tests, see [verification](/docs/verification/) |

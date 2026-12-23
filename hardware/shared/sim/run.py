@@ -194,14 +194,14 @@ def around(lines: list[str], net: str, borders: set[str]) -> list[str]:
 
 def deck(control: str, knobs=None, sources=None, mode='AR', curved=False, stage='RISE', button=None, bus=12.0, p5=5.0, celsius=25.0, gm=1.0, vos=0.0,
          dvbe=0.0, hfe=HFE, pnp='Q_BCM857BS', leak=0.0, cable=0.0, load=100e3, loop=None, exact=(), tweaks=None, static=None, reset=False,
-         ripple=None, forced=None, bare=False) -> str:
+         ripple=None, forced=None, bare=False, strays=None) -> str:
     """knobs: travel 0 to 1 by name; sources: SPICE source text by input jack; mode: a name or the source texts of (ASR, LOOP).
     bus: volts, or a function of the sign that gives the source text. gm: factor on the LM13700 output current; vos: its input offset;
     dvbe: mismatch of the PNP pair; pnp: its model; leak: A drawn from the timing capacitor. loop: node whose driver gets the loop gain sources; exact:
     output nodes of the op amps that use the TI model. static: {net: V} replaces the logic, comparators and stage switch. reset: keep
     the 0.1 s reset time constant, which is otherwise shortened to 0.1 ms. ripple: source text added to the LM13700 offset; forced: volts
     on every output jack. bare: the LM13700 is its two bias diodes and, in a transient, an ideal current source with its tanh law, because its full
-    model often keeps the TI model from an operating point and does not start from supplies at zero."""
+    model often keeps the TI model from an operating point and does not start from supplies at zero. strays: {(net, net): F}."""
     knobs = {'RISE': 0.5, 'FALL': 0.5, 'TIME': 0.5} | (knobs or {})
     sources, tweaks = {'SIG': 'DC 0', 'RISE CV': 'DC 0', 'FALL CV': 'DC 0'} | (sources or {}), tweaks or {}
     size = lambda ref: tweaks.get(ref, ohms(ref))
@@ -333,6 +333,7 @@ def deck(control: str, knobs=None, sources=None, mode='AR', curved=False, stage=
                     lines.append(f'S{ref}{unit} {s} {d} {sel} 0 ANALOG')
         else:
             raise SystemExit(f'no model for {ref} {kind}')
+    lines += [f'CSTRAY{n} {a} {b} {farad:g}' for n, ((a, b), farad) in enumerate((strays or {}).items())]
     if loop:
         lines += [f'VINJ {loop}_drive {loop} DC 0 AC 1', f'IINJ 0 {loop} DC 0 AC 0']
     if exact:
@@ -666,7 +667,7 @@ def fastest_loop(trim, run):
     return fine, {k: {'Hz': round(1 / float(p.mean()), 1), 'cycles': len(p), 'EOC pulses': n} for k, (p, n, _) in got.items()}
 
 
-def loop_margins(trim, run) -> dict:
+def loop_margins(trim, run, strays=None) -> dict:
     left, middle, right = ({'RISE': k, 'FALL': k, 'TIME': trim} for k in (FAST, 0.5, SLOW))
     cases = {'RISE summing amplifier': ('v_rise', {}), 'FALL summing amplifier': ('v_fall', {}), 'curve inverter': ('crv_inv', {}), 'BIP amplifier': ('bip_core', {}),
              'converter, smallest current': ('i_exp_drv', {'knobs': right, 'sources': {'RISE CV': 'DC 5', 'FALL CV': 'DC 5'}}), 'converter, right': ('i_exp_drv', {'knobs': right}),
@@ -675,7 +676,7 @@ def loop_margins(trim, run) -> dict:
              'follower, largest current': ('cap', {'knobs': left, 'sources': {'RISE CV': 'DC -5', 'FALL CV': 'DC -5'}}), 'follower, middle': ('cap', {'knobs': middle})}
     for name, out in (('ENV', 'env_core'), ('BIP', 'bip_core'), ('EOC', 'eoc_drv'), ('STG', 'stg_drv')):
         cases |= {f'{name}, {c * 1e9:g} nF': (out, {'cable': c}) for c in (0, 1e-10, 1e-9, 1e-8)}
-    return dict(zip(cases, run(lambda c: round(margin(c[0], **c[1]), 1), cases.values())))
+    return dict(zip(cases, run(lambda c: round(margin(c[0], strays=strays, **c[1]), 1), cases.values())))
 
 
 @gate('45 degrees or more in every loop; the op amp under test uses the TI model')
