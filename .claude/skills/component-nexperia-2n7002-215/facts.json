@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-nexperia-2n7002-215-manufacturer",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "Nexperia",
+      "unit": "NONE",
+      "conditions": "Manufacturer.",
+      "locator": "src-nexperia-2n7002-215-ds: title block, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-type-identity",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "2N7002 in SOT23 (TO-236AB)",
+      "unit": "NONE",
+      "conditions": "The data sheet lists the type number only.",
+      "locator": "Table 3 Ordering information, physical PDF index 1, printed 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-opn-suffix",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "2N7002,215: the packing suffix is named by the listing, not by the retained data sheet.",
+      "unit": "NONE",
+      "conditions": "The manufacturer packing page could not be read (HTTP 403).",
+      "locator": "Requested table: packing information (not in this document)",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-pinout",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "PROJECT_STATE",
+      "value": "1 gate; 2 source; 3 drain",
+      "unit": "NONE",
+      "conditions": "SOT23.",
+      "locator": "src-nexperia-2n7002-215-ds: Table 2 Pinning information, physical PDF index 0, printed 1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-limits",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "ABSOLUTE_MAXIMUM",
+      "value": {
+        "VDS_V": 60,
+        "VGS_V": 30,
+        "ID_mA": 300,
+        "Ptot_W": 0.83
+      },
+      "unit": "V / mA / W",
+      "conditions": "Solder point at 25 C.",
+      "locator": "src-nexperia-2n7002-215-ds: Table 5 Limiting values, physical PDF index 1, printed 2",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-threshold",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "VGSth_min_V": 1.0,
+        "VGSth_max_V": 2.5
+      },
+      "unit": "V",
+      "conditions": "ID 0.25 mA, 25 C. A gate output of 0.1 V keeps it off and 4.4 V turns it on.",
+      "locator": "src-nexperia-2n7002-215-ds: Table 7 Characteristics, VGSth row",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-on-resistance",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 5.3,
+      "unit": "ohm",
+      "conditions": "Maximum at VGS 4.5 V, ID 75 mA, 25 C. The shunt leaves less than 10 mV at the lamp.",
+      "locator": "src-nexperia-2n7002-215-ds: Table 7 Characteristics, RDSon rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-lcsc-identity",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C65189",
+        "manufacturer": "Nexperia",
+        "mpn": "2N7002,215",
+        "variant": "listed model 2N7002,215, brand Nexperia, package SOT-23; JLCPCB library Extended; stock 813789 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C65189",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-application",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Shorts the lamp of a stage outside that stage. Placed as Q2, Q3.",
+      "unit": "NONE",
+      "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES and BOARDS: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-procurement",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C65189: 2 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-nexperia-2n7002-215-mechanical-fit",
+      "record_id": "rec-nexperia-2n7002-215",
+      "source_id": "src-nexperia-2n7002-215-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

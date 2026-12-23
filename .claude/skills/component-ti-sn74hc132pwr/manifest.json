@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-sn74hc132pwr",
+  "records": [
+    {
+      "record_id": "rec-sn74hc132pwr",
+      "line_id": "line-sn74hc132pwr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "SN74HC132PWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C132995",
+      "package": "TSSOP-14 (PW)",
+      "source_ids": [
+        "src-sn74hc132pwr-ds",
+        "src-sn74hc132pwr-jlcpcb",
+        "src-sn74hc132pwr-project"
+      ],
+      "fact_ids": [
+        "fact-sn74hc132pwr-manufacturer",
+        "fact-sn74hc132pwr-orderable-identity",
+        "fact-sn74hc132pwr-pinout",
+        "fact-sn74hc132pwr-absolute-maximum",
+        "fact-sn74hc132pwr-operating",
+        "fact-sn74hc132pwr-thresholds",
+        "fact-sn74hc132pwr-output-levels",
+        "fact-sn74hc132pwr-propagation-delay",
+        "fact-sn74hc132pwr-quiescent",
+        "fact-sn74hc132pwr-lcsc-identity",
+        "fact-sn74hc132pwr-application",
+        "fact-sn74hc132pwr-procurement",
+        "fact-sn74hc132pwr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-sn74hc132pwr-diode-levels"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

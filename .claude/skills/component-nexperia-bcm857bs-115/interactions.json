@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bcm857bs-115-matching",
+      "record_ids": [
+        "rec-bcm857bs-115"
+      ],
+      "fact_ids": [
+        "fact-bcm857bs-115-matching"
+      ],
+      "conditions": "2 mV of mismatch changes both stages by 8 %. The TIME trimmer covers it together with the LM13700 spread, by calculation.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-bcm857bs-115-drift",
+      "record_ids": [
+        "rec-bcm857bs-115"
+      ],
+      "fact_ids": [
+        "fact-bcm857bs-115-base-emitter-curve"
+      ],
+      "conditions": "The converter has no temperature compensation. The times change most at the longest setting.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

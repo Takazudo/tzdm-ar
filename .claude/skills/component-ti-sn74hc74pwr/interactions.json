@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-sn74hc74pwr-brownout",
+      "record_ids": [
+        "rec-sn74hc74pwr"
+      ],
+      "fact_ids": [
+        "fact-sn74hc74pwr-operating"
+      ],
+      "conditions": "Below 2 V the state is undefined. READY clears it after the supply has come back; short interruptions are a bench item.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

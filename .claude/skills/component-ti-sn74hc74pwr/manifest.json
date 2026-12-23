@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "skill": "component-ti-sn74hc74pwr",
+  "records": [
+    {
+      "record_id": "rec-sn74hc74pwr",
+      "line_id": "line-sn74hc74pwr",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "SN74HC74PWR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C6761",
+      "package": "TSSOP-14 (PW)",
+      "source_ids": [
+        "src-sn74hc74pwr-ds",
+        "src-sn74hc74pwr-jlcpcb",
+        "src-sn74hc74pwr-project"
+      ],
+      "fact_ids": [
+        "fact-sn74hc74pwr-manufacturer",
+        "fact-sn74hc74pwr-orderable-identity",
+        "fact-sn74hc74pwr-pinout",
+        "fact-sn74hc74pwr-absolute-maximum",
+        "fact-sn74hc74pwr-operating",
+        "fact-sn74hc74pwr-input-levels",
+        "fact-sn74hc74pwr-output-levels",
+        "fact-sn74hc74pwr-timing",
+        "fact-sn74hc74pwr-quiescent",
+        "fact-sn74hc74pwr-lcsc-identity",
+        "fact-sn74hc74pwr-application",
+        "fact-sn74hc74pwr-procurement",
+        "fact-sn74hc74pwr-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-sn74hc74pwr-brownout"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

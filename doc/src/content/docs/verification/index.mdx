@@ -1,0 +1,75 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files and simulations. There are no bench measurements and no fit results.
+
+## The logic follows the truth table
+
+`hardware/shared/sim/logic.py` contains the [truth table](/docs/architecture/truth-table/) as a small state machine. It plays random sequences of gates, button presses and mode changes against the gates of the netlist, with gate delays from the shortest to the longest in the data sheets.
+
+- 20,000 random sequences cover all 38 cases of mode, state and event, and no sequence leaves the module stuck.
+- The end state agrees in every sequence without a tie, about 7,000 of them. In the others an edge falls within the same moment as the end of a part, where either result is allowed.
+- 10 of 10 deliberate faults in the netlist are found.
+
+## The circuit meets all simulation limits
+
+`python3 hardware/shared/sim/run.py` runs the whole circuit in ngspice 42:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Shortest part, TIME trimmed | 1.2 ms or less | 0.92 ms linear, 1.13 ms curved |
+| Longest part, over part tolerances at 25 °C | 5 to 20 s | 5.6 to 16.3 s; typical 8.5 s linear, 10.8 s curved |
+| +1 V at a CV jack | 1.9 to 2.1 times | 1.97 to 1.99 |
+| RISE against FALL at equal knobs | within 10 % | 1 %; 8 % with every resistor off by 1 % |
+| Curved against linear length | within 40 % | 19 to 29 % longer |
+| TIME trimmer travel needed for the part spread | 3 to 97 % | 13 to 79 % |
+| Distance from the peak to the top comparator, worst case | 30 mV or more | 61 mV |
+| Distance from idle to the bottom comparator, worst case | 30 mV or more | 70 mV |
+| Voltage left for the LM13700 at the peak, 11.4 V bus | 3.0 V or more | 6.8 V |
+| Peak in ASR | 8.0 V within 1 % | 8.015 V |
+| EOC width over tolerances | 2 to 5 ms | 2.5 to 4.4 ms |
+| EOC pulses for one fall with 2 mV of hum | 1 | 1 |
+| Fastest LOOP | no missed cycle | 194 Hz linear, 181 Hz curved |
+| Phase margin of every loop, 0 to 10 nF at the outputs | 45 degrees or more | 65 degrees |
+| LM13700 bias current on a 12.6 V bus | 1.8 mA or less | 1.74 mA |
+| Power-on, ramps of 1 to 100 ms and interruptions of 5 and 50 ms | EOC and STG below 1 V | 0.4 V in 31 cases |
+| Logic nodes behind diodes, 0 to 50 °C | below the guaranteed threshold | smallest reserve 30 mV |
+| Output resistor with ±12 V on an output | 500 mW | 402 mW |
+
+### The longest settings depend on leakage and temperature
+
+- **Leakage.** At the longest setting only about 40 nA charge the capacitor. The LM13700 leaks 0.2 nA typically, but its data sheet allows 100 nA. The longest setting completes with up to 30 nA. A chip at the data sheet limit would only complete up to about 85 % of the knob, or 2.2 s.
+- **Temperature.** The converter is not compensated. The longest setting is 1.6 times longer at 5 °C and a third shorter at 45 °C. In the middle of the knob the change is about 10 %.
+
+What the numbers do not cover:
+
+- **The op amps are a simple 10 MHz model** in every gate except the phase margin. With the TI model in every place the simulator finds no operating point.
+- **The PNP pair and the diodes are fits** to their data sheets. With another maker's model of a similar pair, the longest time by knob is 3.4 s instead of 8.5 s. The real pair decides on the bench.
+- **The LM13700 model is typical.** Its spread, offset and leakage are added by hand.
+
+`sim/plots.py` draws the curves on the [architecture page](/docs/architecture/) from the same circuit. The scripts download the models and check their hashes. `run.py --check` confirms offline that the recorded results belong to the current circuit.
+
+## The schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | The whole circuit is traced from the panel and the header by data sheet pin numbers, with every value, diode direction, pot direction, supply and unused pin |
+
+82 deliberately broken copies, such as a swapped one-shot output, a missing delay or a pot that turns the wrong way, must be rejected.
+
+`bash verification/validate.sh` checks the logic, the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Times, levels, lamps, supply current, brownout | No board exists |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel, knob and power cable fit | The board is not laid out yet |

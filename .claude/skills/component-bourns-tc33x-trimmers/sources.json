@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-tc33x-2-103e-datasheet",
+      "record_id": "rec-tc33x-2-103e",
+      "document_title": "Bourns TC33 current family datasheet",
+      "document_number": "TC33",
+      "revision": "REV08/19",
+      "document_date": "2019-08",
+      "authoritative_url": "https://www.bourns.com/docs/Product-Datasheets/TC33.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-11-09",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "b13258ee9f777b70198554ad4ed43cab2167b2bdf31bdcbe52c4956bfff1adbf",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "unlabeled",
+      "locator": "Physical page0 Electrical/Physical characteristics and TC33X-2 drawing; physical page1 resistance table and ordering",
+      "evidence_extract": "TC33X-2 dimensions,pins,ratings,rotational stop and resistance ordering codes."
+    },
+    {
+      "source_id": "src-tc33x-2-103e-jlcpcb",
+      "record_id": "rec-tc33x-2-103e",
+      "document_title": "JLCPCB part detail C719176",
+      "document_number": "C719176",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C719176",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C719176.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "36a90fd79fffbddb5bc9f2afaeb76d8077a20e08bb502ccd7259e15994b143f6",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: public parts search row of C719176, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, stockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"BOURNS\", \"componentCode\": \"C719176\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"TC33X-2-103E\", \"componentSpecificationEn\": \"SMD-3P,3.8x3.6mm\", \"stockCount\": 17720}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "8998947719278b602f46440df72f873ac50609493f6c32ac15117eee1271d3d6",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-tc33x-2-103e-project",
+      "record_id": "rec-tc33x-2-103e",
+      "document_title": "Attack-release envelope specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "6de85b23d89a0cd65f2b4bb22f2dbd027e952572",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "73ef7ae44ea9078b0143dc103bf2abd23511affa2838359847755e617b159ca0",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and BOARDS; hardware/shared/gen/verify.py compares the board with a kicad-cli 10.0.9 netlist export",
+      "evidence_extract": "The only maintained electrical source: orderable lines, placements and nets."
+    }
+  ]
+}

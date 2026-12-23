@@ -1,0 +1,110 @@
+---
+title: "Architecture"
+description: "Signal path, state logic, speed control, nets and supplies of the envelope."
+sidebar_position: 1
+---
+
+## One flip-flop decides the direction, one amplifier follows it
+
+```mermaid
+flowchart TB
+  G((SIG)) --> GC["Gate comparator"]
+  B["TRIG button"] --> GC
+  GC -- "edge: up" --> FF["Flip-flop: UP or DOWN"]
+  T["Top comparator"] -- "down" --> FF
+  M["MODE"] --> FF
+  FF -- "target 8 V or 0 V" --> FO["Speed-limited follower, LM13700 and 100 nF"]
+  FF -- "selects RISE or FALL" --> SW["Stage switch"]
+  R["RISE knob + CV"] --> SW
+  F["FALL knob + CV"] --> SW
+  SW --> EX["Exponential converter"] -- "current" --> FO
+  FO --> ENV((ENV))
+  FO --> BIP((BIP))
+  FO --> T
+  FO --> BO["Bottom comparator"] --> EOC((EOC))
+  BO -- "LOOP: start again" --> FF
+```
+
+The flip-flop sets a target of 8 V or 0 V. The LM13700 charges the timing capacitor towards that target with a current that the exponential converter sets. Near the target the current fades out by itself, so the envelope settles there and holds. No extra clamp is needed.
+
+![Envelope contours, linear and curved, for knobs at the left, middle and right](/simulation/contours.svg)
+
+## Equal turns of a knob multiply the time by the same factor
+
+The converter turns a voltage into a current: 60 mV more at its input gives ten times less current, and so a stage ten times longer. A knob covers about 13 octaves, and 1 V at a CV jack is one octave.
+
+![Length of a stage against knob position](/simulation/time-law.svg)
+
+Both pictures are simulated, not measured.
+
+SHAPE set to curved feeds a part of the envelope back into the speed. The rise and the fall then start fast and get slower, which sounds more natural for loudness.
+
+## State logic
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Rise: gate edge, or LOOP after EOC
+  Rise --> Fall: top (AR, LOOP), gate low (ASR)
+  Rise --> Hold: top (ASR, gate high)
+  Hold --> Fall: gate low, or MODE left ASR
+  Fall --> Rise: gate edge
+  Fall --> Idle: bottom, EOC pulse
+```
+
+Only `UP` is stored. Rise and hold are both `UP`, fall and idle are both not `UP`; the comparators tell them apart. The [truth table](/docs/architecture/truth-table/) lists every case.
+
+Two small delays matter:
+
+- **10 kΩ and 1 nF before the clock.** A gate edge first releases the clear input and then clocks the flip-flop.
+- **10 kΩ and 1 nF before the LOOP restart.** The EOC pulse begins before the restart is allowed, so LOOP waits for its end.
+
+## Values
+
+| Block | Values |
+| --- | --- |
+| Gate input | 100 kΩ load, 100 kΩ series, BAT54S clamp; threshold 1.67 V with 1 MΩ hysteresis. The button lifts the same node through a diode |
+| Reset | 100 kΩ and 1 µF: about 40 ms |
+| RISE and FALL summing amplifiers | Knob through 130 kΩ, CV through 357 kΩ, curve through 1 MΩ, feedback 100 kΩ and 22 pF, at 2.02 V |
+| Speed limits | 4.7 kΩ and BAT54S to 0 V and +5 V, then 10 kΩ / 1 kΩ |
+| Converter | BCM857BS pair, 19 µA through 620 kΩ. 6.8 kΩ limits the LM13700 current to 1.74 mA |
+| TIME trimmer | 10 kΩ through 62 kΩ, at a reference of about 0.2 V (30 kΩ / 1 kΩ) |
+| Target | `UP` through 6.2 kΩ / 7.15 kΩ, 0.1 % |
+| Feedback | 10 kΩ / 4.99 kΩ, 0.1 % |
+| Timing capacitor | 100 nF C0G, 0 to 4 V, then a gain of 2 |
+| Top and bottom | 7.8 V and 0.1 V at ENV |
+| BIP | 1.25 × ENV − 5 V |
+| EOC | 47 kΩ and 100 nF C0G: 3.3 ms |
+| Every output | 1 kΩ, 0.5 W, outside the feedback loop |
+
+The target, the comparators and the knobs all follow the +5 V supply, so its tolerance does not change the times. It does change the height: ENV peaks at 1.6 × the supply, 7.6 to 8.4 V.
+
+## Nets
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `GATE` | U5.1 | SIG or button |
+| `READY` | U5.7 | Low for 40 ms after power-on |
+| `UP`, `UP_N` | U10.5, U10.6 | The state |
+| `CLR_N`, `PRE_N` | U10.1, U10.4 | Down at the top or at the end of the gate; up in LOOP |
+| `TOP`, `BOT` | U6.1, U6.7 | At the top, at the bottom |
+| `RISE_N`, `FALL_N` | U9.3, U9.6 | Low during a part; also switch the lamps |
+| `V_RISE`, `V_FALL` | U1.1, U1.7 | Speed voltages |
+| `VB1`, `VB2` | Q1.2, Q1.5 | Bases of the converter |
+| `IABC` | U3.1 | Current into the LM13700 |
+| `CAP` | U3.5, C81, U2.3 | Timing capacitor. Only about 40 nA at the longest setting |
+| `ENV_CORE` | U2.1 | Envelope before the output resistor |
+| `VCC`, `VEE`, `+5V` | supply pins | Rails behind the diodes and fuses; logic and knobs |
+
+`hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry and the 5 V supply
+
+```mermaid
+flowchart TB
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> R1["100 Ω, 1 µF"] --> U4["UA78L05A"] --> V5["+5 V, 10 µF"]
+```
+
+Expect about 25 mA from +12 V and 15 mA from −12 V. This is an estimate, not a measurement. The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. The diodes block a reversed power cable.

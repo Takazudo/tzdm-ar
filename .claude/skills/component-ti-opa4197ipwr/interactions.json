@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-capacitive-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "The feedback is taken before the 1 k output resistor. Every loop keeps 65 degrees or more of phase margin with 0 to 10 nF, by simulation.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

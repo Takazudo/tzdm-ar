@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rt0603brd072k8l",
+      "record_id": "rec-rt0603brd072k8l",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD072K8L"
+        ],
+        "lcsc": [
+          "C861306"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "2.8 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD072K8L pinout",
+        "2.8 k 0.1 % resistor RT0603BRD072K8L",
+        "audit C861306"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rt0603brd074k99l",
+      "record_id": "rec-rt0603brd074k99l",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD074K99L"
+        ],
+        "lcsc": [
+          "C723532"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "4.99 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD074K99L pinout",
+        "4.99 k 0.1 % resistor RT0603BRD074K99L",
+        "audit C723532"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rt0603brd076k2l",
+      "record_id": "rec-rt0603brd076k2l",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD076K2L"
+        ],
+        "lcsc": [
+          "C136960"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "6.2 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD076K2L pinout",
+        "6.2 k 0.1 % resistor RT0603BRD076K2L",
+        "audit C136960"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rt0603brd077k15l",
+      "record_id": "rec-rt0603brd077k15l",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD077K15L"
+        ],
+        "lcsc": [
+          "C861562"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "7.15 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD077K15L pinout",
+        "7.15 k 0.1 % resistor RT0603BRD077K15L",
+        "audit C861562"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rt0603brd0710kl",
+      "record_id": "rec-rt0603brd0710kl",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD0710KL"
+        ],
+        "lcsc": [
+          "C95204"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD0710KL pinout",
+        "10 k 0.1 % resistor RT0603BRD0710KL",
+        "audit C95204"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

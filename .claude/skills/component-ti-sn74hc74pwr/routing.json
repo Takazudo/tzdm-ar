@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-sn74hc74pwr",
+      "record_id": "rec-sn74hc74pwr",
+      "aliases": {
+        "mpn": [
+          "SN74HC74PWR"
+        ],
+        "lcsc": [
+          "C6761"
+        ],
+        "manufacturer": [
+          "Texas Instruments"
+        ],
+        "function": [
+          "dual D-type flip-flop"
+        ]
+      },
+      "positive": [
+        "check SN74HC74PWR pinout",
+        "dual D-type flip-flop SN74HC74PWR",
+        "audit C6761"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

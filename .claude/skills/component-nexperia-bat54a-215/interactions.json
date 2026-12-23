@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bat54a-215-levels",
+      "record_ids": [
+        "rec-bat54a-215"
+      ],
+      "fact_ids": [
+        "fact-bat54a-215-forward-voltage"
+      ],
+      "conditions": "The nodes behind the diodes stay below the thresholds from 0 to 50 C, by calculation.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

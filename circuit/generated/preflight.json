@@ -1,0 +1,1937 @@
+{
+  "viewModelVersion": 2,
+  "provider": {
+    "id": "circuit-component-spec",
+    "contractVersion": 1
+  },
+  "records": {
+    "available": 56,
+    "selected": 56,
+    "slugs": [
+      "bat54a-215",
+      "bat54s-215",
+      "bcm857bs-115",
+      "cc0603jrnpo9bn220",
+      "cc0603krx7r9bb104",
+      "cd74hc221m96",
+      "cga5l2c0g1h104jt0y0n",
+      "cl10a105kb8nnnc",
+      "cl10c102jb8nnnc",
+      "cl31a106kbhnnne",
+      "everlight-204-10surd",
+      "idc2-54-01-05pzs",
+      "littelfuse-1206l016wr",
+      "lm13700mx-nopb",
+      "lm393bipwr",
+      "nexperia-2n7002-215",
+      "opa4197ipwr",
+      "pts645sm13smtr92",
+      "ptv09a-4025f-b103",
+      "rc0603fr-07100kl",
+      "rc0603fr-07100rl",
+      "rc0603fr-0710kl",
+      "rc0603fr-07130kl",
+      "rc0603fr-0714k7l",
+      "rc0603fr-071kl",
+      "rc0603fr-071ml",
+      "rc0603fr-0720kl",
+      "rc0603fr-072k2l",
+      "rc0603fr-072m49l",
+      "rc0603fr-0730kl",
+      "rc0603fr-07357kl",
+      "rc0603fr-07402kl",
+      "rc0603fr-0740k2l",
+      "rc0603fr-0747kl",
+      "rc0603fr-07499kl",
+      "rc0603fr-0749k9l",
+      "rc0603fr-074k7l",
+      "rc0603fr-075k6l",
+      "rc0603fr-07620kl",
+      "rc0603fr-0762kl",
+      "rc0603fr-076k8l",
+      "rc1206fr-7w1kl",
+      "rt0603brd0710kl",
+      "rt0603brd072k8l",
+      "rt0603brd074k99l",
+      "rt0603brd076k2l",
+      "rt0603brd077k15l",
+      "sn74hc132pwr",
+      "sn74hc74pwr",
+      "ss14-e3-61t",
+      "tc33x-2-103e",
+      "tmux6112pwr",
+      "toggle-2ms1t1b1m2qes-5",
+      "toggle-2ms3t1b1m2qes",
+      "ua78l05acdr",
+      "wqp518ma"
+    ]
+  },
+  "sources": {
+    "available": 179,
+    "selected": 179,
+    "linkable": 179,
+    "ids": [
+      "src-bat54a-215-ds",
+      "src-bat54a-215-jlcpcb",
+      "src-bat54a-215-primary-unavailable",
+      "src-bat54a-215-project",
+      "src-bat54s-215-ds",
+      "src-bat54s-215-jlcpcb",
+      "src-bat54s-215-project",
+      "src-bcm857bs-115-ds",
+      "src-bcm857bs-115-jlcpcb",
+      "src-bcm857bs-115-primary-unavailable",
+      "src-bcm857bs-115-project",
+      "src-cc0603jrnpo9bn220-ds",
+      "src-cc0603jrnpo9bn220-jlcpcb",
+      "src-cc0603jrnpo9bn220-project",
+      "src-cc0603krx7r9bb104-ds",
+      "src-cc0603krx7r9bb104-jlcpcb",
+      "src-cc0603krx7r9bb104-project",
+      "src-cd74hc221m96-ds",
+      "src-cd74hc221m96-jlcpcb",
+      "src-cd74hc221m96-project",
+      "src-cga5l2c0g1h104jt0y0n-ds",
+      "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+      "src-cga5l2c0g1h104jt0y0n-project",
+      "src-cl10a105kb8nnnc-dcbias",
+      "src-cl10a105kb8nnnc-jlcpcb",
+      "src-cl10a105kb8nnnc-project",
+      "src-cl10a105kb8nnnc-spec",
+      "src-cl10c102jb8nnnc-jlcpcb",
+      "src-cl10c102jb8nnnc-project",
+      "src-cl10c102jb8nnnc-spec",
+      "src-cl31a106kbhnnne-dcbias",
+      "src-cl31a106kbhnnne-jlcpcb",
+      "src-cl31a106kbhnnne-project",
+      "src-cl31a106kbhnnne-spec",
+      "src-everlight-204-10surd-ds",
+      "src-everlight-204-10surd-jlcpcb",
+      "src-everlight-204-10surd-project",
+      "src-idc2-54-01-05pzs-doepfer-bus",
+      "src-idc2-54-01-05pzs-drawing",
+      "src-idc2-54-01-05pzs-jlcpcb",
+      "src-idc2-54-01-05pzs-primary-unavailable",
+      "src-idc2-54-01-05pzs-project",
+      "src-littelfuse-1206l016wr-ds",
+      "src-littelfuse-1206l016wr-jlcpcb",
+      "src-littelfuse-1206l016wr-primary-unavailable",
+      "src-littelfuse-1206l016wr-project",
+      "src-lm13700mx-nopb-ds",
+      "src-lm13700mx-nopb-jlcpcb",
+      "src-lm13700mx-nopb-project",
+      "src-lm393bipwr-ds",
+      "src-lm393bipwr-jlcpcb",
+      "src-lm393bipwr-project",
+      "src-nexperia-2n7002-215-ds",
+      "src-nexperia-2n7002-215-jlcpcb",
+      "src-nexperia-2n7002-215-project",
+      "src-opa4197ipwr-ds",
+      "src-opa4197ipwr-jlcpcb",
+      "src-opa4197ipwr-project",
+      "src-pts645sm13smtr92-drawing",
+      "src-pts645sm13smtr92-ds",
+      "src-pts645sm13smtr92-jlcpcb",
+      "src-pts645sm13smtr92-project",
+      "src-ptv09a-4025f-b103-ds",
+      "src-ptv09a-4025f-b103-jlcpcb",
+      "src-ptv09a-4025f-b103-project",
+      "src-rc0603fr-07100kl-ds",
+      "src-rc0603fr-07100kl-jlcpcb",
+      "src-rc0603fr-07100kl-project",
+      "src-rc0603fr-07100rl-ds",
+      "src-rc0603fr-07100rl-jlcpcb",
+      "src-rc0603fr-07100rl-project",
+      "src-rc0603fr-0710kl-ds",
+      "src-rc0603fr-0710kl-jlcpcb",
+      "src-rc0603fr-0710kl-project",
+      "src-rc0603fr-07130kl-ds",
+      "src-rc0603fr-07130kl-jlcpcb",
+      "src-rc0603fr-07130kl-project",
+      "src-rc0603fr-0714k7l-ds",
+      "src-rc0603fr-0714k7l-jlcpcb",
+      "src-rc0603fr-0714k7l-project",
+      "src-rc0603fr-071kl-ds",
+      "src-rc0603fr-071kl-jlcpcb",
+      "src-rc0603fr-071kl-project",
+      "src-rc0603fr-071ml-ds",
+      "src-rc0603fr-071ml-jlcpcb",
+      "src-rc0603fr-071ml-project",
+      "src-rc0603fr-0720kl-ds",
+      "src-rc0603fr-0720kl-jlcpcb",
+      "src-rc0603fr-0720kl-project",
+      "src-rc0603fr-072k2l-ds",
+      "src-rc0603fr-072k2l-jlcpcb",
+      "src-rc0603fr-072k2l-project",
+      "src-rc0603fr-072m49l-ds",
+      "src-rc0603fr-072m49l-jlcpcb",
+      "src-rc0603fr-072m49l-project",
+      "src-rc0603fr-0730kl-ds",
+      "src-rc0603fr-0730kl-jlcpcb",
+      "src-rc0603fr-0730kl-project",
+      "src-rc0603fr-07357kl-ds",
+      "src-rc0603fr-07357kl-jlcpcb",
+      "src-rc0603fr-07357kl-project",
+      "src-rc0603fr-07402kl-ds",
+      "src-rc0603fr-07402kl-jlcpcb",
+      "src-rc0603fr-07402kl-project",
+      "src-rc0603fr-0740k2l-ds",
+      "src-rc0603fr-0740k2l-jlcpcb",
+      "src-rc0603fr-0740k2l-project",
+      "src-rc0603fr-0747kl-ds",
+      "src-rc0603fr-0747kl-jlcpcb",
+      "src-rc0603fr-0747kl-project",
+      "src-rc0603fr-07499kl-ds",
+      "src-rc0603fr-07499kl-jlcpcb",
+      "src-rc0603fr-07499kl-project",
+      "src-rc0603fr-0749k9l-ds",
+      "src-rc0603fr-0749k9l-jlcpcb",
+      "src-rc0603fr-0749k9l-project",
+      "src-rc0603fr-074k7l-ds",
+      "src-rc0603fr-074k7l-jlcpcb",
+      "src-rc0603fr-074k7l-project",
+      "src-rc0603fr-075k6l-ds",
+      "src-rc0603fr-075k6l-jlcpcb",
+      "src-rc0603fr-075k6l-project",
+      "src-rc0603fr-07620kl-ds",
+      "src-rc0603fr-07620kl-jlcpcb",
+      "src-rc0603fr-07620kl-project",
+      "src-rc0603fr-0762kl-ds",
+      "src-rc0603fr-0762kl-jlcpcb",
+      "src-rc0603fr-0762kl-project",
+      "src-rc0603fr-076k8l-ds",
+      "src-rc0603fr-076k8l-jlcpcb",
+      "src-rc0603fr-076k8l-project",
+      "src-rc1206fr-7w1kl-ds",
+      "src-rc1206fr-7w1kl-jlcpcb",
+      "src-rc1206fr-7w1kl-project",
+      "src-rt0603brd0710kl-ds",
+      "src-rt0603brd0710kl-jlcpcb",
+      "src-rt0603brd0710kl-project",
+      "src-rt0603brd072k8l-ds",
+      "src-rt0603brd072k8l-jlcpcb",
+      "src-rt0603brd072k8l-project",
+      "src-rt0603brd074k99l-ds",
+      "src-rt0603brd074k99l-jlcpcb",
+      "src-rt0603brd074k99l-project",
+      "src-rt0603brd076k2l-ds",
+      "src-rt0603brd076k2l-jlcpcb",
+      "src-rt0603brd076k2l-project",
+      "src-rt0603brd077k15l-ds",
+      "src-rt0603brd077k15l-jlcpcb",
+      "src-rt0603brd077k15l-project",
+      "src-sn74hc132pwr-ds",
+      "src-sn74hc132pwr-jlcpcb",
+      "src-sn74hc132pwr-project",
+      "src-sn74hc74pwr-ds",
+      "src-sn74hc74pwr-jlcpcb",
+      "src-sn74hc74pwr-project",
+      "src-ss14-e3-61t-ds",
+      "src-ss14-e3-61t-jlcpcb",
+      "src-ss14-e3-61t-project",
+      "src-tc33x-2-103e-datasheet",
+      "src-tc33x-2-103e-jlcpcb",
+      "src-tc33x-2-103e-project",
+      "src-tmux6112pwr-datasheet",
+      "src-tmux6112pwr-jlcpcb",
+      "src-tmux6112pwr-project",
+      "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+      "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "src-toggle-2ms1t1b1m2qes-5-official",
+      "src-toggle-2ms1t1b1m2qes-5-project",
+      "src-toggle-2ms3t1b1m2qes-catalog-mirror",
+      "src-toggle-2ms3t1b1m2qes-catalog-specifications",
+      "src-toggle-2ms3t1b1m2qes-dw2",
+      "src-toggle-2ms3t1b1m2qes-official",
+      "src-toggle-2ms3t1b1m2qes-project",
+      "src-ua78l05acdr-ds",
+      "src-ua78l05acdr-jlcpcb",
+      "src-ua78l05acdr-project",
+      "src-wqp518ma-drawing",
+      "src-wqp518ma-primary-unavailable",
+      "src-wqp518ma-project"
+    ]
+  },
+  "fields": [
+    {
+      "key": "record.recordId",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.slug",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.kind",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.parentRecordId",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.lineId",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.ownerSkill",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.mpn",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.manufacturer",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.lcsc",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.package",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.function",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.identityState",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.sourceState",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.dnp",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "record.placements",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "alias.mpn",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "alias.lcsc",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "alias.manufacturer",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "alias.function",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "routing.positivePrompts",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 56
+    },
+    {
+      "key": "routing.negativePrompts",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 56
+    },
+    {
+      "key": "source.sourceId",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.documentTitle",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.documentNumber",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.revision",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.documentDate",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.retrievalDate",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.authorityClass",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.availability",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.locator",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.printedPageLabel",
+      "decision": "PUBLISH",
+      "emitted": 179,
+      "withheld": 0
+    },
+    {
+      "key": "source.physicalPdfPageIndex",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 179
+    },
+    {
+      "key": "source.authoritativeUrl",
+      "decision": "PUBLISH",
+      "emitted": 174,
+      "withheld": 0
+    },
+    {
+      "key": "source.alternateAuthoritativeUrl",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 179
+    },
+    {
+      "key": "source.sha256",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 179
+    },
+    {
+      "key": "source.evidenceExtract",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 179
+    },
+    {
+      "key": "fact.factId",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.class",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.value",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.unit",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.conditions",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.locator",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.provenance",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.verdict",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.dependsOn",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "fact.expression",
+      "decision": "PUBLISH",
+      "emitted": 701,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.coverageId",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.domain",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.status",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.reason",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.factIds",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "coverage.blockingFactIds",
+      "decision": "PUBLISH",
+      "emitted": 347,
+      "withheld": 0
+    },
+    {
+      "key": "interaction.interactionId",
+      "decision": "PUBLISH",
+      "emitted": 22,
+      "withheld": 0
+    },
+    {
+      "key": "interaction.recordIds",
+      "decision": "PUBLISH",
+      "emitted": 22,
+      "withheld": 0
+    },
+    {
+      "key": "interaction.factIds",
+      "decision": "PUBLISH",
+      "emitted": 22,
+      "withheld": 0
+    },
+    {
+      "key": "interaction.conditions",
+      "decision": "PUBLISH",
+      "emitted": 22,
+      "withheld": 0
+    },
+    {
+      "key": "interaction.verdict",
+      "decision": "PUBLISH",
+      "emitted": 22,
+      "withheld": 0
+    },
+    {
+      "key": "integration.ruleId",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.ownerSkill",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.domain",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.recordIds",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.factIds",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.conditions",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.verdict",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.refusal",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationId",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationFactIds",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationExpression",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationResultKey",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationResults",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.calculationConditions",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.evidenceChainStage",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.evidenceChainStatus",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "integration.evidenceChainFactIds",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "pinMap.pinMapId",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "pinMap.symbol",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "pinMap.footprint",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "pinMap.pins",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "pinMap.reviewedBy",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 56
+    },
+    {
+      "key": "reference.document.sourceId",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.documentTitle",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.label",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.authorityClass",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.url",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.availability",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.document.documentKind",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "reference.footprint.packageId",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.footprint.name",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.footprint.path",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.model.path",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.model.offset",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.model.rotation",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.model.scale",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "reference.package.recordIds",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "corpus.counts",
+      "decision": "PUBLISH",
+      "emitted": 1,
+      "withheld": 0
+    },
+    {
+      "key": "asset.datasheetPdf",
+      "decision": "PUBLISH",
+      "emitted": 56,
+      "withheld": 0
+    },
+    {
+      "key": "asset.footprintPreview",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "asset.modelPreview",
+      "decision": "PUBLISH",
+      "emitted": 0,
+      "withheld": 0
+    },
+    {
+      "key": "asset.binary",
+      "decision": "DENY",
+      "emitted": 0,
+      "withheld": 0
+    }
+  ],
+  "urls": [
+    {
+      "sourceId": "src-bat54a-215-ds",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/99ec28ed45e994b15d2ad58c497baa00.pdf?productCode=C130910",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bat54a-215-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C130910",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bat54a-215-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
+    },
+    {
+      "sourceId": "src-bat54a-215-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bat54s-215-ds",
+      "url": "https://assets.nexperia.com/documents/data-sheet/BAT54S.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bat54s-215-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C47546",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bat54s-215-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bcm857bs-115-ds",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/f474d676f6460305a7be15b4629c0751.pdf?productCode=C105887",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bcm857bs-115-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105887",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-bcm857bs-115-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
+    },
+    {
+      "sourceId": "src-bcm857bs-115-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603jrnpo9bn220-ds",
+      "url": "https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603jrnpo9bn220-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105620",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603jrnpo9bn220-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603krx7r9bb104-ds",
+      "url": "https://yageogroup.com/download/specsheet/CC0603KRX7R9BB104",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603krx7r9bb104-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C14663",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cc0603krx7r9bb104-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cd74hc221m96-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/cd74hc221.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cd74hc221m96-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C133954",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cd74hc221m96-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cga5l2c0g1h104jt0y0n-ds",
+      "url": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_TDK-CGA5L2C0G1H104JT0Y0N_C338082.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cga5l2c0g1h104jt0y0n-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C338082",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cga5l2c0g1h104jt0y0n-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10a105kb8nnnc-dcbias",
+      "url": "https://product.samsungsem.com/mlcc/CL10A105KB8NNN.do",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10a105kb8nnnc-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C15849",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10a105kb8nnnc-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10a105kb8nnnc-spec",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10A105KB8NNN&type=specsheet",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10c102jb8nnnc-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C163508",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10c102jb8nnnc-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl10c102jb8nnnc-spec",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL10C102JB8NNN&type=specsheet",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl31a106kbhnnne-dcbias",
+      "url": "https://product.samsungsem.com/mlcc/CL31A106KBHNNN.do",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl31a106kbhnnne-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C13585",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl31a106kbhnnne-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-cl31a106kbhnnne-spec",
+      "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-everlight-204-10surd-ds",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/a0d8262a40a08c1d49bc80e5cf0795f6.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-everlight-204-10surd-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C99772",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-everlight-204-10surd-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-idc2-54-01-05pzs-doepfer-bus",
+      "url": "https://doepfer.de/a100_man/a100b_e.gif",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-idc2-54-01-05pzs-drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/b854cbc059d6c379ec779885f3297017.pdf?productCode=C7501626",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-idc2-54-01-05pzs-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C7501626",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-idc2-54-01-05pzs-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
+    },
+    {
+      "sourceId": "src-idc2-54-01-05pzs-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-littelfuse-1206l016wr-ds",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/a54e5411abf1153e443b4b285981f895.pdf?productCode=C151161",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-littelfuse-1206l016wr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C151161",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-littelfuse-1206l016wr-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
+    },
+    {
+      "sourceId": "src-littelfuse-1206l016wr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm13700mx-nopb-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/lm13700.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm13700mx-nopb-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C174050",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm13700mx-nopb-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm393bipwr-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm393bipwr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C2869777",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-lm393bipwr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-nexperia-2n7002-215-ds",
+      "url": "https://assets.nexperia.com/documents/data-sheet/2N7002.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-nexperia-2n7002-215-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C65189",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-nexperia-2n7002-215-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-opa4197ipwr-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/opa4197.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-opa4197ipwr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C2057327",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-opa4197ipwr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pts645sm13smtr92-drawing",
+      "url": "https://docs.rs-online.com/f61e/0900766b815a8e5f.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pts645sm13smtr92-ds",
+      "url": "https://www.farnell.com/datasheets/3762905.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pts645sm13smtr92-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C285488",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-pts645sm13smtr92-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ptv09a-4025f-b103-ds",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/PTV09.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ptv09a-4025f-b103-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C7262626",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ptv09a-4025f-b103-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C14675",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100rl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100rl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105588",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07100rl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0710kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0710kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C98220",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0710kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07130kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07130kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C163432",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07130kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0714k7l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0714k7l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C245912",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0714k7l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C22548",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071ml-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071ml-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105578",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-071ml-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0720kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0720kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105575",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0720kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072k2l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072k2l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C114662",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072k2l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072m49l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072m49l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C482797",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-072m49l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0730kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0730kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C100001",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0730kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07357kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07357kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C273760",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07357kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07402kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07402kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C874662",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07402kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0740k2l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0740k2l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C137723",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0740k2l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0747kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0747kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C105579",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0747kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07499kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07499kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C131054",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07499kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0749k9l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0749k9l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C114624",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0749k9l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-074k7l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-074k7l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C99782",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-074k7l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-075k6l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-075k6l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C114627",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-075k6l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07620kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07620kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C68737",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-07620kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0762kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0762kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C137694",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-0762kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-076k8l-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-076k8l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C114632",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc0603fr-076k8l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc1206fr-7w1kl-ds",
+      "url": "https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc1206fr-7w1kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C859155",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rc1206fr-7w1kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd0710kl-ds",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd0710kl-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C95204",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd0710kl-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd072k8l-ds",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd072k8l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C861306",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd072k8l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd074k99l-ds",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd074k99l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C723532",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd074k99l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd076k2l-ds",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd076k2l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C136960",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd076k2l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd077k15l-ds",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd077k15l-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C861562",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-rt0603brd077k15l-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc132pwr-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc132.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc132pwr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C132995",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc132pwr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc74pwr-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc74pwr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C6761",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-sn74hc74pwr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ss14-e3-61t-ds",
+      "url": "https://www.vishay.com/docs/88746/ss12.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ss14-e3-61t-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C47460",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ss14-e3-61t-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tc33x-2-103e-datasheet",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/TC33.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tc33x-2-103e-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C719176",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tc33x-2-103e-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tmux6112pwr-datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tmux6112.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tmux6112pwr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C2673384",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-tmux6112pwr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C908280",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "url": "https://web-static.partgenie.ai/component/docs/e65bcfd3a61b885a18ddf818b9b40739_2304140030_Dailywell-2MS1T1B1M2QES-5_C908280.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms1t1b1m2qes-5-official",
+      "url": "https://www.dailywell.com.tw/Templates/att/2M%20Series.pdf?lng=en",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms1t1b1m2qes-5-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms3t1b1m2qes-catalog-mirror",
+      "url": "https://static.chipdip.ru/lib/866/DOC027866893.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms3t1b1m2qes-catalog-specifications",
+      "url": "https://static.chipdip.ru/lib/866/DOC027866893.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms3t1b1m2qes-dw2",
+      "url": "https://www.thonk.co.uk/wp-content/uploads/2017/05/DW2-SPDT-ON-OFF-ON-2MS3T1B1M2QES.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms3t1b1m2qes-official",
+      "url": "https://www.dailywell.com.tw/Templates/att/2M%20Series.pdf?lng=en",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-toggle-2ms3t1b1m2qes-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ua78l05acdr-ds",
+      "url": "https://www.ti.com/lit/ds/symlink/ua78l.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ua78l05acdr-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C87360",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ua78l05acdr-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-wqp518ma-drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-wqp518ma-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
+    },
+    {
+      "sourceId": "src-wqp518ma-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    }
+  ],
+  "counts": {
+    "generatedPages": 60,
+    "publishedCoverageDomains": 347,
+    "publishedFacts": 701,
+    "publishedIntegrationRules": 0,
+    "publishedInteractions": 22,
+    "publishedPinMaps": 56,
+    "publishedRecords": 56,
+    "publishedSources": 179
+  }
+}

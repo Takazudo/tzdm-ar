@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-tmux6112pwr-logic-level",
+      "record_ids": [
+        "rec-tmux6112pwr"
+      ],
+      "fact_ids": [
+        "fact-tmux6112pwr-logic-thresholds"
+      ],
+      "conditions": "The select inputs are driven from +5 V logic, above the guaranteed high level.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

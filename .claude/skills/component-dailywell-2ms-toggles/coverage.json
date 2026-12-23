@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-exact-orderable-identity",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: manufacturer.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-manufacturer",
+        "fact-toggle-2ms1t1b1m2qes-5-lcsc-identity"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-manufacturer"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-pinout",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: contact.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-electrical-limits",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: operating temperature.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-operating-temperature"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-operating-temperature"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-project-operating-point",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-procurement",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms1t1b1m2qes-5-mechanical-fit",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-mechanical-fit"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-exact-orderable-identity",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "exact orderable identity",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: exact mpn, suffix equivalence, manufacturer.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-exact-mpn",
+        "fact-toggle-2ms3t1b1m2qes-suffix-equivalence",
+        "fact-toggle-2ms3t1b1m2qes-manufacturer"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-exact-mpn",
+        "fact-toggle-2ms3t1b1m2qes-suffix-equivalence",
+        "fact-toggle-2ms3t1b1m2qes-manufacturer"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-pinout",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "pinout",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: contact.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-contact"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-contact"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-electrical-limits",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "electrical limits",
+      "status": "OPEN",
+      "reason": "No manufacturer-hosted document confirms these facts, or a bench check decides them: operating temperature, drawing operating temperature.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-operating-temperature",
+        "fact-toggle-2ms3t1b1m2qes-drawing-operating-temperature"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-operating-temperature",
+        "fact-toggle-2ms3t1b1m2qes-drawing-operating-temperature"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-project-operating-point",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "project operating point",
+      "status": "OPEN",
+      "reason": "The values are calculated or simulated. No board of this design has been built or measured.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-application"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-procurement",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "procurement",
+      "status": "OPEN",
+      "reason": "Nothing is ordered or allocated. Stock is a dated observation.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-procurement"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-procurement"
+      ]
+    },
+    {
+      "coverage_id": "cov-toggle-2ms3t1b1m2qes-mechanical-fit",
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "domain": "mechanical fit",
+      "status": "OPEN",
+      "reason": "No assembled board exists.",
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-mechanical-fit"
+      ],
+      "blocking_fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-mechanical-fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-cd74hc221m96-pulse",
+      "record_ids": [
+        "rec-cd74hc221m96"
+      ],
+      "fact_ids": [
+        "fact-cd74hc221m96-pulse-width",
+        "fact-cd74hc221m96-k-factor"
+      ],
+      "conditions": "Measure the EOC width at the first power-up: 2 to 5 ms.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-cd74hc221m96-power-up",
+      "record_ids": [
+        "rec-cd74hc221m96"
+      ],
+      "fact_ids": [
+        "fact-cd74hc221m96-function"
+      ],
+      "conditions": "The state at power-up is not defined by the data sheet. EOC is masked until READY.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

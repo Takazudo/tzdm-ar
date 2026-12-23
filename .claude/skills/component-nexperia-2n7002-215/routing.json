@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-nexperia-2n7002-215",
+      "record_id": "rec-nexperia-2n7002-215",
+      "aliases": {
+        "mpn": [
+          "2N7002,215"
+        ],
+        "lcsc": [
+          "C65189"
+        ],
+        "manufacturer": [
+          "Nexperia"
+        ],
+        "function": [
+          "lamp shunt transistor"
+        ]
+      },
+      "positive": [
+        "check 2N7002,215 pinout",
+        "lamp shunt transistor 2N7002,215",
+        "audit C65189"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

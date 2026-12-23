@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "skill": "component-dailywell-2ms-toggles",
+  "records": [
+    {
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "line_id": "line-toggle-2ms1t1b1m2qes-5",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "2MS1T1B1M2QES-5",
+      "manufacturer": "Dailywell",
+      "lcsc": "C908280",
+      "package": "miniature toggle, SPDT ON-ON, 10-48 bushing (THT)",
+      "source_ids": [
+        "src-toggle-2ms1t1b1m2qes-5-official",
+        "src-toggle-2ms1t1b1m2qes-5-mirror",
+        "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+        "src-toggle-2ms1t1b1m2qes-5-project"
+      ],
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact",
+        "fact-toggle-2ms1t1b1m2qes-5-manufacturer",
+        "fact-toggle-2ms1t1b1m2qes-5-operating-temperature",
+        "fact-toggle-2ms1t1b1m2qes-5-lcsc-identity",
+        "fact-toggle-2ms1t1b1m2qes-5-application",
+        "fact-toggle-2ms1t1b1m2qes-5-procurement",
+        "fact-toggle-2ms1t1b1m2qes-5-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-toggle-2ms3t1b1m2qes",
+      "line_id": "line-toggle-2ms3t1b1m2qes",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "2MS3T1B1M2QES",
+      "manufacturer": "Dailywell",
+      "lcsc": "",
+      "package": "miniature toggle, SPDT ON-OFF-ON, 10-48 bushing (THT)",
+      "source_ids": [
+        "src-toggle-2ms3t1b1m2qes-official",
+        "src-toggle-2ms3t1b1m2qes-catalog-mirror",
+        "src-toggle-2ms3t1b1m2qes-dw2",
+        "src-toggle-2ms3t1b1m2qes-catalog-specifications",
+        "src-toggle-2ms3t1b1m2qes-project"
+      ],
+      "fact_ids": [
+        "fact-toggle-2ms3t1b1m2qes-exact-mpn",
+        "fact-toggle-2ms3t1b1m2qes-suffix-equivalence",
+        "fact-toggle-2ms3t1b1m2qes-contact",
+        "fact-toggle-2ms3t1b1m2qes-manufacturer",
+        "fact-toggle-2ms3t1b1m2qes-operating-temperature",
+        "fact-toggle-2ms3t1b1m2qes-drawing-operating-temperature",
+        "fact-toggle-2ms3t1b1m2qes-application",
+        "fact-toggle-2ms3t1b1m2qes-procurement",
+        "fact-toggle-2ms3t1b1m2qes-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

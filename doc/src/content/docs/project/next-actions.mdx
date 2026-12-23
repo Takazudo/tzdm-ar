@@ -1,0 +1,35 @@
+---
+title: "Next actions"
+description: "What is done, what is open, and what holds a prototype order."
+sidebar_position: 5
+---
+
+## The circuit is done, the board is next
+
+| Step | State |
+| --- | --- |
+| Circuit, netlist checks, logic check, simulation, parts evidence | Done |
+| [Board, panel and 3D model](https://github.com/Takazudo/tzdm-ar/issues/3) | Next |
+| [Complete documentation](https://github.com/Takazudo/tzdm-ar/issues/4) | After the board |
+
+The [build epic](https://github.com/Takazudo/tzdm-ar/issues/1) has the record. This site is not live yet: the owner has the settings for all tzdm modules made together.
+
+## Holds before any prototype order
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack nut, washer, plug and knob sizes have no source; the checks use trial values | Measure the supplied hardware |
+| WQP518MA and the three-position toggle have no adopted order code | Choose a supplier and an exact orderable string |
+| Which lever position closes which toggle contact | Try both toggle types |
+| The side of the header key against pin 1 | Compare one header with a real cable |
+| The data sheets of BCM857BS, BAT54A, the toggles, the button, the lamp and the fuse were read from distributor copies | Read the originals |
+
+## Bench checks on the first board
+
+- Real times at the ends and in the middle of both knobs, with the TIME trimmer
+- The feel of the curved shape, and any click at the fastest setting
+- Leakage at the timing capacitor: the longest setting must complete
+- Trigger thresholds with other modules, and short triggers
+- EOC width, lamp brightness, button feel
+- Short interruptions of the supply (brownout)

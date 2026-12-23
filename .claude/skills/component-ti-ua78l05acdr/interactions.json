@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ua78l05acdr-load",
+      "record_ids": [
+        "rec-ua78l05acdr"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-thermal"
+      ],
+      "conditions": "The loads are logic, resistors and the knobs, about 10 mA. Every level of the envelope follows this voltage, so ENV peaks at 1.6 times +5 V.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
