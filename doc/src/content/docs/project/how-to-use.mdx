@@ -1,0 +1,95 @@
+---
+title: "How to use it"
+description: "Patching the envelope, first test of a new board, TIME adjustment and the power cable."
+sidebar_position: 2
+---
+
+## Start with a gate and an amplifier
+
+1. Patch a gate or trigger into SIG, and ENV into the CV input of an amplifier or filter.
+2. Set MODE to AR, SHAPE to curved, RISE fully left and FALL to the middle.
+3. Play. FALL sets the length of the sound. RISE to the right softens the start.
+
+You need no patch to try it: TRIG does the same as a gate at SIG. Either one is the gate, and a press while SIG is high is not a new start.
+
+## Pick the mode by what plays it
+
+| You want | MODE | Patch |
+| --- | --- | --- |
+| Percussion, plucks | AR | Any trigger into SIG. The gate length does not matter |
+| Notes from a keyboard | ASR | The keyboard gate into SIG. The level stays at the top until you let go |
+| An LFO or a slow drone | LOOP | Nothing. RISE and FALL set the two slopes, up to about 190 Hz |
+
+A gate at SIG in LOOP starts a new rise early, so a clock can pull the LFO into step.
+
+## A positive CV makes a part longer
+
++1 V doubles the length of the rise or the fall, −1 V halves it. The CV adds to the knob, and it can go past the ends of the knob: from about 0.25 ms at −5 V to more than a minute at +5 V, by simulation. Times beyond the right end of the knob depend on the leakage of one chip, so a part may not finish there. Take the CV down and it goes on.
+
+To make loud notes shorter, invert the velocity voltage first.
+
+## Other patches
+
+- **Chain of envelopes:** EOC into SIG of the next envelope. Each one starts when the one before it has finished.
+- **Ring of two:** EOC of each into SIG of the other. Start it once with TRIG.
+- **Gate from an envelope:** STG is high (+5 V) during the rise or the fall, as STAGE selects. In LOOP it is a square wave with an adjustable width.
+- **Up and down around zero:** BIP goes from −5 to +5 V, for panning or vibrato. At rest it stands at −5 V, not at 0 V.
+- **With tzdm-fold:** ENV into FOLD CV with the depth to the right. The sound gets brighter with the envelope, and an amplifier behind it closes the sound.
+
+## What it does not do
+
+- There is no decay and no sustain level: ASR always holds at 8 V.
+- Below about 1 ms the start can click. That is normal for a fast envelope, and how loud it is stays a bench question.
+- The times move with the room temperature, most at the right end of the knobs: 1.6 times longer at 5 °C, a third shorter at 45 °C.
+- Very fast repeats have limits. The [truth table](/docs/architecture/truth-table/) lists them.
+
+## Patch it safely
+
+By calculation, a short from any output to ground does no harm, and neither do ±12 V on any jack, with the module on or off.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side, pins 1 and 2. That is the left side seen from the front, marked `-12 V RED STRIPE` on the rear.
+- The shroud takes a keyed socket one way only. A fully reversed cable is also blocked by a diode in each rail.
+- The side of the key against pin 1 comes from a distributor copy of the drawing. Compare the first cable with the marking on the board.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit of 60 mA. Set MODE to AR, SHAPE to linear and both knobs to the middle. Patch nothing. Stop at the first step that fails. The names in code style are marked pads on the rear.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure header pins 1 and 9, `VCC`, `VEE` and `+5V` to ground | No short |
+| 2. Rails | Switch on ±12 V. Measure `VCC` and `VEE` | At least 11.3 V each way |
+| 3. Current | Read both rails | About 25 mA from +12 V and 15 mA from −12 V, both estimates |
+| 4. Logic supply | Measure `+5V` | 4.75 to 5.25 V |
+| 5. Reset | Measure `READY` | Near +5 V |
+| 6. Idle | Measure `ENV_CORE`, `BOT`, `UP` and the BIP jack | 0 V within 20 mV; near +5 V; near 0 V; −5 V. Both lamps dark |
+| 7. Speed voltage | Measure `VB1` while you turn FALL through its range | About 0.27 V at the left, 0.03 V at the right |
+| 8. AR | Press TRIG | The RISE lamp grows brighter, then the FALL lamp fades. One contour, even if you hold the button |
+| 9. ASR | Hold TRIG, then let go | Rises, stays at 1.6 × `+5V`, about 8 V, both lamps dark. Falls when you let go |
+| 10. LOOP | Switch to LOOP | Repeats by itself, about six times a second |
+| 11. Outputs | Look at EOC and STG with an oscilloscope | EOC: a +5 V pulse of about 3.3 ms after each fall. STG: +5 V during the part that STAGE selects |
+| 12. Shorts | Short ENV, BIP, EOC and STG to ground, one after the other | Each recovers at once |
+
+If the rise never ends, compare `ENV_CORE` with 1.6 × `+5V`, and `TOP` with 0 V. The peak has to pass the top comparator, which stands about 0.2 V lower.
+
+## TIME is an optional adjustment
+
+The module works with the trimmer in the middle. The times can then be off by a factor of up to about three, both by the same amount. TIME is on the rear and stays reachable with the power cable plugged in. **Clockwise is longer.**
+
+Let the module warm up for ten minutes at normal room temperature. Leave both CV inputs open and set SHAPE to linear.
+
+**With an oscilloscope:**
+
+1. Set MODE to LOOP and turn RISE and FALL fully left.
+2. Look at STG with STAGE at RISE.
+3. Turn TIME until the pulse is 0.95 ms long.
+
+**Without an oscilloscope:**
+
+1. Set MODE to AR and turn RISE fully right.
+2. Press TRIG and time the RISE lamp until it goes dark.
+3. Turn TIME and repeat until it takes about 8 seconds.
+
+The first way makes the short end exact, the second the long end. Tolerances sit between them: with the short end at 0.95 ms the long end lies between 6 and 16 seconds.
