@@ -1815,21 +1815,21 @@
       "fact": "base-emitter-curve",
       "local": "5e3b746d180ef31a",
       "central": "b2e3ec3ef106a376",
-      "reason": ""
+      "reason": "Same value; the conditions here name the one simulation model of this module."
     },
     {
       "part": "Nexperia BCM857BS,115",
       "fact": "leakage",
       "local": "fa32c0a2106e3fcc",
       "central": "ade8e72510cc6ed0",
-      "reason": ""
+      "reason": "Same value; the conditions here give the collector-base voltage in this circuit."
     },
     {
       "part": "Nexperia BCM857BS,115",
       "fact": "matching",
       "local": "ddcab7122e74a4f9",
       "central": "ce2ad94824027b33",
-      "reason": ""
+      "reason": "Same value; the conditions here say what the mismatch does to the times and that the TIME trimmer covers it."
     }
   ]
 }
