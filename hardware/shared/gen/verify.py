@@ -53,8 +53,7 @@ PINS = {
     'pull-down': {'1': 'k', '2': 'k', '3': 'a'},                                                                           # BAT54A: common anode
     'clamp': {'1': 'a', '2': 'k', '3': 'mid'},                                                                             # BAT54S: anode 1, cathode 2, 3 common
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
-    'lamp': {'1': 'k', '2': 'a'},                                                                                          # LED_D3.0mm footprint: square pad 1 is the cathode
-    'pot': {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'},                                                  # PTV09A drawing
+    'slider': {'1': 'low', '2': 'wiper', '3': 'high', 'L': 'lamp-a', 'E': 'lamp-k', 'B': 'free'},                          # PTL drawing; the polarity of L and E is a hold
     'trim': {'1': 'ccw', '2': 'wiper', '3': 'cw'},                                                                         # TC33X drawing
     **dict.fromkeys(('toggle2', 'toggle3'), {'1': 'down', '2': 'common', '3': 'up'}),                                      # 2MS drawing; lever direction is a hold
     'button': {'1': 'a', '2': 'a', '3': 'b', '4': 'b'},                                                                    # PTS645 drawing: 1-2 and 3-4 are joined
@@ -183,7 +182,7 @@ def _power(t: Trace) -> None:
     t.holds(feed, '100R 1u regulator.in', '+5 V supply, regulator input')
     t.between(feed, gnd, '1u', '+5 V supply, regulator input')
     t.between(p5, gnd, '10u', '+5 V supply, output')
-    t.holds(p5, 'regulator.out 10u 5*100n 3*nand.v+ flipflop.v+ oneshot.v+ 2*pot.cw trim.cw 2*button.a toggle3.common 2*clamp.k clamp.mid 20k 3*4.7k 2.2k 10k '
+    t.holds(p5, 'regulator.out 10u 5*100n 3*nand.v+ flipflop.v+ oneshot.v+ 2*slider.high trim.cw 2*button.a toggle3.common 2*clamp.k clamp.mid 20k 3*4.7k 2.2k 10k '
             '3*100k 47k 14.7k 30k 2.8k0.1 100k flipflop.d flipflop.clear flipflop.preset oneshot.r oneshot.a oneshot.rc', '+5 V loads')
     for ref, kind in t.kinds.items():
         if kind in ('nand', 'flipflop', 'oneshot', 'comparator', 'switch'):
@@ -211,9 +210,9 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
             t.need(t.loose((ref, 'TN')), f'{name} jack: switch contact is on {t.at.get((ref, "TN"))}')
     pot = {}
     for ref, (name, *_) in spec.POTS.items():
-        pot[name] = {n: t.pin(ref, n) for n in ('ccw', 'wiper', 'cw')}
-        t.need((pot[name]['ccw'], pot[name]['cw']) == (gnd, p5), f'{name} pot: clockwise is not +5 V')
-        t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
+        pot[name] = {n: t.pin(ref, n) for n in ('low', 'wiper', 'high', 'lamp-a', 'lamp-k')}
+        t.need((pot[name]['low'], pot[name]['high']) == (gnd, p5), f'{name} slider: up is not +5 V')
+        t.need(t.loose((ref, 'B')), f'{name} slider: pin B is connected')
     lever = {name: {n: t.pin(ref, n) for n in ('down', 'common', 'up')} for ref, (name, *_) in spec.TOGGLES.items()}
 
     # Gate comparator with SIG and the button, reset comparator
@@ -341,10 +340,10 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     t.holds(stg, 'nand.out 20k', 'STG')
     unused = t.gate('unused gate', gnd)
     t.need(unused is not None and unused.startswith('unconnected-'), 'unused gate: its output is connected')
-    for ref, name in spec.LAMPS.items():
-        lit = t.pin(ref, 'a')
-        t.holds(lit, 'lamp.a 5.6k fet.d', f'{name} lamp'), t.between(lit, env, '5.6k', f'{name} lamp')
-        t.need(t.pin(ref, 'k') == gnd, f'{name} lamp: the cathode is not on GND')
+    for name, its in pot.items():
+        lit = its['lamp-a']
+        t.holds(lit, 'slider.lamp-a 5.6k fet.d', f'{name} lamp'), t.between(lit, env, '5.6k', f'{name} lamp')
+        t.need(its['lamp-k'] == gnd, f'{name} lamp: the cathode is not on GND')
         shunt, _ = t.owner(lit, 'fet.d', f'{name} lamp')
         t.need(shunt and (t.pin(shunt, 'g'), t.pin(shunt, 's')) == ({'RISE': rise_n, 'FALL': fall_n}[name], gnd), f'{name} lamp: wrong shunt transistor')
 
@@ -386,7 +385,7 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
         node = t.across(bend, '1M', f'{name} curve')
         t.holds(node, '130k 357k 1M 100k 22p opamp.in-', f'{name} speed')
         out, level = t.amp(node, '-', f'{name} speed')
-        t.between(node, pot[name]['wiper'], '130k', f'{name} knob'), t.holds(pot[name]['wiper'], 'pot.wiper 130k', f'{name} knob')
+        t.between(node, pot[name]['wiper'], '130k', f'{name} knob'), t.holds(pot[name]['wiper'], 'slider.wiper 130k', f'{name} knob')
         t.between(node, tip[f'{name} CV'], '357k', f'{name} CV'), t.holds(tip[f'{name} CV'], 'jack.tip 357k', f'{name} CV')
         t.between(node, out, '100k', f'{name} speed'), t.between(node, out, '22p', f'{name} speed')
         t.holds(out, 'opamp.out 100k 22p switch.s', f'{name} speed')
@@ -543,8 +542,8 @@ MUTATIONS = {
     'exchanged top and bottom outputs': (r'TOP|BOT', swap('U6.1', 'U6.7')),
     'top hysteresis on the wrong side': (r'top level|TOP|half of ENV', move(('R92.2', 'U6.2'))),
     # Speed
-    'a reversed RISE pot': (r'RISE pot: clockwise', swap('RV1.1', 'RV1.3')),
-    'a reversed FALL pot': (r'FALL pot: clockwise', swap('RV2.1', 'RV2.3')),
+    'a reversed RISE slider': (r'RISE slider: up', swap('RV1.1', 'RV1.3')),
+    'a reversed FALL slider': (r'FALL slider: up', swap('RV2.1', 'RV2.3')),
     'a wiper swapped with an end': (r'RISE', swap('RV1.2', 'RV1.3')),
     'swapped CV jacks': (r'(RISE|FALL) CV', swap('J2.T', 'J3.T')),
     'the curve with the same sign on both stages': (r'curve', move(('R59.1', 'SW2.2'))),
@@ -563,8 +562,8 @@ MUTATIONS = {
     # Outputs and panel
     'exchanged STAGE contacts': (r'STAGE', swap('SW3.1', 'SW3.3')),
     'exchanged SHAPE contacts': (r'SHAPE', swap('SW2.1', 'SW2.3')),
-    'exchanged lamps': (r'lamp', swap('D21.2', 'D22.2')),
-    'a reversed lamp': (r'RISE lamp', swap('D21.1', 'D21.2')),
+    'exchanged lamps': (r'lamp', swap('RV1.L', 'RV2.L')),
+    'a reversed lamp': (r'RISE lamp', swap('RV1.L', 'RV1.E')),
     'a lamp transistor of the other stage': (r'lamp|RISE_N', swap('Q2.1', 'Q3.1')),
     'a lamp transistor with exchanged drain and source': (r'lamp', swap('Q2.2', 'Q2.3')),
     'exchanged EOC and STG outputs': (r'EOC|STG', swap('R105.1', 'R107.1')),

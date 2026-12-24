@@ -15,8 +15,8 @@ flowchart TB
   M["MODE"] --> FF
   FF -- "target 8 V or 0 V" --> FO["Speed-limited follower, LM13700 and 100 nF"]
   FF -- "selects RISE or FALL" --> SW["Stage switch"]
-  R["RISE knob + CV"] --> SW
-  F["FALL knob + CV"] --> SW
+  R["RISE slider + CV"] --> SW
+  F["FALL slider + CV"] --> SW
   SW --> EX["Exponential converter"] -- "current" --> FO
   FO --> ENV((ENV))
   FO --> BIP((BIP))
@@ -27,13 +27,13 @@ flowchart TB
 
 The flip-flop sets a target of 8 V or 0 V. The LM13700 charges the timing capacitor towards that target with a current that the exponential converter sets. Near the target the current fades out by itself, so the envelope settles there and holds. No extra clamp is needed.
 
-![Envelope contours, linear and curved, for knobs at the left, middle and right](/simulation/contours.svg)
+![Envelope contours, linear and curved, for sliders at the bottom, middle and top](/simulation/contours.svg)
 
-## Equal turns of a knob multiply the time by the same factor
+## Equal steps of a slider multiply the time by the same factor
 
-The converter turns a voltage into a current: 60 mV more at its input gives ten times less current, and so a stage ten times longer. A knob covers about 13 octaves, and 1 V at a CV jack is one octave. The [exponential converter](/docs/architecture/exponential-converter/) has its own page.
+The converter turns a voltage into a current: 60 mV more at its input gives ten times less current, and so a stage ten times longer. A slider covers about 13 octaves, and 1 V at a CV jack is one octave. The [exponential converter](/docs/architecture/exponential-converter/) has its own page.
 
-![Length of a stage against knob position](/simulation/time-law.svg)
+![Length of a stage against slider position](/simulation/time-law.svg)
 
 Both pictures are simulated, not measured.
 
@@ -65,7 +65,7 @@ Two small delays matter:
 | --- | --- |
 | Gate input | 100 kΩ load, 100 kΩ series, BAT54S clamp; threshold 1.67 V with 1 MΩ hysteresis. The button lifts the same node through a diode |
 | Reset | 100 kΩ and 1 µF: about 40 ms |
-| RISE and FALL summing amplifiers | Knob through 130 kΩ, CV through 357 kΩ, curve through 1 MΩ, feedback 100 kΩ and 22 pF, at 2.02 V |
+| RISE and FALL summing amplifiers | Slider through 130 kΩ, CV through 357 kΩ, curve through 1 MΩ, feedback 100 kΩ and 22 pF, at 2.02 V |
 | Speed limits | 4.7 kΩ and BAT54S to 0 V and +5 V, then 10 kΩ / 1 kΩ |
 | Converter | BCM857BS pair, 19 µA through 620 kΩ. 6.8 kΩ limits the LM13700 current to 1.74 mA |
 | TIME trimmer | 10 kΩ through 62 kΩ, at a reference of about 0.2 V (30 kΩ / 1 kΩ) |
@@ -77,7 +77,7 @@ Two small delays matter:
 | EOC | 47 kΩ and 100 nF C0G: 3.3 ms |
 | Every output | 1 kΩ, 0.5 W, outside the feedback loop |
 
-The target, the comparators and the knobs all follow the +5 V supply, so its tolerance does not change the times. It does change the height: ENV peaks at 1.6 × the supply, 7.6 to 8.4 V.
+The target, the comparators and the sliders all follow the +5 V supply, so its tolerance does not change the times. It does change the height: ENV peaks at 1.6 × the supply, 7.6 to 8.4 V.
 
 ## Nets
 
@@ -94,7 +94,7 @@ The target, the comparators and the knobs all follow the +5 V supply, so its tol
 | `IABC` | U3.1 | Current into the LM13700 |
 | `CAP` | U3.5, C81, U2.3 | Timing capacitor. Only about 40 nA at the longest setting |
 | `ENV_CORE` | U2.1 | Envelope before the output resistor |
-| `VCC`, `VEE`, `+5V` | supply pins | Rails behind the diodes and fuses; logic and knobs |
+| `VCC`, `VEE`, `+5V` | supply pins | Rails behind the diodes and fuses; logic and sliders |
 
 `hardware/shared/gen/spec.py` is the complete list.
 

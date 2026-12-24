@@ -97,7 +97,7 @@ function verify(spec, readSource = read) {
 }
 
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks, potentiometers, toggles, button and lamps', rear: 'Rear parts and power header', hardware: 'Knobs, nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
+const PARTS = { board: 'Board', panel: 'Panel', front: 'Jacks, sliders, toggles and button', rear: 'Rear parts and power header', hardware: 'Nuts and washers (trial)', harness: 'Power cable plug and bend (trial)' };
 const HIDDEN = new Set(['harness']);
 const LAYERS = { substrate: 'Board substrate', mask: 'Solder mask', silk: 'Silkscreen', pads: 'Exposed pads', metal: 'Panel metal', print: 'Panel print', derived: 'Shapes from maker drawings (not vendor CAD)', family: 'KiCad package models (display only)', envelope: 'Envelopes and trial sizes' };
 
@@ -156,7 +156,7 @@ function page(spec, variant, nodes) {
 <ul class="notes">
 <li>The board comes from the KiCad files. Copper under the solder mask is not drawn.</li>
 <li>The panel is 2.0 mm black anodised aluminium with white print, drawn by the same program as its KiCad file. Nut colours: black for inputs, red for outputs.</li>
-<li>Jacks, potentiometers and the power header are built from their manufacturer drawings. They are not vendor CAD, and the terminals, knobs, nuts, washers and the power cable use trial sizes.</li>
+<li>Jacks, sliders and the power header are built from their manufacturer drawings. They are not vendor CAD, and the terminals, nuts, washers and the power cable use trial sizes.</li>
 <li>The other rear parts are generic KiCad package models. The TIME trimmer is a plain block of the largest size.</li>
 <li>This is a digital model, not proof that the parts fit.</li>
 </ul>

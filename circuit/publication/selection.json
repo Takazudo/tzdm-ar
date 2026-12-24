@@ -2,11 +2,9 @@
   "schema_version": 1,
   "recordIds": [
     "rec-wqp518ma",
-    "rec-ptv09a-4025f-b103",
     "rec-toggle-2ms1t1b1m2qes-5",
     "rec-toggle-2ms3t1b1m2qes",
     "rec-pts645sm13smtr92",
-    "rec-everlight-204-10surd",
     "rec-idc2-54-01-05pzs",
     "rec-lm13700mx-nopb",
     "rec-opa4197ipwr",
@@ -56,7 +54,8 @@
     "rec-cc0603krx7r9bb104",
     "rec-cga5l2c0g1h104jt0y0n",
     "rec-cl10a105kb8nnnc",
-    "rec-cl31a106kbhnnne"
+    "rec-cl31a106kbhnnne",
+    "rec-ptl30-10r0-103b2"
   ],
   "sourceIds": [
     "src-bat54a-215-ds",
@@ -93,9 +92,6 @@
     "src-cl31a106kbhnnne-jlcpcb",
     "src-cl31a106kbhnnne-project",
     "src-cl31a106kbhnnne-spec",
-    "src-everlight-204-10surd-ds",
-    "src-everlight-204-10surd-jlcpcb",
-    "src-everlight-204-10surd-project",
     "src-idc2-54-01-05pzs-doepfer-bus",
     "src-idc2-54-01-05pzs-drawing",
     "src-idc2-54-01-05pzs-jlcpcb",
@@ -121,9 +117,6 @@
     "src-pts645sm13smtr92-ds",
     "src-pts645sm13smtr92-jlcpcb",
     "src-pts645sm13smtr92-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -237,7 +230,10 @@
     "src-ua78l05acdr-project",
     "src-wqp518ma-drawing",
     "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project"
+    "src-wqp518ma-project",
+    "src-ptl30-10r0-103b2-ds",
+    "src-ptl30-10r0-103b2-jlcpcb",
+    "src-ptl30-10r0-103b2-project"
   ],
   "linkableSourceIds": [
     "src-bat54a-215-ds",
@@ -274,9 +270,6 @@
     "src-cl31a106kbhnnne-jlcpcb",
     "src-cl31a106kbhnnne-project",
     "src-cl31a106kbhnnne-spec",
-    "src-everlight-204-10surd-ds",
-    "src-everlight-204-10surd-jlcpcb",
-    "src-everlight-204-10surd-project",
     "src-idc2-54-01-05pzs-doepfer-bus",
     "src-idc2-54-01-05pzs-drawing",
     "src-idc2-54-01-05pzs-jlcpcb",
@@ -302,9 +295,6 @@
     "src-pts645sm13smtr92-ds",
     "src-pts645sm13smtr92-jlcpcb",
     "src-pts645sm13smtr92-project",
-    "src-ptv09a-4025f-b103-ds",
-    "src-ptv09a-4025f-b103-jlcpcb",
-    "src-ptv09a-4025f-b103-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -418,18 +408,16 @@
     "src-ua78l05acdr-project",
     "src-wqp518ma-drawing",
     "src-wqp518ma-primary-unavailable",
-    "src-wqp518ma-project"
+    "src-wqp518ma-project",
+    "src-ptl30-10r0-103b2-ds",
+    "src-ptl30-10r0-103b2-jlcpcb",
+    "src-ptl30-10r0-103b2-project"
   ],
   "documentSelections": [
     {
       "recordId": "rec-wqp518ma",
       "sourceId": "src-wqp518ma-drawing",
       "documentKind": "drawing"
-    },
-    {
-      "recordId": "rec-ptv09a-4025f-b103",
-      "sourceId": "src-ptv09a-4025f-b103-ds",
-      "documentKind": "datasheet"
     },
     {
       "recordId": "rec-toggle-2ms1t1b1m2qes-5",
@@ -444,11 +432,6 @@
     {
       "recordId": "rec-pts645sm13smtr92",
       "sourceId": "src-pts645sm13smtr92-ds",
-      "documentKind": "datasheet"
-    },
-    {
-      "recordId": "rec-everlight-204-10surd",
-      "sourceId": "src-everlight-204-10surd-ds",
       "documentKind": "datasheet"
     },
     {
@@ -700,12 +683,17 @@
       "recordId": "rec-cl31a106kbhnnne",
       "sourceId": "src-cl31a106kbhnnne-spec",
       "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-ptl30-10r0-103b2",
+      "sourceId": "src-ptl30-10r0-103b2-ds",
+      "documentKind": "datasheet"
     }
   ],
   "documentExceptions": [],
   "expect": {
-    "records": 56,
-    "sources": 179,
+    "records": 55,
+    "sources": 176,
     "integrationRules": 0,
     "packages": 0
   }

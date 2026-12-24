@@ -37,16 +37,14 @@ D, S, T = 'dimensioned', 'scaled', 'trial'      # printed on a drawing; measured
 SOURCES = {
     'src-wqp518ma-drawing': ('Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
                              '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
-    'src-ptv09a-4025f-b103-ds': ('Bourns PTV09 Series data sheet, rev 01/25: PTV09A-4 side and rear views, F-Type shaft table',
-                                 '411cdb6a62e61f9c5bc2df76ed64ee21d7bcfbee035c1ba36beff08c43f28558'),
+    'src-ptl30-10r0-103b2-ds': ('Bourns PTL Series data sheet: 30 mm Length of Travel, page 2, with Mounting Hole Detail',
+                                '4a050208d107f7251006af682ece619a67cb0189330f0b18515828372ecb9a4a'),
     'src-idc2-54-01-05pzs-drawing': ('XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1',
                                '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60'),
     'src-toggle-2ms3t1b1m2qes-dw2': ('Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting; second sheet HARDWARE rev B',
                                      '1fa575eb2679dd10fffd94c1bb3dbaf8ecff15b528c2a971e2caf32effa73448'),
     'src-pts645sm13smtr92-drawing': ('C&K PTS645 Series data sheet, page B-92: 13.0 MM HEIGHT ONLY and PCB LAYOUT',
                                      'a99dd963d4d0f7263ac0f80cf8d4aa14d812bb206aa5061bd30bb394eaa4eb90'),
-    'src-everlight-204-10surd-ds': ('Everlight data sheet 204-10SURD/S530-A3, DLE-0002912 Rev. 5: Package Dimensions, page 4 (tolerance +/-0.25)',
-                                    'a0d1c9306934e79cb49eb48cb9a85d0a4dad21aad1f55342c24c7a4812391d34'),
     'src-61201023021-ds': ('Wurth Elektronik 61201023021 rev 001.001, page 1/6: a fit reference, not a fitted part',
                            '261f22de9c40c0fbcee220d51adb132114c6bc2d45d9c75bbb358244b5105cde'),
 }
@@ -62,13 +60,13 @@ PARAMS = {
         'sleeve_tab_out': (1.5, D, 'front view, sleeve tab 1.5 beyond the body'), 'tolerance': (0.15, D, 'title block TOLERANCE +/-0.15'),
         'washer_h': (0.3, T, 'UNSOURCED, project trial'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
     },
-    'pot': {
-        'body_w': (10.0, D, 'rear view, 10.0 body width'), 'axis_to_top': (5.5, D, 'rear view, 5.5 shaft axis to body top'),
-        'axis_to_bottom': (5.5, S, 'rear view line work, about 5.5 below the axis'), 'housing_depth': (6.8, D, 'side view, 6.8 from the seating face to the housing front'),
-        'front_feature': (1.2, D, 'side view, 1.2 lugs ahead of the housing front'), 'front_feature_half': (4.25, S, 'side view line work, half height of the front plate'),
-        'shaft_d': (6.0, D, 'F-Type shaft 6.0 +0.0/-0.1'), 'shaft_l': (25.0, D, 'F-Type table, L = 25 +/-0.5 from the seating face'),
-        'terminal_len': (3.8, D, 'side view, 3.8 behind the seating face (tab tip; the terminals scale shorter)'),
-        'knob_d': (12.0, T, 'UNSOURCED, project trial'),
+    'slider': {
+        'body_w': (9.0, D, 'top view, 9.0 +/-0.5'), 'body_l': (45.0, D, 'top view, 45.0 +/-0.5'),
+        'body_depth': (7.0, D, 'side view, 7.0 +/-0.5 from the board to the mounting surface'),
+        'travel': (30.0, D, 'side view, 30.0 +/-0.5'), 'lever_w': (2.05, D, 'end view, 2.05 +/-0.1'), 'lever_l': (6.0, D, 'side view, 6.0 +/-0.1'),
+        'lever_base_l': (6.6, D, 'side view, 6.6 at the foot of the lever'), 'lever_h': (10.0, D, 'side view and How To Order, L = 10 +/-0.5 above the mounting surface'),
+        'window_h': (3.0, D, 'side view, 3.0 height of the lamp window'), 'window_l': (2.8, S, 'side view line work, length of the lamp window'),
+        'terminal_len': (3.5, D, 'side view, 3.5 +/-0.5'),
     },
     'toggle': {
         'body_l': (8.13, D, 'front view, 8.13 along the terminal row'), 'body_w': (5.08, D, 'front view, 5.08'),
@@ -86,12 +84,6 @@ PARAMS = {
         'lead_w': (0.7, D, '13.0 mm height drawing, 0.7 +/-0.1'), 'lead_t': (0.3, D, '13.0 mm height drawing, 0.3 +0/-0.02'),
         'travel': (0.3, T, 'UNSOURCED, project trial; the data sheet gives no travel'),
     },
-    'lamp': {
-        'lens_d': (3.0, D, 'lens dia 3.0 +/-0.2'), 'flange_d': (4.0, D, 'flange dia 4.0 +/-0.3'), 'flange_h': (1.0, D, 'flange 1.0 +/-0.2 thick'),
-        'height': (5.2, D, 'lens tip 5.2 +/-0.3 from the flange underside'), 'lead': (0.5, D, 'leads 0.5'), 'pitch': (2.54, D, 'lead pitch 2.54'),
-        'seat': (8.0, T, 'project choice: the flange front touches the panel rear, 9.0 in front of the board'),
-        'terminal_len': (3.5, T, 'project choice: leads cut after soldering; the shorter lead is 14.5 long'),
-    },
     'power': {
         'length': (20.3, D, 'B + 7.6 = 20.30 +/-0.3'), 'width': (8.9, D, 'top view, 8.90 +/-0.15'), 'body_depth': (8.9, D, 'front view, 8.90 +/-0.15'),
         'cavity': (6.5, D, 'front view, 6.50 from the rim to the floor'), 'terminal_len': (3.2, D, 'front view, 3.20 +/-0.25'), 'contact': (0.64, D, '0.64 SQ'),
@@ -102,19 +94,17 @@ PARAMS = {
     },
 }
 P = {model: {k: v[0] for k, v in values.items()} for model, values in PARAMS.items()}
-KIND = {spec.JACK_FP: 'jack', spec.POT_FP: 'pot', spec.TOGGLE_FP: 'toggle', spec.BUTTON_FP: 'button', spec.LAMP_FP: 'lamp', spec.POWER_FP: 'power'}
+KIND = {spec.JACK_FP: 'jack', spec.SLIDER_FP: 'slider', spec.TOGGLE_FP: 'toggle', spec.BUTTON_FP: 'button', spec.POWER_FP: 'power'}
 # asset, record, maker, MPN, sources, open physical checks
 MODELS = {
     'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
-    'pot': ('geom-ptv09a-4025f-b103', 'rec-ptv09a-4025f-b103', 'Bourns', 'PTV09A-4025F-B103', ['src-ptv09a-4025f-b103-ds'],
-            ['front plate extent', 'knob fit on the 25 mm shaft']),
+    'slider': ('geom-ptl30-10r0-103b2', 'rec-ptl30-10r0-103b2', 'Bourns', 'PTL30-10R0-103B2', ['src-ptl30-10r0-103b2-ds'],
+               ['which of the pins L and E is the anode, and what B is', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
     'toggle': ('geom-2ms-t1b1m2', 'rec-toggle-2ms1t1b1m2qes-5', 'Dailywell', '2MS1T1B1M2QES-5 and 2MS3T1B1M2QES', ['src-toggle-2ms3t1b1m2qes-dw2'],
                ['equivalence of the drawn part and both ordered parts', 'lever direction against the closed contact', 'nut and washer']),
     'button': ('geom-pts645sm13smtr92', 'rec-pts645sm13smtr92', 'C&K', 'PTS645SM13SMTR92 LFS', ['src-pts645sm13smtr92-drawing'],
                ['stem in its panel hole', 'travel and height above the panel']),
-    'lamp': ('geom-everlight-204-10surd', 'rec-everlight-204-10surd', 'Everlight', '204-10SURD/S530-A3', ['src-everlight-204-10surd-ds'],
-             ['lens in its panel hole', 'height of the hand-soldered lamp']),
     'power': ('geom-idc2-54-01-05pzs', 'rec-idc2-54-01-05pzs', 'XUNPU', 'IDC2.54-01-05PZS', ['src-idc2-54-01-05pzs-drawing', 'src-61201023021-ds'],
               ['side of the key slot against pin 1', 'height of a mated cable']),
 }
@@ -179,11 +169,11 @@ def _jack(p, fp):
             _f('sleeve-tab', ('rect', -w, top - p['sleeve_tab_out'], w, top), 0, p['sleeve_tab_out'])]
 
 
-def _pot(p, fp):
-    w, front = p['body_w'] / 2, p['housing_depth'] + p['front_feature']
-    return [_f('body', ('rect', -w, -p['axis_to_top'], w, p['axis_to_bottom']), 0, p['housing_depth']),
-            _f('plate', ('rect', -w, -p['front_feature_half'], w, p['front_feature_half']), p['housing_depth'], front),
-            _f('shaft', _round(p['shaft_d']), front, p['shaft_l'])]
+def _slider(p, fp):
+    """The lever is drawn in the middle of its travel."""
+    d, top = p['body_depth'], p['body_depth'] + p['lever_h']
+    return [_f('body', _box(p['body_w'], p['body_l']), 0, d), _f('lever', _box(p['lever_w'], p['lever_l']), d, top),
+            _f('window', _box(p['lever_w'] + 0.05, p['window_l']), top - p['window_h'], top + 0.02, 'envelope')]
 
 
 def _toggle(p, fp):
@@ -200,13 +190,6 @@ def _button(p, fp):
               for n, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)), 1))]
 
 
-def _lamp(p, fp):
-    """The lens stands free of the board, so that it reaches through the panel."""
-    seat, half = p['seat'], p['pitch'] / 2
-    return [_f('flange', _round(p['flange_d']), seat, seat + p['flange_h']), _f('lens', _round(p['lens_d']), seat + p['flange_h'], seat + p['height']),
-            *(_f(f'lead-{n}', _box(p['lead'], p['lead'], x), 0, seat) for n, x in (('k', -half), ('a', half)))]
-
-
 def _power(p, fp):
     """Shrouded header with the mated cable socket and the room its cable needs."""
     cx, cy, *_ = _middle(fp)
@@ -217,7 +200,7 @@ def _power(p, fp):
             _f('cable-bend', cable, floor + p['socket_h'], floor + p['socket_h'] + p['bend'], 'envelope', 'harness')]
 
 
-SHAPES = {'jack': _jack, 'pot': _pot, 'toggle': _toggle, 'button': _button, 'lamp': _lamp, 'power': _power}
+SHAPES = {'jack': _jack, 'slider': _slider, 'toggle': _toggle, 'button': _button, 'power': _power}
 
 
 def features(footprint: str) -> list[dict]:
@@ -234,15 +217,12 @@ def features(footprint: str) -> list[dict]:
 
 
 def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]:
-    """Washer and nut in front of the panel, and a trial knob, over a board whose front face is front_z behind the panel."""
+    """Washer and nut in front of the panel, over a board whose front face is front_z behind the panel."""
     kind, h = KIND[footprint], front_z + panel_t
     p, out = P[kind], []
     if 'nut_d' in p:
         out = [_f('washer', _round(p.get('washer_d', p['nut_d'])), h, h + p['washer_h'], 'envelope'),
                _f('nut', _round(p['nut_d']), h + p['washer_h'], h + p['washer_h'] + p['nut_h'], 'envelope')]
-        h += p['washer_h'] + p['nut_h']
-    if 'knob_d' in p:
-        out.append(_f('knob', _round(p['knob_d']), h + 1.0, p['shaft_l'] + 1.0, 'envelope'))
     return [dict(f, group='hardware') for f in out]
 
 
@@ -332,9 +312,9 @@ def clearance(a, b) -> float:
 # --- meshes ---------------------------------------------------------------------------------------------------
 
 METAL, DARK = (188, 190, 194), (30, 30, 32)
-COLOURS = {'body': (52, 52, 56), 'plate': (120, 122, 126), 'collar': METAL, 'thread': METAL, 'shaft': (74, 78, 84),
-           'lever': METAL, 'lead': METAL, 'stem': DARK, 'rivets': DARK, 'lens': (196, 32, 28), 'flange': (196, 32, 28), 'sleeve': METAL, 'washer': (150, 152, 156), 'nut': (150, 152, 156),
-           'knob': (64, 68, 76), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
+COLOURS = {'body': (52, 52, 56), 'collar': METAL, 'thread': METAL, 
+           'lever': METAL, 'lead': METAL, 'stem': DARK, 'rivets': DARK, 'window': (255, 70, 60), 'sleeve': METAL, 'washer': (150, 152, 156), 'nut': (150, 152, 156),
+           'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" font-family="system-ui, sans-serif" font-size="13">
-<title>Time against knob travel, simulated</title>
-<desc>Simulated, not measured. Circuit bf81d70192656f2ed1aa49914ccf8225170729528ecbbb0bc0c25721ab6e2018</desc>
+<title>Time against slider travel, simulated</title>
+<desc>Simulated, not measured. Circuit eedfe3a1f6b043278d1d9df8c6f05807d5d028c27c5af987e8e3841db882bb1f</desc>
 <rect width="680" height="400" rx="6" fill="#ffffff"/>
 <text x="80.0" y="32.0" fill="#1f2328" font-weight="600">Length of a linear rise, 0 V at the CV input</text>
 <line x1="80" x2="640" y1="344.0" y2="344.0" stroke="#d8dee4"/>
@@ -28,5 +28,5 @@
 <line x1="640.0" x2="640.0" y1="44" y2="344" stroke="#d8dee4"/>
 <text x="640.0" y="362.0" fill="#59636e" text-anchor="middle">100 %</text>
 <polyline points="80.0,295.1 108.0,287.6 136.0,277.9 164.0,268.0 192.0,258.1 220.0,248.1 248.0,238.1 276.0,228.0 304.0,218.0 332.0,208.0 360.0,197.9 388.0,187.9 416.0,177.8 444.0,167.7 472.0,157.5 500.0,147.3 528.0,137.0 556.0,126.7 584.0,116.2 612.0,105.7 640.0,97.1" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
-<text x="360.0" y="384.0" fill="#59636e" text-anchor="middle">RISE knob, share of its travel</text>
+<text x="360.0" y="384.0" fill="#59636e" text-anchor="middle">RISE slider, share of its travel</text>
 </svg>

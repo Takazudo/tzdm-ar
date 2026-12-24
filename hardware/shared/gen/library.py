@@ -5,8 +5,8 @@
     python3 library.py --check                 # offline: committed files match the receipt and the generated files
     python3 library.py --check --sources DIR   # also rebuild from the checkouts and compare
 
-All footprints and package models are copies from the source repositories with only the library name changed: pads and drills are
-untouched. So are most symbols; the others are drawn here from their data sheets.
+Footprints and package models are copies from the source repositories with only the library name changed: pads and drills are
+untouched. So are most symbols. The slider footprint and the other symbols are drawn here from their data sheets.
 """
 from __future__ import annotations
 
@@ -26,15 +26,14 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
-           'sh': ('https://github.com/Takazudo/tzdm-sh', '79781c23db9d405501b81880876ecd2f0b8c37b0'),
-           'mix5': ('https://github.com/Takazudo/tzdm-mix5', 'aa8e61a5211c5c0986691e627845dd5e6c908db0')}
+           'sh': ('https://github.com/Takazudo/tzdm-sh', '79781c23db9d405501b81880876ecd2f0b8c37b0')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PTV09A', 'TC33X', 'PWR_FLAG', 'Toggle_SPDT',
+COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'TC33X', 'PWR_FLAG', 'Toggle_SPDT',
                            'LM393BIPWR', 'TMUX6112PWR', 'BAT54S'), 'osc'),
-          **dict.fromkeys(('UA78L05ACDR', 'CD74HC221', 'PTS645_SMT'), 'sh'), 'LED': 'mix5'}
+          **dict.fromkeys(('UA78L05ACDR', 'CD74HC221', 'PTS645_SMT'), 'sh')}
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
-FROM = {spec.BUTTON_FP: 'sh', spec.LAMP_FP: 'mix5'}         # every other footprint comes from osc
+FROM = {spec.BUTTON_FP: 'sh'}         # every other footprint comes from osc, except the ones drawn here
 MESHES = [fp for fp in FOOTPRINTS if fp not in model_geometry.KIND and fp != spec.TRIM_FP]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_SOT-363_SC-70-6', 'IC_TSSOP-14_4.4x5.0', 'IC_TSSOP-16_4.4x5.0')
 
@@ -64,6 +63,29 @@ def _symbol(name: str, reference: str, description: str, units: dict[int, tuple[
     (property "Description" "{description}" (at 0 0 0) {hide})
     {bodies}
   )'''
+
+
+def own_footprints() -> dict[str, str]:
+    """Bourns PTL data sheet, page 2, 30 mm: Mounting Hole Detail, seen from the lever side like the top view, whose 1 stands on the same
+    side. Turned so that the four holes are below: 2, 1, L, E from the left, then 3 and B above. Origin in the middle of the body."""
+    holes = {'2': (-3.75, 20), '1': (-1.25, 20), 'L': (1.25, 20), 'E': (3.75, 20), '3': (-1.25, -20), 'B': (3.75, -20)}
+    line = lambda layer, x, y, w: '\n'.join(f'  (fp_line (start {a:g} {b:g}) (end {c:g} {d:g}) (stroke (width {w}) (type default)) (layer "{layer}"))' for a, b, c, d in (
+        (-x, -y, x, -y), (x, -y, x, y), (x, y, -x, y), (-x, y, -x, -y)))
+    pads = '\n'.join(f'  (pad "{n}" thru_hole circle (at {x:g} {y:g}) (size 1.9 1.9) (drill 1.2) (layers "*.Cu" "*.Mask"))' for n, (x, y) in holes.items())
+    return {spec.SLIDER_FP: f'''(footprint "{spec.SLIDER_FP}"
+  (version 20240108)
+  (generator "tzdm_ar_library")
+  (layer "F.Cu")
+  (attr through_hole)
+  (descr "Bourns PTL30, 30 mm slide potentiometer with a lamp in the lever; data sheet page 2. Holes 1.1 +0.2/-0. Wiper 2 meets end 1 with the lever down.")
+  (property "Reference" "REF**" (at 0 -24 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "{spec.SLIDER_FP}" (at 0 24 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+{line("F.Fab", 4.5, 22.5, 0.1)}
+{pads}
+{line("F.CrtYd", 4.75, 22.75, 0.05)}
+  (model "${{KIPRJMOD}}/../../shared/lib/{spec.LIB}.3dshapes/{spec.SLIDER_FP}.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)
+'''}
 
 
 def own_symbols() -> list[str]:
@@ -103,7 +125,11 @@ def own_symbols() -> list[str]:
          _line((0, 1.905), (2.54, 1.905), (2.54, 2.54)), _line((0, -1.905), (2.54, -1.905), (2.54, -2.54)), _line((2.54, -1.905), (2.54, 0), (0, 0)),
          _line((0, 0), (1.27, 0.635), (1.27, -0.635), (0, 0), fill='outline')],
         [('1', 'G', 'passive', -5.08, 0, 0), ('2', 'S', 'passive', 2.54, -5.08, 90), ('3', 'D', 'passive', 2.54, 5.08, 270)])}, names=False)
-    return [ota, nand, flop, pair, anodes, fet]
+    # Bourns PTL data sheet: schematic (1, 2, 3) and Mounting Hole Detail (L, E, B). It prints no polarity for the lamp.
+    slider = _symbol('PTL30', 'RV', 'Slide potentiometer, 30 mm, with a lamp in the lever', {1: ([box(5.08, 7.62)], [
+        ('3', 'UPPER END', 'passive', -7.62, 5.08, 0), ('2', 'WIPER', 'passive', -7.62, 2.54, 0), ('1', 'LOWER END', 'passive', -7.62, 0, 0),
+        ('L', 'LAMP L', 'passive', 7.62, 5.08, 180), ('E', 'LAMP E', 'passive', 7.62, 0, 180), ('B', 'B', 'passive', 7.62, -5.08, 180)])})
+    return [ota, nand, flop, pair, anodes, fet, slider]
 
 
 def sha(data: bytes) -> str:
@@ -125,7 +151,11 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     origin = {SYM: {'from': 'symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py',
                     'source_sha256': {f'{r}: {FOLDER}/tzdm-{r}.kicad_sym': sha(t.encode()) for r, t in texts.items()}}}
     receipts = {r: json.loads(show(r, RECEIPT))['files'] for r in SOURCES}
-    for name in [*(f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in FOOTPRINTS), *(shape_file(w) for w in WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
+    own = own_footprints()
+    for fp, text in own.items():
+        out[f'{spec.LIB}.pretty/{fp}.kicad_mod'] = text.encode()
+        origin[f'{spec.LIB}.pretty/{fp}.kicad_mod'] = {'generated_by': 'hardware/shared/gen/library.py'}
+    for name in [*(f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in FOOTPRINTS if fp not in own), *(shape_file(w) for w in WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
         repo = FROM.get(Path(name).stem, 'osc')
         source = there(name, repo)
         raw = show(repo, source)
@@ -147,6 +177,7 @@ def check() -> list[str]:
     problems += [f'{k}: not in the receipt' for k in sorted(present - set(receipt['files']) - {RECEIPT})]
     problems += [f'{shape_file(fp)}: differs from model_geometry.py' for fp in model_geometry.KIND
                  if (LIBDIR / shape_file(fp)).read_bytes() != model_geometry.wrl(fp).encode()]
+    problems += [f'{fp}: differs from library.py' for fp, text in own_footprints().items() if (LIBDIR / f'{spec.LIB}.pretty/{fp}.kicad_mod').read_text() != text]
     library = (LIBDIR / SYM).read_text()
     return problems + [f'{SYM}: a symbol differs from library.py' for symbol in own_symbols() if symbol not in library]
 
@@ -164,6 +195,9 @@ def main() -> int:
             repo = FROM.get(fp, 'osc')
             path = LIBDIR / f'{spec.LIB}.pretty/{fp}.kicad_mod'
             path.parent.mkdir(parents=True, exist_ok=True)
+            if fp in own_footprints():
+                path.write_text(own_footprints()[fp])
+                continue
             path.write_bytes(subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{FOLDER}/tzdm-{repo}.pretty/{fp}.kicad_mod'],
                                             check=True, capture_output=True).stdout.replace(f'tzdm-{repo}'.encode(), spec.LIB.encode()))
     files = build(paths) if paths else {}

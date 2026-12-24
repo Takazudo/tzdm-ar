@@ -12,24 +12,24 @@ Eurorack 3U attack-release envelope. **Physical hold:** nothing is ordered, buil
 | --- | --- |
 | Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 4 layers, 1.6 mm |
-| Parts | 145: seven jacks, two potentiometers, three toggles, a button and two lamps on the front, everything else on the rear |
-| Rows | Jacks 14.20 mm apart, columns 14.60 mm apart, toggles 9.50 mm apart |
+| Parts | 143: seven jacks, two sliders with a lamp in the lever, three toggles and a button on the front, everything else on the rear |
+| Rows | Jacks 13.68 mm apart, columns 16.80 mm apart, toggles 15.10 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
+| Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
-![Front and rear views of the board with two lamps, two potentiometers, three toggles, the button, seven jacks and the power header](/img/tzdm-ar-3u/layout.svg)
+![Front and rear views of the board with two sliders, three toggles, the button, seven jacks and the power header](/img/tzdm-ar-3u/layout.svg)
 
-| Row, from the top | Left | Middle | Right |
+| From the top | Left | Middle | Right |
 | --- | --- | --- | --- |
-| Lamps | RISE | | FALL |
-| Knobs | RISE | | FALL |
-| Toggles | MODE: ASR up, AR middle, LOOP down | SHAPE: curved up, linear down | STAGE: RISE up, FALL down |
+| Beside the sliders | RISE slider | MODE: ASR up, AR middle, LOOP down | FALL slider |
+| | | SHAPE: curved up, linear down | |
+| | | STAGE: RISE up, FALL down | |
 | 1 | SIG | | TRIG button |
 | 2 | RISE CV | | FALL CV |
 | 3 | EOC | | STG |
 | 4 | ENV | | BIP |
 
-The toggle positions assume that the lever points to the contact it closes. The maker's drawing does not say so, and that is a hold. The panel names every control and jack; the two lamps stand above RISE and FALL. The board names every panel part and the TIME trimmer on its rear side.
+The toggle positions assume that the lever points to the contact it closes. The maker's drawing does not say so, and that is a hold. The panel names every control and jack. The board names every panel part and the TIME trimmer on its rear side.
 
 [Parts list](/docs/project/tzdm-ar-3u/bom/)
 
@@ -45,7 +45,7 @@ The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/a
 
 ## Four layers give an unbroken ground
 
-The parts can be connected on two layers, but then the ground copper on the rear breaks into dozens of pieces and covers only 40 % of the board, against a limit of 50 %. With four layers it covers 84 % in one piece.
+The parts can be connected on two layers, but then the ground copper on the rear breaks into dozens of pieces and covers only 40 % of the board, against a limit of 50 %. With four layers it covers 85 % in one piece. The 40 % come from the earlier version of the board with knobs.
 
 | Layer | Use |
 | --- | --- |
@@ -54,17 +54,17 @@ The parts can be connected on two layers, but then the ground copper on the rear
 | Inner 2, next to the rear parts | Ground only, no tracks |
 | Rear | Parts, most tracks and ground |
 
-## The slow current stays on 5 mm of track
+## The slow current stays on 2 mm of track
 
 At the longest setting only about 40 nA charge the timing capacitor, so its net `CAP` is the sensitive one.
 
-- It has 4.8 mm of track on the rear layer only. The nearest logic track on that layer is 3.2 mm away.
+- It has 1.9 mm of track on the rear layer only. The nearest logic track on that layer is 5.3 mm away.
 - It has no guard ring. The next pin of the LM13700 is −12 V, so a ring cannot close around the node. Clean board material leaks far less than 40 nA; flux residue may not. **Clean the board before the button goes on.**
 - It has no test point, because a probe would change the time.
 
-The matched transistor pair sets both times and reacts to heat. It stands 26 mm away from the regulator, the fuses, the power diodes and the lamps.
+The matched transistor pair sets both times and reacts to heat. It stands 29 mm away from the regulator, the fuses and the power diodes.
 
-The logic stands above the converter, so its ground current passes the converter on the way to the header. The ground plane makes that harmless: by calculation 10 mA shift the ground points of the converter by about 2 µV against each other, less than 0.01 % of the current it sets.
+The logic stands above the converter, so its ground current passes the converter on the way to the header. The ground plane makes that harmless: by estimate 10 mA shift the ground points of the converter by at most about 10 µV against each other, less than 0.05 % of the current it sets.
 
 ## Nets
 
@@ -93,11 +93,11 @@ The header drawing shows the key slot in the middle of one long side but does no
 
 ## 5HP is too narrow
 
-| Width | Board | Left at the knobs | Left at the toggles | Left beside the header | Rear area in use |
-| --- | --- | --- | --- | --- | --- |
-| 5HP | 24.7 mm | −2.40 mm | −0.70 mm | −3.50 mm | 61 % |
-| **6HP, chosen** | 29.7 mm | +2.60 mm | +4.30 mm | +1.50 mm | 51 % |
-| 8HP | 40.0 mm | +12.90 mm | +14.60 mm | +11.80 mm | 38 % |
+| Width | Board | Left at the sliders and toggles | Left beside the header | Rear area in use |
+| --- | --- | --- | --- | --- |
+| 5HP | 24.7 mm | −0.08 mm | −3.50 mm | 60 % |
+| **6HP, chosen** | 29.7 mm | +4.92 mm | +1.50 mm | 50 % |
+| 8HP | 40.0 mm | +15.22 mm | +11.80 mm | 37 % |
 
 The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
@@ -109,22 +109,25 @@ The panel widths come from [Doepfer's construction details](https://doepfer.de/a
 | Copper traced without net names | Each of the 85 nets is one separate piece, and every open pin is alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
 | Phase margin with the tracks | 65.8 degrees or more in every loop |
-| Clockwise end of both knobs, contact 3 of every toggle | At the right, and at the top |
-| Bodies, terminals, knobs and cable | No collision, also with the same module next door |
+| +5 V end of both sliders, contact 3 of every toggle | At the top |
+| Bodies, terminals, slider levers and cable | No collision, also with the same module next door |
 | Header to the lower board edge | 0.35 mm, 0.10 mm left after tolerances |
 | Board edge in the 30.48 mm slot | 0.39 mm, 0.09 mm left after tolerances |
-| Rear parts to pads soldered by hand | 0.355 mm or more, limit 0.35 mm |
+| Rear parts to pads soldered by hand | 0.350 mm, the limit is 0.35 mm |
 | 100 nF capacitors | 1.8 mm or less from the supply pins, between pad edges |
-| TIME trimmer to the plugged power cable | 32 mm |
+| TIME trimmer to the plugged power cable | 38 mm |
 | Thread in front of the jack nut | 1.4 mm |
 | Thread in front of the toggle nut | 2.0 and 1.6 mm |
 | Toggle thread in its panel hole | 0.285 mm on each side, 0.035 mm left after tolerances |
-| Shaft in front of the panel | 14.0 mm |
+| Slider lever in front of the panel | 6.0 mm nominal, 4.7 mm at the worst tolerances |
+| Slider lever in its slot | 0.475 mm on each side, 0.175 mm left after tolerances |
+| Slider body to the pads of a jack | 0.355 mm, 0.005 mm left after tolerances |
+| Finger room: lever to lever, lever to an 8 mm plug | 14.8 mm, 8.3 mm |
 | Pressed button in front of the panel | 1.7 mm, with an assumed travel of 0.3 mm |
-| Between two toggle levers | 6.96 mm |
-| Lever to a Ø12 mm knob, lever to a Ø8 mm plug | 7.2 and 7.6 mm with the lever at 15 degrees |
-| Ø8 mm plugs | 6.2 mm between plugs, 7.9 mm to the same module next door |
-| Ø10 mm plugs, reported only | 4.2 mm between plugs, 5.9 mm to the same module next door |
+| Between two toggle levers | 7.5 mm, both at 15 degrees |
+| Toggle lever to a slider lever, to an 8 mm plug | 6.1 and 9.0 mm with the toggle at 15 degrees |
+| Ø8 mm plugs | 5.7 mm between plugs, 5.7 mm to the same module next door |
+| Ø10 mm plugs, reported only | 3.7 mm between plugs, 3.7 mm to the same module next door |
 
 The checks also reject 76 deliberate faults, such as a toggle that is turned around, a cut timing node or a missing ground plane.
 
@@ -134,9 +137,9 @@ The checks also reject 76 deliberate faults, such as a toggle that is turned aro
 2. Fit the header on the rear and solder it from the front.
 3. Clean the board, above all around U3, U2 and C81.
 4. Solder the button to the front. From here on do not wash the board: the button must stay dry.
-5. Put the jacks, toggles, potentiometers and lamps into the front of the board without solder. MODE takes the toggle with three positions, which looks like the other two. The short lead of a lamp goes to the pad marked `K`.
+5. Put the jacks, toggles and sliders into the front of the board without solder. MODE takes the toggle with three positions, which looks like the other two. A slider fits only one way round: four pins point down, two up.
 6. Fit the panel and tighten the jack nuts, then the toggle nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-7. Press the potentiometers flat on the board and the lamps against the panel. Solder all panel parts from the rear with no-clean solder.
+7. Press the sliders flat on the board and check that both levers run freely in their slots. Solder all panel parts from the rear with no-clean solder.
 
 ## Holds
 
@@ -145,7 +148,10 @@ The checks also reject 76 deliberate faults, such as a toggle that is turned aro
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | Lever position against the closed contact | Try both toggle types |
 | Stiffness: the jack and toggle nuts hold the board. The header is 15.8 mm below the last jacks | Plug and unplug the power cable on a real board |
+| **Which lamp pin of the slider is the anode.** The data sheet does not say. The board takes L; a wrong reading keeps both lamps dark | Measure the lamp of one slider before a board is ordered |
+| The slider has no nut. Its solder joints take the force of the hand | Move the sliders on a real board |
+| JLCPCB mounting the sliders. The nearest small part is 0.7 mm from a slider pad, and JLCPCB advises 2.5 mm for wave soldering | Ask JLCPCB, or solder them by hand |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
-| Nut, washer, knob, screw head and plug sizes, lever angle, button travel | Measure the real parts |
-| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
+| Nut, washer, screw head and plug sizes, lever angle, button travel | Measure the real parts |
+| Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Times, leakage, lamps and noise | Bench tests, see [verification](/docs/verification/) |

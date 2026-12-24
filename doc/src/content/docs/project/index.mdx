@@ -4,7 +4,7 @@ description: "Attack-release envelope for Eurorack 3U, 6HP. Digital design on ph
 sidebar_position: 1
 ---
 
-Takazudo Modular (tzdm) attack-release envelope. A gate or a button starts a voltage that rises to 8 V and falls back to 0 V. RISE and FALL set how long each part takes, by knob and by voltage.
+Takazudo Modular (tzdm) attack-release envelope. A gate or a button starts a voltage that rises to 8 V and falls back to 0 V. RISE and FALL set how long each part takes, by slider and by voltage.
 
 **The [tzdm hub](https://tzdm.zudolab.dev/docs/project/) comes first:** it has all modules, their [shared parts](https://tzdm.zudolab.dev/docs/project/catalog/), [shared circuits](https://tzdm.zudolab.dev/docs/architecture/shared-circuits/) and [common rules](https://tzdm.zudolab.dev/docs/architecture/rules/). This site covers only tzdm-ar.
 
@@ -24,7 +24,7 @@ The [truth table](/docs/architecture/truth-table/) has every case.
 
 | Part | Function |
 | --- | --- |
-| RISE, FALL | Length of each part. Clockwise is longer |
+| RISE, FALL | Sliders for the length of each part. Up is longer |
 | RISE CV, FALL CV | +1 V makes that part twice as long, −1 V half as long |
 | MODE | ASR, AR, LOOP |
 | SHAPE | Curved or linear |
@@ -34,13 +34,13 @@ The [truth table](/docs/architecture/truth-table/) has every case.
 | BIP | The same envelope from −5 to +5 V |
 | EOC | A pulse of about 3.3 ms when a fall is complete |
 | STG | High (+5 V) during the selected part |
-| Two lamps | Follow the strength of the envelope, one during the rise and one during the fall |
+| Lamps in the two sliders | Follow the strength of the envelope, one during the rise and one during the fall |
 
 | | |
 | --- | --- |
 | Format | Eurorack 3U, 6HP, one board |
 | Shortest rise or fall | About 0.9 ms linear, 1.1 ms curved (simulated) |
-| Longest rise or fall by knob | About 8 s linear, 10 s curved (simulated); 6 to 16 s over part tolerances |
+| Longest rise or fall by slider | About 8 s linear, 10 s curved (simulated); 6 to 16 s over part tolerances |
 | Fastest LOOP | About 190 Hz (simulated) |
 | Trimmer on the rear | TIME, optional |
 | Power | 10-pin shrouded header, ±12 V |

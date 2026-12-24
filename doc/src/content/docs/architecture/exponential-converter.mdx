@@ -28,7 +28,7 @@ The op amp moves the emitters until transistor 1 carries the reference current. 
 | --- | --- |
 | Law | about 23 µA × 10^((VB1 − VB2) / 59.4 mV) at 25 °C. A higher `VB1` gives more current and a shorter time |
 | Why 23 and not 19 µA | Transistor 2 has 11 V across it, transistor 1 none. The higher voltage adds about 20 %, a constant factor |
-| Range | 5 nA to 1.6 mA in the simulation. The knobs use 46 nA to 0.42 mA |
+| Range | 5 nA to 1.6 mA in the simulation. The sliders use 46 nA to 0.42 mA |
 | Bases | 0 to about 0.35 V, from a low impedance |
 | Ceiling | 6.8 kΩ in series with the output: 1.74 mA at most on a 12.6 V bus. It protects the LM13700, whose limit is 2 mA |
 | Second limit | 2.2 kΩ at the emitters limits the sum of both currents |
@@ -57,11 +57,11 @@ There is no trimmer for the slope. The slope follows the resistors, up to 4 % wi
 
 The 59.4 mV grow by 0.34 % per degree. The error is larger the further the current is from the reference:
 
-| Knob | Output current at 5 °C | 25 °C | 45 °C |
+| Slider | Output current at 5 °C | 25 °C | 45 °C |
 | --- | --- | --- | --- |
-| Left | 500 µA | 421 µA | 360 µA |
+| Bottom | 500 µA | 421 µA | 360 µA |
 | Middle | 4.3 µA | 4.8 µA | 5.3 µA |
-| Right | 29 nA | 46 nA | 69 nA |
+| Top | 29 nA | 46 nA | 69 nA |
 
 Both transistors are in one package, so their own drift cancels. Keep the pair away from warm parts all the same.
 
@@ -74,7 +74,7 @@ With 1 nF from the op amp output to its input and 2.2 kΩ to the emitters, the p
 - **It is not compensated for temperature.** See above.
 - **The reference current follows the −12 V rail.** 1 % on the rail is 1 % in the current.
 - **The base current flows through the dividers**, about 0.95 kΩ. It shifts the bases by some millivolts at large currents: the output is 5 % below the law at 0.42 mA and 10 % below at 0.75 mA. Above that the 6.8 kΩ limit takes over.
-- **The model of the pair is a fit to its data sheet.** Nexperia's model could not be fetched. With onsemi's model of a similar pair the longest time by knob is 3.4 s instead of 8.5 s. The real part decides on the bench.
+- **The model of the pair is a fit to its data sheet.** Nexperia's model could not be fetched. With onsemi's model of a similar pair the longest time by slider is 3.4 s instead of 8.5 s. The real part decides on the bench.
 - **Leakage limits the low end.** The converter itself reaches 5 nA in the simulation, but flux residue and the LM13700 add currents of a similar size.
 
 ## What is missing for 1 V/oct
