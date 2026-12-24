@@ -59,8 +59,8 @@ PARAMS = {
         'bushing_h': (5.5, D, 'side view, 5.5 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6'),
         'terminal_len': (3.5, D, 'side view, 3.5 terminals behind the body'), 'sleeve_tab_w': (0.8, D, 'front view, sleeve tab 0.8 wide'),
         'sleeve_tab_out': (1.5, D, 'front view, sleeve tab 1.5 beyond the body'), 'tolerance': (0.15, D, 'title block TOLERANCE +/-0.15'),
-        'washer_d': (9.0, T, 'washer of the panel style guide in tzdm-central, outer 9.0 at most'),
-        'washer_h': (0.3, T, 'UNSOURCED, project trial'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
+        'washer_d': (9.0, D, 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'),
+        'washer_h': (0.5, D, 'seller table, 0.45 to 0.5'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
     },
     'slider': {
         'body_w': (9.0, D, 'top view, 9.0 +/-0.5'), 'body_l': (45.0, D, 'top view, 45.0 +/-0.5'),

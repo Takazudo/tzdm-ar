@@ -23,7 +23,7 @@ FIX_L, FIX_D = 10.28, 3.2           # M3 slots, long side across the panel: http
 FIX = {'H1': (23.955, 3.0), 'H2': (6.045, 125.5)}   # top right and bottom left; logo and name use the other two corners
 JACK_BORE_D = 7.0                   # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 SLIDER_SLOT = (3.0, 38.0)            # lever 2.05 x 6.6 at its foot, travel 30
-TOGGLE_BORE_D = 5.4                 # as tzdm-osc: thread 4.83, and the body ends 0.36 behind the panel
+TOGGLE_BORE_D = 5.8                 # thread 4.83, 0.5 of room like the jacks; its lock washer of 7.87 hides the rest
 BUTTON_BORE_D = 4.3                 # as tzdm-sh: stem 3.5
 
 BOARD_T = 1.6

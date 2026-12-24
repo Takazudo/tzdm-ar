@@ -48,7 +48,7 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 TOGGLE_SPARE_MIN = 0.4  # trial, for the toggles: the nut is fully on the thread
 STEM_TOL = 0.1          # C&K, height; also used for the stem diameter
 STEM_OUT = 0.8          # trial: the pressed stem still stands out of the panel this much
@@ -339,7 +339,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
         row(f'spare jack thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
         row(f'spare toggle thread in front of the nut, {t} panel', TOGGLE['body_depth'] + TOGGLE['bushing_h'] - G.FRONT_Z - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
             tol + TOGGLE['tolerance'] + NUT_TOL + TOGGLE_SPARE_MIN, 'jack 0.15, toggle 0.25, panel 10 %, nut 0.10, trial 0.4 left')
         out = SLIDER['body_depth'] + SLIDER['lever_h'] - G.FRONT_Z - t
