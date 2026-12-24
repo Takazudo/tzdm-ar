@@ -2,10 +2,10 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 56,
-    "fitted_lines": 56,
+    "orderable_lines": 55,
+    "fitted_lines": 55,
     "dnp_or_hand_fit_lines": 0,
-    "fitted_placements": 145,
+    "fitted_placements": 143,
     "dnp_placements": 0
   },
   "exclusions": [],
@@ -60,16 +60,16 @@
       ]
     },
     {
-      "line_id": "line-ptv09a-4025f-b103",
-      "mpn": "PTV09A-4025F-B103",
+      "line_id": "line-ptl30-10r0-103b2",
+      "mpn": "PTL30-10R0-103B2",
       "manufacturer": "Bourns",
-      "lcsc": "C7262626",
-      "package": "9 mm potentiometer, rear mount, 25 mm flat shaft (THT)",
+      "lcsc": "C17590043",
+      "package": "30 mm slide potentiometer, 45 x 9 mm body, 10 mm lever (THT)",
       "dnp": false,
-      "owner_skill": "component-bourns-ptv09a-4025f-b103",
+      "owner_skill": "component-bourns-ptl30-10r0-103b2",
       "identity_state": "VERIFIED",
       "source_state": "AVAILABLE",
-      "function": "10 k linear panel potentiometer",
+      "function": "10 k linear 30 mm slide potentiometer with a red lamp in the lever",
       "placements": [
         {
           "board": "tzdm-ar-3u",
@@ -141,30 +141,6 @@
         {
           "board": "tzdm-ar-3u",
           "refdes": "SW4",
-          "dnp": false
-        }
-      ]
-    },
-    {
-      "line_id": "line-everlight-204-10surd",
-      "mpn": "204-10SURD/S530-A3",
-      "manufacturer": "Everlight",
-      "lcsc": "C99772",
-      "package": "3 mm round LED, 2.54 mm lead pitch (THT)",
-      "dnp": false,
-      "owner_skill": "component-everlight-204-10surd",
-      "identity_state": "UNRESOLVED",
-      "source_state": "AVAILABLE",
-      "function": "red 3 mm stage lamp",
-      "placements": [
-        {
-          "board": "tzdm-ar-3u",
-          "refdes": "D21",
-          "dnp": false
-        },
-        {
-          "board": "tzdm-ar-3u",
-          "refdes": "D22",
           "dnp": false
         }
       ]

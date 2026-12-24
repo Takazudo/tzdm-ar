@@ -23,7 +23,7 @@ All results are checks on committed files and simulations. There are no bench me
 | Shortest part, TIME trimmed | 1.2 ms or less | 0.92 ms linear, 1.13 ms curved |
 | Longest part, over part tolerances at 25 °C | 5 to 20 s | 5.6 to 16.3 s; typical 8.5 s linear, 10.8 s curved |
 | +1 V at a CV jack | 1.9 to 2.1 times | 1.97 to 1.99 |
-| RISE against FALL at equal knobs | within 10 % | 1 %; 8 % with every resistor off by 1 % |
+| RISE against FALL at equal sliders | within 10 % | 1 %; 8 % with every resistor off by 1 % |
 | Curved against linear length | within 40 % | 19 to 29 % longer |
 | TIME trimmer travel needed for the part spread | 3 to 97 % | 13 to 79 % |
 | Distance from the peak to the top comparator, worst case | 30 mV or more | 61 mV |
@@ -42,13 +42,13 @@ All results are checks on committed files and simulations. There are no bench me
 
 ### The longest settings depend on leakage and temperature
 
-- **Leakage.** At the longest setting only about 40 nA charge the capacitor. The LM13700 leaks 0.2 nA typically, but its data sheet allows 100 nA. The longest setting completes with up to 30 nA. A chip at the data sheet limit would only complete up to about 85 % of the knob, or 2.2 s.
-- **Temperature.** The converter is not compensated. The longest setting is 1.6 times longer at 5 °C and a third shorter at 45 °C. In the middle of the knob the change is about 10 %.
+- **Leakage.** At the longest setting only about 40 nA charge the capacitor. The LM13700 leaks 0.2 nA typically, but its data sheet allows 100 nA. The longest setting completes with up to 30 nA. A chip at the data sheet limit would only complete up to about 85 % of the slider, or 2.2 s.
+- **Temperature.** The converter is not compensated. The longest setting is 1.6 times longer at 5 °C and a third shorter at 45 °C. In the middle of the slider the change is about 10 %.
 
 What the numbers do not cover:
 
 - **The op amps are a simple 10 MHz model** in every gate except the phase margin. With the TI model in every place the simulator finds no operating point.
-- **The PNP pair and the diodes are fits** to their data sheets. With another maker's model of a similar pair, the longest time by knob is 3.4 s instead of 8.5 s. The real pair decides on the bench.
+- **The PNP pair and the diodes are fits** to their data sheets. With another maker's model of a similar pair, the longest time by slider is 3.4 s instead of 8.5 s. The real pair decides on the bench.
 - **The LM13700 model is typical.** Its spread, offset and leakage are added by hand.
 
 `sim/plots.py` draws the curves on the [architecture page](/docs/architecture/) from the same circuit. The scripts download the models and check their hashes. `run.py --check` confirms offline that the recorded results belong to the current circuit.
@@ -61,9 +61,9 @@ What the numbers do not cover:
 | --- | --- |
 | Library and schematic regeneration | Committed files match their generators exactly |
 | Electrical rules | No finding |
-| Netlist | The whole circuit is traced from the panel and the header by data sheet pin numbers, with every value, diode direction, pot direction, supply and unused pin |
+| Netlist | The whole circuit is traced from the panel and the header by data sheet pin numbers, with every value, diode direction, slider direction, supply and unused pin |
 
-82 deliberately broken copies, such as a swapped one-shot output, a missing delay or a pot that turns the wrong way, must be rejected.
+82 deliberately broken copies, such as a swapped one-shot output, a missing delay or a slider that runs the wrong way, must be rejected.
 
 `bash verification/validate.sh` checks the logic, the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
 
@@ -85,4 +85,4 @@ The [board page](/docs/project/tzdm-ar-3u/) has the sizes and the tightest resul
 | --- | --- |
 | Times, levels, lamps, supply current, brownout | No board exists |
 | Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Board, panel, knob, toggle, button and power cable fit | No board or panel exists; the checks above are calculations from drawings |
+| Board, panel, slider, toggle, button and power cable fit | No board or panel exists; the checks above are calculations from drawings |

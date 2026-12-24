@@ -9,7 +9,7 @@
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
-| `gen/model_geometry.py` | Jack, pot, toggle, button, lamp, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
+| `gen/model_geometry.py` | Jack, slider, toggle, button, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | ngspice gates of the whole circuit; writes `sim/results.json`. Name gates to run only those |
 | `sim/logic.py` | Compares the gates of the netlist with the truth table in random runs (`--mutate` proves that faults are found) |
 | `sim/plots.py` | The simulated curves of the docs (`--check` compares the circuit) |
@@ -26,7 +26,7 @@ module can copy it. Its base voltages and its load are described there, and its 
 ## Frame and sides
 
 Front view, millimetres, X right, Y down, origin at the top left corner of the panel. Board files are shifted by
-`board_tools.ORIGIN` (100, 100). Jacks, pots, toggles, the button and the lamps are on the front, every
+`board_tools.ORIGIN` (100, 100). Jacks, sliders, toggles and the button are on the front, every
 other part is on the rear. A rear part mirrors its local Y
 before it turns, as KiCad stores it: `model_geometry.xform()`.
 
@@ -50,4 +50,4 @@ under test is read from the netlist, so an error in one of them shows as a diffe
 
 The jack pad drills are held until jacks are measured on the
 [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
-Do not change them here. Nut, washer, knob, plug and cable bend sizes without a drawing are trial values.
+Do not change them here. Nut, washer, plug and cable bend sizes without a drawing are trial values.

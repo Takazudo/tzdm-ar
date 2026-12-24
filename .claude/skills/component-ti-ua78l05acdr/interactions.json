@@ -9,7 +9,7 @@
       "fact_ids": [
         "fact-ua78l05acdr-thermal"
       ],
-      "conditions": "The loads are logic, resistors and the knobs, about 10 mA. Every level of the envelope follows this voltage, so ENV peaks at 1.6 times +5 V.",
+      "conditions": "The loads are logic, resistors and the sliders, about 10 mA. Every level of the envelope follows this voltage, so ENV peaks at 1.6 times +5 V.",
       "verdict": "NEEDS BENCH"
     }
   ]

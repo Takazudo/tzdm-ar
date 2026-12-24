@@ -68,7 +68,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the pots, the jacks, the toggles and the lamps are soldered by hand. The button is a surface-mount part on the front. Solder it after cleaning the board and before fitting the panel, because it must not be washed. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, two knobs for 6 mm shafts and the rack screws for your case.
+The rear surface-mount parts are for machine assembly, though an experienced builder can hand-solder them. The header, the sliders, the jacks and the toggles are soldered by hand; JLCPCB may be able to mount the sliders, see [separately bought parts](https://tzdm.zudolab.dev/docs/project/hand-parts/). The button is a surface-mount part on the front. Solder it after cleaning the board and before fitting the panel, because it must not be washed. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 

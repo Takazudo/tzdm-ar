@@ -5,8 +5,8 @@
     "contractVersion": 1
   },
   "records": {
-    "available": 56,
-    "selected": 56,
+    "available": 55,
+    "selected": 55,
     "slugs": [
       "bat54a-215",
       "bat54s-215",
@@ -18,15 +18,14 @@
       "cl10a105kb8nnnc",
       "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
-      "everlight-204-10surd",
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "lm13700mx-nopb",
       "lm393bipwr",
       "nexperia-2n7002-215",
       "opa4197ipwr",
+      "ptl30-10r0-103b2",
       "pts645sm13smtr92",
-      "ptv09a-4025f-b103",
       "rc0603fr-07100kl",
       "rc0603fr-07100rl",
       "rc0603fr-0710kl",
@@ -67,9 +66,9 @@
     ]
   },
   "sources": {
-    "available": 179,
-    "selected": 179,
-    "linkable": 179,
+    "available": 176,
+    "selected": 176,
+    "linkable": 176,
     "ids": [
       "src-bat54a-215-ds",
       "src-bat54a-215-jlcpcb",
@@ -105,9 +104,6 @@
       "src-cl31a106kbhnnne-jlcpcb",
       "src-cl31a106kbhnnne-project",
       "src-cl31a106kbhnnne-spec",
-      "src-everlight-204-10surd-ds",
-      "src-everlight-204-10surd-jlcpcb",
-      "src-everlight-204-10surd-project",
       "src-idc2-54-01-05pzs-doepfer-bus",
       "src-idc2-54-01-05pzs-drawing",
       "src-idc2-54-01-05pzs-jlcpcb",
@@ -129,13 +125,13 @@
       "src-opa4197ipwr-ds",
       "src-opa4197ipwr-jlcpcb",
       "src-opa4197ipwr-project",
+      "src-ptl30-10r0-103b2-ds",
+      "src-ptl30-10r0-103b2-jlcpcb",
+      "src-ptl30-10r0-103b2-project",
       "src-pts645sm13smtr92-drawing",
       "src-pts645sm13smtr92-ds",
       "src-pts645sm13smtr92-jlcpcb",
       "src-pts645sm13smtr92-project",
-      "src-ptv09a-4025f-b103-ds",
-      "src-ptv09a-4025f-b103-jlcpcb",
-      "src-ptv09a-4025f-b103-project",
       "src-rc0603fr-07100kl-ds",
       "src-rc0603fr-07100kl-jlcpcb",
       "src-rc0603fr-07100kl-project",
@@ -256,343 +252,343 @@
     {
       "key": "record.recordId",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.slug",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.kind",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.parentRecordId",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.lineId",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.ownerSkill",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.mpn",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.manufacturer",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.lcsc",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.package",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.function",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.identityState",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.sourceState",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.dnp",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "record.placements",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "alias.mpn",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "alias.lcsc",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "alias.manufacturer",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "alias.function",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "routing.positivePrompts",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 56
+      "withheld": 55
     },
     {
       "key": "routing.negativePrompts",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 56
+      "withheld": 55
     },
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 179,
+      "emitted": 176,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 179
+      "withheld": 176
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 174,
+      "emitted": 171,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 179
+      "withheld": 176
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 179
+      "withheld": 176
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 179
+      "withheld": 176
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 701,
+      "emitted": 693,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 347,
+      "emitted": 340,
       "withheld": 0
     },
     {
       "key": "interaction.interactionId",
       "decision": "PUBLISH",
-      "emitted": 22,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "interaction.recordIds",
       "decision": "PUBLISH",
-      "emitted": 22,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "interaction.factIds",
       "decision": "PUBLISH",
-      "emitted": 22,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "interaction.conditions",
       "decision": "PUBLISH",
-      "emitted": 22,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "interaction.verdict",
       "decision": "PUBLISH",
-      "emitted": 22,
+      "emitted": 21,
       "withheld": 0
     },
     {
@@ -700,73 +696,73 @@
     {
       "key": "pinMap.pinMapId",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "pinMap.symbol",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "pinMap.footprint",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "pinMap.pins",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "pinMap.reviewedBy",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 56
+      "withheld": 55
     },
     {
       "key": "reference.document.sourceId",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.label",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.url",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.availability",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
       "key": "reference.document.documentKind",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
@@ -826,7 +822,7 @@
     {
       "key": "asset.datasheetPdf",
       "decision": "PUBLISH",
-      "emitted": 56,
+      "emitted": 55,
       "withheld": 0
     },
     {
@@ -1054,24 +1050,6 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-everlight-204-10surd-ds",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/a0d8262a40a08c1d49bc80e5cf0795f6.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-everlight-204-10surd-jlcpcb",
-      "url": "https://jlcpcb.com/partdetail/C99772",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-everlight-204-10surd-project",
-      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
       "sourceId": "src-idc2-54-01-05pzs-doepfer-bus",
       "url": "https://doepfer.de/a100_man/a100b_e.gif",
       "decision": "ALLOW",
@@ -1198,6 +1176,24 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-ptl30-10r0-103b2-ds",
+      "url": "https://www.bourns.com/docs/Product-Datasheets/PTL.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ptl30-10r0-103b2-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C17590043",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ptl30-10r0-103b2-project",
+      "url": "https://github.com/Takazudo//blob/159e7277c2c278470143f7b6ede975831af47c1e/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-pts645sm13smtr92-drawing",
       "url": "https://docs.rs-online.com/f61e/0900766b815a8e5f.pdf",
       "decision": "ALLOW",
@@ -1217,24 +1213,6 @@
     },
     {
       "sourceId": "src-pts645sm13smtr92-project",
-      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-ptv09a-4025f-b103-ds",
-      "url": "https://www.bourns.com/docs/Product-Datasheets/PTV09.pdf",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-ptv09a-4025f-b103-jlcpcb",
-      "url": "https://jlcpcb.com/partdetail/C7262626",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-ptv09a-4025f-b103-project",
       "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
@@ -1925,13 +1903,13 @@
     }
   ],
   "counts": {
-    "generatedPages": 60,
-    "publishedCoverageDomains": 347,
-    "publishedFacts": 701,
+    "generatedPages": 59,
+    "publishedCoverageDomains": 340,
+    "publishedFacts": 693,
     "publishedIntegrationRules": 0,
-    "publishedInteractions": 22,
-    "publishedPinMaps": 56,
-    "publishedRecords": 56,
-    "publishedSources": 179
+    "publishedInteractions": 21,
+    "publishedPinMaps": 55,
+    "publishedRecords": 55,
+    "publishedSources": 176
   }
 }

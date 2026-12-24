@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "7f60ae075314a02fcf1a76464885abaaf32ce1d72921d4cdf77a39bff9d0935d",
+ "circuit_sha256": "eedfe3a1f6b043278d1d9df8c6f05807d5d028c27c5af987e8e3841db882bb1f",
  "models": [
   {
    "part": "OPA4197IPWR (the model covers OPAx197)",
@@ -37,7 +37,7 @@
    }
   },
   "longest": {
-   "limit": "5 to 20 s at the right end of the knob over part tolerances, TIME trimmed at the left end; the drift from 5 to 45 C is reported",
+   "limit": "5 to 20 s with the slider at the top over part tolerances, TIME trimmed at the bottom; the drift from 5 to 45 C is reported",
    "status": "PASS",
    "found": {
     "linear, s": [
@@ -63,7 +63,7 @@
    }
   },
   "cv_law": {
-   "limit": "+1 V changes the time by 1.9 to 2.1 times with the knob at 25, 50 and 75 %",
+   "limit": "+1 V changes the time by 1.9 to 2.1 times with the slider at 25, 50 and 75 %",
    "status": "PASS",
    "found": {
     "25%": [
@@ -175,7 +175,7 @@
     ],
     "shift of the held level, mV": -0.67,
     "leakage that the longest setting tolerates, nA": 30,
-    "data sheet limit 100 nA: right-most knob that completes": "85%, 2.2 s without leakage"
+    "data sheet limit 100 nA: highest slider position that completes": "85%, 2.2 s without leakage"
    }
   },
   "eoc_width": {
@@ -311,7 +311,7 @@
    }
   },
   "converter": {
-   "limit": "converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the knob at 25 C; its range, drift and the times at the CV limits are reported",
+   "limit": "converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the slider at 25 C; its range, drift and the times at the CV limits are reported",
    "status": "PASS",
    "found": {
     "mV for ten times": [

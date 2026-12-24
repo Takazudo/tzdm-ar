@@ -80,8 +80,8 @@ def main() -> int:
     body = [axes(80, 44, 560, 300, 'Length of a linear rise, 0 V at the CV input', {n / 4: f'{25 * n} %' for n in range(5)},
                  {level(10.0 ** n): label for n, label in zip(range(-4, 3), ('0.1 ms', '1 ms', '10 ms', '100 ms', '1 s', '10 s', '100 s'))}),
             line([(80 + 560 * x, 344 - 300 * level(S.stage_guess('RISE', knobs={'RISE': x, 'FALL': x, 'TIME': trim}))) for x in travel]),
-            text(360, 384, 'RISE knob, share of its travel', f'fill="{MUTED}" text-anchor="middle"')]
-    svg('time-law.svg', 680, 400, 'Time against knob travel, simulated', body)
+            text(360, 384, 'RISE slider, share of its travel', f'fill="{MUTED}" text-anchor="middle"')]
+    svg('time-law.svg', 680, 400, 'Time against slider travel, simulated', body)
     return 0
 
 

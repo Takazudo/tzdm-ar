@@ -7,8 +7,8 @@ sidebar_position: 2
 ## Start with a gate and an amplifier
 
 1. Patch a gate or trigger into SIG, and ENV into the CV input of an amplifier or filter.
-2. Set MODE to AR, SHAPE to curved, RISE fully left and FALL to the middle.
-3. Play. FALL sets the length of the sound. RISE to the right softens the start.
+2. Set MODE to AR, SHAPE to curved, RISE all the way down and FALL to the middle.
+3. Play. FALL sets the length of the sound. Pushing RISE up softens the start.
 
 You need no patch to try it: TRIG does the same as a gate at SIG. Either one is the gate, and a press while SIG is high is not a new start.
 
@@ -26,7 +26,7 @@ A gate at SIG in LOOP starts a new rise early, so a clock can pull the LFO into 
 
 ## A positive CV makes a part longer
 
-+1 V doubles the length of the rise or the fall, −1 V halves it. The CV adds to the knob, and it can go past the ends of the knob: from about 0.25 ms at −5 V to more than a minute at +5 V, by simulation. Times beyond the right end of the knob depend on the leakage of one chip, so a part may not finish there. Take the CV down and it goes on.
++1 V doubles the length of the rise or the fall, −1 V halves it. The CV adds to the slider, and it can go past the ends of the slider: from about 0.25 ms at −5 V to more than a minute at +5 V, by simulation. Times beyond the top of the slider depend on the leakage of one chip, so a part may not finish there. Take the CV down and it goes on.
 
 To make loud notes shorter, invert the velocity voltage first.
 
@@ -42,7 +42,7 @@ To make loud notes shorter, invert the velocity voltage first.
 
 - There is no decay and no sustain level: ASR always holds at 8 V.
 - Below about 1 ms the start can click. That is normal for a fast envelope, and how loud it is stays a bench question.
-- The times move with the room temperature, most at the right end of the knobs: 1.6 times longer at 5 °C, a third shorter at 45 °C.
+- The times move with the room temperature, most at the top of the sliders: 1.6 times longer at 5 °C, a third shorter at 45 °C.
 - Very fast repeats have limits. The [truth table](/docs/architecture/truth-table/) lists them.
 
 ## Patch it safely
@@ -57,7 +57,7 @@ By calculation, a short from any output to ground does no harm, and neither do �
 
 ## Test a new board outside the case first
 
-Use a bench supply with a current limit of 60 mA. Set MODE to AR, SHAPE to linear and both knobs to the middle. Patch nothing. Stop at the first step that fails. The names in code style are marked pads on the rear.
+Use a bench supply with a current limit of 60 mA. Set MODE to AR, SHAPE to linear and both sliders to the middle. Patch nothing. Stop at the first step that fails. The names in code style are marked pads on the rear.
 
 | Step | Do | Expect |
 | --- | --- | --- |
@@ -67,8 +67,8 @@ Use a bench supply with a current limit of 60 mA. Set MODE to AR, SHAPE to linea
 | 4. Logic supply | Measure `+5V` | 4.75 to 5.25 V |
 | 5. Reset | Measure `READY` | Near +5 V |
 | 6. Idle | Measure `ENV_CORE`, `BOT`, `UP` and the BIP jack | 0 V within 20 mV; near +5 V; near 0 V; −5 V. Both lamps dark |
-| 7. Speed voltage | Measure `VB1` while you turn FALL through its range | About 0.27 V at the left, 0.03 V at the right |
-| 8. AR | Press TRIG | The RISE lamp grows brighter, then the FALL lamp fades. One contour, even if you hold the button |
+| 7. Speed voltage | Measure `VB1` while you move FALL through its range | About 0.27 V at the bottom, 0.03 V at the top |
+| 8. AR | Press TRIG | The lamp in RISE grows brighter, then the lamp in FALL fades. If both stay dark, stop and look at the [hold on the lamp pins](/docs/project/next-actions/). One contour, even if you hold the button |
 | 9. ASR | Hold TRIG, then let go | Rises, stays at 1.6 × `+5V`, about 8 V, both lamps dark. Falls when you let go |
 | 10. LOOP | Switch to LOOP | Repeats by itself, about six times a second |
 | 11. Outputs | Look at EOC and STG with an oscilloscope | EOC: a +5 V pulse of about 3.3 ms after each fall. STG: +5 V during the part that STAGE selects |
@@ -84,14 +84,14 @@ Let the module warm up for ten minutes at normal room temperature. Leave both CV
 
 **With an oscilloscope:**
 
-1. Set MODE to LOOP and turn RISE and FALL fully left.
+1. Set MODE to LOOP and move RISE and FALL all the way down.
 2. Look at STG with STAGE at RISE.
 3. Turn TIME until the pulse is 0.95 ms long.
 
 **Without an oscilloscope:**
 
-1. Set MODE to AR and turn RISE fully right.
-2. Press TRIG and time the RISE lamp until it goes dark.
+1. Set MODE to AR and push RISE all the way up.
+2. Press TRIG and time the lamp of RISE until it goes dark.
 3. Turn TIME and repeat until it takes about 8 seconds.
 
 The first way makes the short end exact, the second the long end. Tolerances sit between them: with the short end at 0.95 ms the long end lies between 6 and 16 seconds.

@@ -3004,7 +3004,7 @@
       "record_id": "rec-rc0603fr-07130kl",
       "source_id": "src-rc0603fr-07130kl-project",
       "class": "PROJECT_STATE",
-      "value": "RISE and FALL knobs into their summing amplifiers. Placed as R53, R57.",
+      "value": "RISE and FALL sliders into their summing amplifiers. Placed as R53, R57.",
       "unit": "NONE",
       "conditions": "Design choice. The calculated and simulated results are in hardware/shared/sim/results.json. No board of this design has been built.",
       "locator": "Section LINES and BOARDS: every part of this line",

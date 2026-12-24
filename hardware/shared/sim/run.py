@@ -89,8 +89,8 @@ VONE one 0 1
 AHIGH dhigh HIGH
 ALOW dlow LOW'''
 FUSE_R = 4.5                       # 1206L016 R1max, one hour after reflow or a trip
-REG_A = 6e-3 + 10e-3               # UA78L05 bias current maximum, and the logic, pull-ups, knobs and lamp shunts
-END = 0.01                         # end resistance of a pot as a share of its value
+REG_A = 6e-3 + 10e-3               # UA78L05 bias current maximum, and the logic, pull-ups, sliders and lamp shunts
+END = 0.01                         # end resistance of a slider as a share of its value
 HFE = 200                          # BCM857BS data sheet minimum
 
 
@@ -508,7 +508,7 @@ def shortest(trim, run):
     return max(max(f['rise'], f['fall']) for f in found.values()) <= 1.2e-3, {k: {'rise, ms': ms(f['rise']), 'fall, ms': ms(f['fall'])} for k, f in found.items()}
 
 
-@gate('5 to 20 s at the right end of the knob over part tolerances, TIME trimmed at the left end; the drift from 5 to 45 C is reported')
+@gate('5 to 20 s with the slider at the top over part tolerances, TIME trimmed at the bottom; the drift from 5 to 45 C is reported')
 def longest(trim, run):
     """The tolerance of every 1 % resistor moves the ratio of the longest to the shortest stage; all of them are added up."""
     refs = [r for r in PLACED if r[0] == 'R' and r[:2] != 'RV' and int(r[1:]) in range(51, 80)]
@@ -529,7 +529,7 @@ def longest(trim, run):
                                     'length against 25 C': drift}
 
 
-@gate('+1 V changes the time by 1.9 to 2.1 times with the knob at 25, 50 and 75 %')
+@gate('+1 V changes the time by 1.9 to 2.1 times with the slider at 25, 50 and 75 %')
 def cv_law(trim, run):
     jobs = [(k, v) for k in (0.25, 0.5, 0.75) for v in (0, 1)]
     got = run(lambda c: times(knobs={'RISE': c[0], 'FALL': c[0], 'TIME': trim}, sources={'RISE CV': f'DC {c[1]}', 'FALL CV': f'DC {c[1]}'}), jobs)
@@ -636,7 +636,7 @@ def leakage(trim, run):
     return bool(typical and tolerated and limit), {
         'typical 0.2 nA, s': [round(typical['rise'], 2), round(typical['fall'], 2)], 'shift of the held level, mV': round(1e3 * held, 2),
         'leakage that the longest setting tolerates, nA': max(tolerated, default=0),
-        'data sheet limit 100 nA: right-most knob that completes': f'{limit[0]:.0%}, {limit[1]:.1f} s without leakage' if limit else 'none'}
+        'data sheet limit 100 nA: highest slider position that completes': f'{limit[0]:.0%}, {limit[1]:.1f} s without leakage' if limit else 'none'}
 
 
 @gate('EOC between 2 and 5 ms over tolerances')
@@ -776,7 +776,7 @@ def other_pair(trim, run):
     return True, {'TIME': round(own, 3), 'left, ms': ms(left), 'middle, ms': ms(middle), 'right, s': round(right, 2)}
 
 
-@gate('converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the knob at 25 C; its range, drift and the times at the CV limits are reported')
+@gate('converter: 58 to 61 mV for ten times the current between a quarter and three quarters of the slider at 25 C; its range, drift and the times at the CV limits are reported')
 def converter(trim, run):
     def current(item):
         knob, cv, celsius = item
