@@ -46,40 +46,36 @@ def draw_board():
 
 # Names of the panel parts and the TIME trimmer, each beside or behind its part: (text, x, y, angle)
 LABELS = [
-    ('SIG', 7.68, 55.95, 0),
-    ('RISE CV', 4.92, 72, 0),
-    ('FALL CV', 26.85, 70.18, 90),
-    ('EOC', 5.08, 84.3, 0),
-    ('STG', 22.38, 83.7, 0),
-    ('ENV', 7.65, 98.6, 90),
-    ('BIP', 22.25, 98.55, 0),
-    ('RISE', 7.68, 23.55, 0),
-    ('FALL', 20.42, 21.45, 0),
-    ('MODE', 3.75, 40.6, 90),
-    ('SHAPE', 16.2, 34.35, 90),
-    ('STAGE', 26.25, 41.55, 90),
-    ('TRIG', 23.52, 54.45, 0),
-    ('RISE', 7.68, 10.65, 0),
-    ('FALL', 21.92, 10.65, 0),
-    ('TIME', 4.8, 76.5, 90),
-    ('CW +', 3.58, 82.5, 0),
-    ('K', 4.7, 10.9, 0),
-    ('K', 19.3, 12.05, 0),
-    ('tzdm-ar-3u r1', 28.8, 68.45, 90),
+    ('SIG', 6.32, 62.4, 0),
+    ('RISE CV', 4.2, 73.47, 90),
+    ('FALL CV', 23.38, 76.5, 0),
+    ('EOC', 6.72, 89.7, 0),
+    ('STG', 26.1, 89.88, 90),
+    ('ENV', 6.65, 103.35, 0),
+    ('BIP', 23.45, 103.8, 0),
+    ('RISE', 6.6, 32.28, 90),
+    ('FALL', 23.25, 32.28, 90),
+    ('MODE', 16.8, 16.45, 90),
+    ('SHAPE', 16.8, 32.7, 90),
+    ('STAGE', 16.8, 48.9, 90),
+    ('TRIG', 23.1, 62.22, 90),
+    ('TIME', 3, 77.55, 0),
+    ('CW +', 3.12, 84.15, 0),
+    ('tzdm-ar-3u r1', 22.55, 55.65, 0),
 ]
 # Test points are existing pads. A short line leads from the name to its pad: (x, y, angle, line start, line end)
 TEST_POINTS = {
-    'VCC': (24.6, 105.35, 0, (26.42, 105.54), (26.69, 105.54)),
-    'VEE': (12.8, 100.75, 0, (11.12, 100.07), (10.86, 99.90)),
-    '+5V': (26.18, 14.95, 0, (27.37, 15.80), (27.37, 16.07)),
-    'GND': (25.38, 36.2, 0, (24.35, 35.34), (24.35, 35.09)),
-    'GATE': (5.85, 58.68, 90, (6.71, 58.78), (7.12, 58.78)),
-    'UP': (20.15, 67.08, 90, (19.30, 65.97), (19.03, 65.93)),
-    'TOP': (18.65, 28.7, 0, (19.38, 27.85), (19.38, 27.54)),
-    'BOT': (27.65, 30.35, 0, (28.70, 29.50), (28.70, 29.23)),
-    'READY': (25.58, 47.55, 0, (24.62, 48.41), (24.62, 48.66)),
-    'ENV_CORE': (14.22, 20.2, 0, (18.36, 19.58), (18.64, 19.46)),
-    'VB1': (10.5, 75.1, 90, (10.35, 73.55), (10.35, 73.28)),
+    'VCC': (20.75, 102.02, 90, (20.35, 100.20), (19.70, 99.85)),
+    'VEE': (9.25, 70.3, 0, (9.45, 71.16), (9.45, 71.47)),
+    '+5V': (19.98, 16.9, 0, (21.90, 16.65), (22.21, 16.65)),
+    'GND': (6.88, 64.55, 0, (8.46, 65.40), (8.49, 65.72)),
+    'GATE': (13.1, 48.02, 90, (12.24, 48.08), (11.93, 48.08)),
+    'UP': (21.82, 78.1, 0, (20.40, 78.08), (20.09, 78.08)),
+    'TOP': (25.45, 38.1, 0, (26.65, 37.24), (26.65, 36.89)),
+    'BOT': (25.9, 16.8, 0, (24.90, 17.65), (24.90, 17.85)),
+    'READY': (2, 40.52, 90, (2.61, 43.21), (2.74, 43.54)),
+    'ENV_CORE': (2, 91.42, 90, (2.71, 95.51), (2.95, 95.80)),
+    'VB1': (17.85, 76.65, 0, (16.05, 77.21), (15.73, 77.29)),
 }
 
 
@@ -90,17 +86,12 @@ def silk(board):
     for name, (x, y, angle, start, end) in TEST_POINTS.items():
         T.text(board, name, x, y, angle=angle)
         T.line(board, rear, start, end)
-    T.text(board, 'PANEL', 15.0, 12.5)
-    T.text(board, 'TOP', 15.0, 14.0)
-    for wing in (-0.7, 0.7):
-        T.line(board, rear, (15.0, 10.5), (15.0 + wing, 11.4))
-    # The pin 1 ring of the header stands between RED and STRIPE.
     T.text(board, '-12 V RED', 14.9, 109.035)
-    T.text(board, 'STRIPE', 6.9, 109.01)
-    T.text(board, '+12 V', 22.7, 109.01)
-    for ref in L.LAMPS:                                 # the front also needs the lamp polarity, the lamps are soldered by hand
-        x, y, _ = L.LAMPS[ref]
-        T.text(board, 'K', x - 3.35, y, layer=pcbnew.F_SilkS)
+    T.text(board, 'STRIPE', 4.75, 106.85, angle=90)
+    T.text(board, '+12 V', 25.6, 107.0, angle=90)
+    T.text(board, 'PANEL TOP', 14.9, 10.65)
+    for wing in (-0.7, 0.7):
+        T.line(board, rear, (9.5, 10.2), (9.5 + wing, 11.1))
 
 
 def draw_panel():
@@ -108,10 +99,12 @@ def draw_panel():
         raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
-    for ref, (x, y, _) in L.FRONT.items():
-        T.npth(panel, f'B{ref}', x, y, L.BORES[T.spec.placed()[ref]['footprint']], ref)
-    for ref, (x, y) in L.FIX.items():
-        A.slot_on(panel, ref, x, y, L.FIX_L, L.FIX_D)
+    for part in FACE.parts:
+        if part.window:
+            A.window_on(panel, part)
+        else:
+            T.npth(panel, f'B{part.ref}', part.x, part.y, L.BORES[T.spec.placed()[part.ref]['footprint']], part.ref)
+    A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
 

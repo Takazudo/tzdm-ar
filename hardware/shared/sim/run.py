@@ -243,6 +243,8 @@ def deck(control: str, knobs=None, sources=None, mode='AR', curved=False, stage=
         elif ref[:2] == 'RV':
             travel = min(max(knobs[next(k for k, r in KNOBS.items() if r == ref)], 0), 1)
             lines += [f'R{ref}A {one} {two} {size(ref) * max(travel, END):g}', f'R{ref}B {two} {at(ref, "3")} {size(ref) * max(1 - travel, END):g}']
+            if ref in spec.POTS:
+                lines.append(f'D{ref} {at(ref, "L")} {at(ref, "E")} D_LAMP')
         elif ref == 'P1':
             continue
         elif ref == TOGGLE['MODE']:
@@ -270,8 +272,6 @@ def deck(control: str, knobs=None, sources=None, mode='AR', curved=False, stage=
             lines += [f'D{ref}A {one} {at(ref, "3")} D_BAT54', f'D{ref}B {at(ref, "3")} {two} D_BAT54']
         elif kind == 'BAT54A,215':
             lines += [f'D{ref}{pin} {at(ref, "3")} {at(ref, pin)} D_BAT54' for pin in '12' if NETS[ref, pin]]
-        elif ref in spec.LAMPS:
-            lines.append(f'D{ref} {two} {one} D_LAMP')
         elif kind == '2N7002,215':
             lines.append(f'M{ref} {at(ref, "3")} {one} {two} {two} M_2N7002')
         elif kind == 'BCM857BS,115':

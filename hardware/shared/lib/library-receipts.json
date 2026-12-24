@@ -7,10 +7,6 @@
     "sh": {
       "repository": "https://github.com/Takazudo/tzdm-sh",
       "commit": "79781c23db9d405501b81880876ecd2f0b8c37b0"
-    },
-    "mix5": {
-      "repository": "https://github.com/Takazudo/tzdm-mix5",
-      "commit": "aa8e61a5211c5c0986691e627845dd5e6c908db0"
     }
   },
   "files": {
@@ -196,16 +192,12 @@
       "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
-    "tzdm-ar.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": {
-      "sha256": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd",
-      "generated_by": "hardware/shared/gen/model_geometry.py"
-    },
-    "tzdm-ar.3dshapes/PTV09A-4020F.wrl": {
-      "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
-      "generated_by": "hardware/shared/gen/model_geometry.py"
-    },
     "tzdm-ar.3dshapes/SW_CK_PTS645_SMTR92.wrl": {
       "sha256": "f7edc066af701b74ab906bd911bd361f20451224e3f1ad76908af0ca98f809a1",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-ar.3dshapes/Slider_Bourns_PTL30.wrl": {
+      "sha256": "a426c869835b90d2bc2f915229a60e28ba9e1cfe5994e9f49fa83cc1f8c33532",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-ar.3dshapes/Toggle_Dailywell_2MS_T1B1M2.wrl": {
@@ -213,12 +205,11 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-ar.kicad_sym": {
-      "sha256": "062fd2d5198a6b15782ea906896fca05e4ea06524f2651dea522fb3c3a90f991",
+      "sha256": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2",
       "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
         "osc: hardware/shared/lib/tzdm-osc.kicad_sym": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",
-        "sh: hardware/shared/lib/tzdm-sh.kicad_sym": "6db3c3c368a6fa82fadd01c039036bde582f11f003cf29d2203f58e552d12257",
-        "mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4"
+        "sh: hardware/shared/lib/tzdm-sh.kicad_sym": "6db3c3c368a6fa82fadd01c039036bde582f11f003cf29d2203f58e552d12257"
       }
     },
     "tzdm-ar.pretty/C_0603_1608Metric.kicad_mod": {
@@ -254,20 +245,6 @@
       "repository": "osc",
       "from": "hardware/shared/lib/tzdm-osc.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
       "source_sha256": "c1be6dbc50b93a563e72c93702b9e8fa9f8c4e79a4a4127b004f21c2d41262fd",
-      "change": "library name only"
-    },
-    "tzdm-ar.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": {
-      "sha256": "5a12b4ed65b8e9b97907db433c74496359dd0bb331b6cc832f7515022a8d06d1",
-      "repository": "mix5",
-      "from": "hardware/shared/lib/tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod",
-      "source_sha256": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001",
-      "change": "library name only"
-    },
-    "tzdm-ar.pretty/PTV09A-4020F.kicad_mod": {
-      "sha256": "db2bc45d0d2cb204b265feadcc0cd36cf5c668c21ba3a8a79a2e403546712c78",
-      "repository": "osc",
-      "from": "hardware/shared/lib/tzdm-osc.pretty/PTV09A-4020F.kicad_mod",
-      "source_sha256": "50674de18085dba78db9d35450f99fb521e3fe0c113d9f4338761a069675b8f1",
       "change": "library name only"
     },
     "tzdm-ar.pretty/Potentiometer_Bourns_TC33X_Vertical.kicad_mod": {
@@ -325,6 +302,10 @@
       "from": "hardware/shared/lib/tzdm-sh.pretty/SW_CK_PTS645_SMTR92.kicad_mod",
       "source_sha256": "42f2108e976e66b4c59d1d183aa688eefc1dc0b3484b788101396babe419b609",
       "change": "library name only"
+    },
+    "tzdm-ar.pretty/Slider_Bourns_PTL30.kicad_mod": {
+      "sha256": "58e8c2a17af27ac6381054342b5e49b5f24b854655c040f3ae4a4ff57fbb428d",
+      "generated_by": "hardware/shared/gen/library.py"
     },
     "tzdm-ar.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {
       "sha256": "99a5858c7793d5f883b817b0032554b484545af394eb310876597a3def8fe713",

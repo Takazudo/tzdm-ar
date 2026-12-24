@@ -14,12 +14,12 @@ GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
 SOT23, TSSOP14 = 'SOT-23', 'TSSOP-14_4.4x5mm_P0.65mm'
-JACK_FP, POT_FP, TOGGLE_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'Toggle_Dailywell_2MS_T1B1M2'
-BUTTON_FP, LAMP_FP = 'SW_CK_PTS645_SMTR92', 'LED_D3.0mm_Everlight_204-10SURD'
+JACK_FP, SLIDER_FP, TOGGLE_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Slider_Bourns_PTL30', 'Toggle_Dailywell_2MS_T1B1M2'
+BUTTON_FP = 'SW_CK_PTS645_SMTR92'
 TRIM_FP, POWER_FP = 'Potentiometer_Bourns_TC33X_Vertical', 'IDC-Header_2x05_XUNPU_Vertical'
 
 # Parts that stand on the front of the board. Everything else stands on the rear.
-FRONT_FP = {JACK_FP, POT_FP, TOGGLE_FP, BUTTON_FP, LAMP_FP}
+FRONT_FP = {JACK_FP, SLIDER_FP, TOGGLE_FP, BUTTON_FP}
 THROUGH_FP = (FRONT_FP - {BUTTON_FP}) | {POWER_FP}
 
 
@@ -30,11 +30,10 @@ def _r(value, mpn, lcsc, fp=R0603):
 # kind: (symbol, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
-    'pot': ('PTV09A', '10k linear', POT_FP, 'PTV09A-4025F-B103', 'Bourns', 'C7262626'),
+    'slider': ('PTL30', '10k linear, red lamp', SLIDER_FP, 'PTL30-10R0-103B2', 'Bourns', 'C17590043'),
     'toggle2': ('Toggle_SPDT', 'ON-ON', TOGGLE_FP, '2MS1T1B1M2QES-5', 'Dailywell', 'C908280'),
     'toggle3': ('Toggle_SPDT', 'ON-OFF-ON', TOGGLE_FP, '2MS3T1B1M2QES', 'Dailywell', ''),
     'button': ('PTS645_SMT', 'PTS645SM13SMTR92', BUTTON_FP, 'PTS645SM13SMTR92 LFS', 'C&K', 'C285488'),
-    'lamp': ('LED', 'red 3 mm', LAMP_FP, '204-10SURD/S530-A3', 'Everlight', 'C99772'),
     'power': ('Conn_02x05_Odd_Even', 'IDC2.54-01-05PZS', POWER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
     'ota': ('LM13700', 'LM13700MX/NOPB', 'SOIC-16_3.9x9.9mm_P1.27mm', 'LM13700MX/NOPB', 'Texas Instruments', 'C174050'),
     'opamp': ('OPA4197IPWR', 'OPA4197IPWR', TSSOP14, 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),
@@ -81,13 +80,12 @@ LINES = {
 JACKS = {'J1': ('SIG', 'SIG'), 'J2': ('RISE CV', 'RISE_CV'), 'J3': ('FALL CV', 'FALL_CV'), 'J4': ('EOC', 'EOC_J'), 'J5': ('STG', 'STG_J'),
          'J6': ('ENV', 'ENV_J'), 'J7': ('BIP', 'BIP_J')}
 INPUTS = ('J1', 'J2', 'J3')
-# reference: (name, kind, counter-clockwise end, wiper, clockwise end); clockwise is longer
-POTS = {'RV1': ('RISE', 'pot', GND, 'RISE_W', P5V), 'RV2': ('FALL', 'pot', GND, 'FALL_W', P5V)}
+# reference: (name, kind, lower end, wiper, upper end, anode of the lamp in the lever); up is longer
+POTS = {'RV1': ('RISE', 'slider', GND, 'RISE_W', P5V, 'RISE_L'), 'RV2': ('FALL', 'slider', GND, 'FALL_W', P5V, 'FALL_L')}
 # reference: (name, kind, contact 1, common 2, contact 3). Contact 1 is closed with the lever down, contact 3 with the lever up; see layout.py.
 TOGGLES = {'SW1': ('MODE', 'toggle3', 'LOOP', P5V, 'ASR'), 'SW2': ('SHAPE', 'toggle2', GND, 'CRV', 'BIP_CORE'),
            'SW3': ('STAGE', 'toggle2', 'FALL_N', 'STAGE_N', 'RISE_N')}
 BUTTON = {'SW4': 'TRIG'}
-LAMPS = {'D21': 'RISE', 'D22': 'FALL'}
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting); section 5 is the supply pair 4 and 11.
 QUAD = {1: ('1', '2', '3'), 2: ('7', '6', '5'), 3: ('8', '9', '10'), 4: ('14', '13', '12')}
@@ -156,8 +154,9 @@ class _Builder:
                 name, kind, *contacts = TOGGLES[ref]
                 self.add(kind, contacts, name, ref)
             else:
-                name, kind, low, wiper, high = POTS[ref]
-                self.add(kind, {'1': low, '2': wiper, '3': high, '4': GND, '5': GND}, name, ref)
+                name, kind, low, wiper, high, lamp = POTS[ref]
+                # The drawing names L, E and B but not their polarity: L as anode and E as cathode is an open check, B stays free.
+                self.add(kind, {'1': low, '2': wiper, '3': high, 'L': lamp, 'E': GND, 'B': None}, name, ref)
 
     def flags(self, *nets):
         for net in nets:
@@ -353,10 +352,9 @@ def _envelope() -> Sheet:
         b.amp(('U2', section), f'{name}_DRV', f'{name}_DRV', f'{name}_P', f'{name} output amplifier')
         b.add('1k-out', (f'{name}_DRV', f'{name}_J'), f'{name} short protection')
         b.panel('J4' if name == 'EOC' else 'J5')
-    # Lamps: ENV strength, shorted outside their own stage
-    for ref, fet, stage in (('D21', 'Q2', 'RISE'), ('D22', 'Q3', 'FALL')):
+    # Lamps in the sliders: ENV strength, shorted outside their own stage
+    for fet, stage in (('Q2', 'RISE'), ('Q3', 'FALL')):
         b.add('5.6k', ('ENV_CORE', f'{stage}_L'), f'{stage} lamp current')
-        b.add('lamp', (GND, f'{stage}_L'), f'{stage} lamp', ref)
         b.add('fet', (f'{stage}_N', GND, f'{stage}_L'), f'{stage} lamp off outside its stage', fet)
     b.supply('opamp', 'U2', 5, {'4': VCC, '11': VEE})
     b.supply('ota', 'U3', 3, {'11': VCC, '6': VEE})
