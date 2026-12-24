@@ -127,6 +127,7 @@ def export() -> None:
     X.gerbers(PANEL, fab / 'panel-gerber')
     X.bom(PCB, fab / f'{L.VARIANT}-bom.csv')
     X.placement(PCB, fab / f'{L.VARIANT}-placement.csv')
+    X.check_placement(PCB, fab / f'{L.VARIANT}-bom.csv', fab / f'{L.VARIANT}-placement.csv')
     X.assembly_drawing(PCB, drawings / f'{L.VARIANT}-assembly.svg', L.VARIANT,
                        ['Rear parts are seen from the back. The button goes on after the board has been cleaned.', 'Fit the button before the panel, and do not wash it.'])
     X.layer_svg(PCB, drawings / 'board-front-copper.svg', 'F.Cu,Edge.Cuts')

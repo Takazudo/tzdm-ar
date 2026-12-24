@@ -41,6 +41,11 @@
       "FilePolarity": "Positive"
     },
     {
+      "Path": "tzdm-ar-3u-panel-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
       "Path": "tzdm-ar-3u-panel-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
