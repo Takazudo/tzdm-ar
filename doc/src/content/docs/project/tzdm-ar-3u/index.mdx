@@ -10,11 +10,11 @@ Eurorack 3U attack-release envelope. **Physical hold:** nothing is ordered, buil
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 128.50 mm (6HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 30.00 × 128.50 mm (6HP), 1.5 mm black anodised aluminium, white print |
 | Board | 29.7 × 109.8 mm, 4 layers, 1.6 mm |
 | Parts | 143: seven jacks, two sliders with a lamp in the lever, three toggles and a button on the front, everything else on the rear |
 | Rows | Jacks 13.68 mm apart, columns 16.80 mm apart, toggles 15.10 mm apart |
-| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Depth behind the panel | 29.7 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with two sliders, three toggles, the button, seven jacks and the power header](/img/tzdm-ar-3u/layout.svg)
@@ -119,11 +119,11 @@ The panel widths come from [Doepfer's construction details](https://doepfer.de/a
 | Thread in front of the jack nut | 1.4 mm |
 | Thread in front of the toggle nut | 2.0 and 1.6 mm |
 | Toggle thread in its panel hole | 0.285 mm on each side, 0.035 mm left after tolerances |
-| Slider lever in front of the panel | 6.0 mm nominal, 4.7 mm at the worst tolerances |
+| Slider lever in front of the panel | 5.5 mm nominal, 4.2 mm at the worst tolerances |
 | Slider lever in its slot | 0.475 mm on each side, 0.175 mm left after tolerances |
 | Slider body to the pads of a jack | 0.355 mm, 0.005 mm left after tolerances |
 | Finger room: lever to lever, lever to an 8 mm plug | 14.8 mm, 8.3 mm |
-| Pressed button in front of the panel | 1.7 mm, with an assumed travel of 0.3 mm |
+| Pressed button in front of the panel | 1.2 mm, with an assumed travel of 0.3 mm |
 | Between two toggle levers | 7.5 mm, both at 15 degrees |
 | Toggle lever to a slider lever, to an 8 mm plug | 6.1 and 9.0 mm with the toggle at 15 degrees |
 | Ø8 mm plugs | 5.7 mm between plugs, 5.7 mm to the same module next door |
@@ -131,15 +131,15 @@ The panel widths come from [Doepfer's construction details](https://doepfer.de/a
 
 The checks also reject 76 deliberate faults, such as a toggle that is turned around, a cut timing node or a missing ground plane.
 
-## Clean the board before the button goes on
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the rear surface-mount parts.
-2. Fit the header on the rear and solder it from the front.
-3. Clean the board, above all around U3, U2 and C81.
-4. Solder the button to the front. From here on do not wash the board: the button must stay dry.
-5. Put the jacks, toggles and sliders into the front of the board without solder. MODE takes the toggle with three positions, which looks like the other two. A slider fits only one way round: four pins point down, two up.
-6. Fit the panel and tighten the jack nuts, then the toggle nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-7. Press the sliders flat on the board and check that both levers run freely in their slots. Solder all panel parts from the rear with no-clean solder.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1. MODE has the toggle with three positions, which looks like the other two.
+3. The area around U3, U2 and C81 must be free of flux. **Do not wash the board** once the button and the sliders are on it. JLCPCB must know this before an order.
+4. Put a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the thread of each toggle. It fills the 1.4 mm between its body and the panel.
+5. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+6. Tighten the toggle nuts last. Check that both slider levers run freely in their slots.
 
 ## Holds
 

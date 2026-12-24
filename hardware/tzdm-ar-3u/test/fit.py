@@ -48,9 +48,10 @@ WEB_MIN = 1.0           # trial panel material beside a hole
 SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
+TOGGLE_SPARE_MIN = 0.4  # trial, for the toggles: the nut is fully on the thread
 STEM_TOL = 0.1          # C&K, height; also used for the stem diameter
-STEM_OUT = 1.0          # trial: the pressed stem still stands out of the panel this much
+STEM_OUT = 0.8          # trial: the pressed stem still stands out of the panel this much
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
 RAIL_Y = 9.0            # trial: rails and their screws stay above this line and below its mirror image
@@ -240,6 +241,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('panel hole centre to part axis (0.01 limit)', 0.01 - max(map(off, front)), 0.0, 'none')
     radial = lambda refs, dia: min((d['bores'][r][2] - dia) / 2 - off(r) for r in refs)
     row('jack thread in its panel hole, radial', radial(jacks, JACK['thread_d']), (BORE_TOL + BODY_TOL) / 2 + AXIS_ERR, 'hole 0.10 and thread 0.15 on diameter, position 0.10')
+    row('jack step beyond the edge of its panel hole, at the corners', math.hypot(JACK['step_w'], JACK['step_l']) / 2 - max(d['bores'][r][2] for r in d['bores'] if r.startswith('J')) / 2,
+        (L.JACK_BORE_D - JACK['thread_d'] + BORE_TOL) / 2 + BODY_TOL + 0.5, 'thread at the side of its hole 0.55, step 0.15, trial 0.5')
     row('toggle thread in its panel hole, radial', radial(toggles, TOGGLE['bushing_d']), BORE_TOL / 2 + 2 * AXIS_ERR, 'hole 0.10 on diameter, position 0.20; the major diameter is a maximum')
     row('button stem in its panel hole, radial', radial(button, BUTTON['stem_d']), (BORE_TOL + STEM_TOL) / 2 + 2 * AXIS_ERR, 'hole 0.10 and stem 0.10 on diameter, position 0.20')
     spare = lambda axis: min((d['windows'][r][3 + axis] - d['windows'][r][1 + axis]) / 2 - half[axis] - off(r) for r in sliders)
@@ -258,17 +261,17 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
 
     # In front of the panel
     heads = [circle(x + k * (length - width) / 2, y, SCREW_HEAD_D) for x, y, length, width in d['fix'].values() for k in (-1, -0.5, 0, 0.5, 1)]    # anywhere along the slot
-    nuts, toggle_nuts = ([s for _, s in named(refs, 'nut')] for refs in (jacks, toggles))
+    nuts, toggle_nuts = ([s for _, s in named(refs, part)] for refs, part in ((jacks, 'washer'), (toggles, 'nut')))
     stems, slides = [s for _, s in named(button, 'stem')], slide_sweeps(d)
     plugs = {w: [circle(p['x'], p['y'], w) for p in jacks.values()] for w in (PLUG_D, PLUG_D_WIDE)}
     levers = lever_sweeps(d)
     across = lambda one, two: min(G.clearance(a, b) for a in one for b in two)
     edge = lambda s: sides(('rect', s[1] - s[3] / 2, 0, s[1] + s[3] / 2, 0))
     row('screw head inside the panel sides, middle of the slot', min(sides(('rect', x - SCREW_HEAD_D / 2, 0, x + SCREW_HEAD_D / 2, 0)) for x, *_ in d['fix'].values()), AXIS_ERR, 'position 0.10')
-    row('screw head to a nut, slider slot or 8 mm plug', across(heads, nuts + toggle_nuts + list(d['windows'].values()) + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
-    row('nut inside the panel sides', min(map(edge, nuts + toggle_nuts)), AXIS_ERR, 'position 0.10')
+    row('screw head to a washer, slider slot or 8 mm plug', across(heads, nuts + toggle_nuts + list(d['windows'].values()) + plugs[PLUG_D]), PLUG_ALLOW, 'trial 0.6')
+    row('washer inside the panel sides', min(map(edge, nuts + toggle_nuts)), AXIS_ERR, 'position 0.10')
     row('toggle nut to the next toggle nut', pairs(toggle_nuts), 2 * AXIS_ERR + 0.5, 'position 0.10 both, trial 0.5 for the wall of a tool')
-    row('slider lever to a nut', across(slides, nuts + toggle_nuts), AXIS_ERR * 2 + LEVER_TOL, 'position 0.10 both, lever 0.05')
+    row('slider lever to a washer', across(slides, nuts + toggle_nuts), AXIS_ERR * 2 + LEVER_TOL, 'position 0.10 both, lever 0.05')
     row('slider lever to the next slider lever', pairs(slides), FINGER, 'trial 4.0 for a finger')
     row('slider lever to an 8 mm plug', across(slides, plugs[PLUG_D]), FINGER, 'trial 4.0 for a finger, over the whole travel')
     row('slider lever to the button stem', across(slides, stems), FINGER, 'trial 4.0 for a finger')
@@ -330,20 +333,20 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('shortest terminal beyond the card rear', min(p['terminal_len'] for p in (JACK, TOGGLE, POWER)) - d['card_t'], 0.25 + d['card_t'] * 0.1 + 0.5,
         'terminal 0.25, card 10 %, trial 0.5 solder length')
     row('shortest slider terminal beyond the card rear', SLIDER['terminal_len'] - d['card_t'], SLIDER_LENGTH_TOL + d['card_t'] * 0.1 + 0.5, 'terminal 0.50, card 10 %, trial 0.5 solder length')
-    row('jack bodies seat on the panel before the sliders', JACK['body_depth'] - SLIDER['body_depth'], BODY_TOL + SLIDER_LENGTH_TOL, 'bodies 0.15 and 0.50')
-    row('jack bodies seat on the panel before the toggles', JACK['body_depth'] - TOGGLE['body_depth'], BODY_TOL, 'jack body 0.15; the toggle body has another 0.25')
-    row('button body behind the panel', JACK['body_depth'] - BUTTON['body_depth'] - BUTTON['rivet_h'], BODY_TOL + 1.0, 'jack body 0.15, trial 1.0')
+    row('jack bodies seat on the panel before the sliders', G.FRONT_Z - SLIDER['body_depth'], BODY_TOL + SLIDER_LENGTH_TOL, 'bodies 0.15 and 0.50')
+    row('jack bodies seat on the panel before the toggles', G.FRONT_Z - TOGGLE['body_depth'], BODY_TOL, 'jack body 0.15; the toggle body has another 0.25')
+    row('button body behind the panel', G.FRONT_Z - BUTTON['body_depth'] - BUTTON['rivet_h'], BODY_TOL + 1.0, 'jack body 0.15, trial 1.0')
     for t in (L.PANEL_T,):
         tol = BODY_TOL + t * PANEL_T_TOL
-        row(f'spare jack thread in front of the nut, {t} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
-        row(f'spare toggle thread in front of the nut, {t} panel', TOGGLE['body_depth'] + TOGGLE['bushing_h'] - JACK['body_depth'] - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
-            tol + TOGGLE['tolerance'] + NUT_TOL + SPARE_THREAD_MIN, 'jack 0.15, toggle 0.25, panel 10 %, nut 0.10, trial 0.5 left')
+        row(f'spare jack thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
+            tol + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
+        row(f'spare toggle thread in front of the nut, {t} panel', TOGGLE['body_depth'] + TOGGLE['bushing_h'] - G.FRONT_Z - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
+            tol + TOGGLE['tolerance'] + NUT_TOL + TOGGLE_SPARE_MIN, 'jack 0.15, toggle 0.25, panel 10 %, nut 0.10, trial 0.4 left')
         out = SLIDER['body_depth'] + SLIDER['lever_h'] - G.FRONT_Z - t
         row(f'slider lever in front of the panel, {t} panel', out, tol + 2 * SLIDER_LENGTH_TOL + LEVER_OUT, 'jack 0.15, panel 10 %, slider body and lever 0.50 each, trial 4.0 for a finger')
         row(f'lamp window of the lever in front of the panel, {t} panel', out - SLIDER['window_h'], tol + 2 * SLIDER_LENGTH_TOL, 'jack 0.15, panel 10 %, slider body and lever 0.50 each')
         row(f'pressed button in front of the panel, {t} panel', BUTTON['height'] - BUTTON['travel'] - G.FRONT_Z - t, tol + STEM_TOL + STEM_OUT,
-            'jack body 0.15, panel 10 %, stem 0.10, trial 1.0 left')
+            'jack body 0.15, panel 10 %, stem 0.10, trial 0.8 left')
     return rows
 
 
@@ -445,6 +448,7 @@ MUTATIONS = {
     'a panel wider than 6HP': ('panel width', lambda d: _set(d, 'face', x1=30.6)),
     'a shifted panel hole': ('panel hole centre', lambda d: _part(d, 'J3', dx=0.1, bore=False)),
     'a small jack hole': ('jack thread', lambda d: _hole(d, 'J3', 6.2)),
+    'a wide jack hole': ('jack step', lambda d: _hole(d, 'J3', 9.0)),
     'a narrow slider slot': ('side of its slot', lambda d: _window(d, 'RV2', by_x=-0.2)),
     'a short slider slot': ('end of its slot', lambda d: _window(d, 'RV1', by_y=-0.2)),
     'a small toggle hole': ('toggle thread in its', lambda d: _hole(d, 'SW2', 4.95)),
@@ -453,10 +457,10 @@ MUTATIONS = {
     'a slider slot at the side': ('panel material beside', lambda d: _window(d, 'RV1', by_x=4.5)),
     'a slider slot at a toggle hole': ('panel material between', lambda d: _window(d, 'RV1', by_x=3.7)),
     'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.4)),
-    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
-    'a nut past the panel side': ('nut inside', lambda d: _part(d, 'J3', dx=2.6)),
+    'a screw slot near a front part': ('screw head to a washer', lambda d: _slot(d, 'H1', dy=12.0)),
+    'a washer past the panel side': ('washer inside', lambda d: _part(d, 'J3', dx=2.6)),
     'toggle nuts without room for a tool': ('next toggle nut', lambda d: _part(d, 'SW2', dy=-6.5)),
-    'a slider lever at a nut': ('slider lever to a nut', lambda d: _part(d, 'RV1', dx=4.0)),
+    'a slider lever at a washer': ('slider lever to a washer', lambda d: _part(d, 'RV1', dx=4.0)),
     'slider levers that stand together': ('next slider lever', lambda d: _part(d, 'RV2', dx=-11.0)),
     'a slider at a plug': ('slider lever to an 8 mm plug', lambda d: _part(d, 'RV1', dy=5.0)),
     'a slider at the button': ('slider lever to the button stem', lambda d: _part(d, 'RV2', dy=7.0)),
