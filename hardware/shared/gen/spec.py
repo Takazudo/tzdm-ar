@@ -81,7 +81,7 @@ JACKS = {'J1': ('SIG', 'SIG'), 'J2': ('RISE CV', 'RISE_CV'), 'J3': ('FALL CV', '
          'J6': ('ENV', 'ENV_J'), 'J7': ('BIP', 'BIP_J')}
 INPUTS = ('J1', 'J2', 'J3')
 # reference: (name, kind, lower end, wiper, upper end, anode of the lamp in the lever); up is longer
-POTS = {'RV1': ('RISE', 'slider', GND, 'RISE_W', P5V, 'RISE_L'), 'RV2': ('FALL', 'slider', GND, 'FALL_W', P5V, 'FALL_L')}
+POTS = {'RV1': ('RISE', 'slider', GND, 'RISE_W', P5V, 'RISE_B'), 'RV2': ('FALL', 'slider', GND, 'FALL_W', P5V, 'FALL_B')}
 # reference: (name, kind, contact 1, common 2, contact 3). Contact 1 is closed with the lever down, contact 3 with the lever up; see layout.py.
 TOGGLES = {'SW1': ('MODE', 'toggle3', 'LOOP', P5V, 'ASR'), 'SW2': ('SHAPE', 'toggle2', GND, 'CRV', 'BIP_CORE'),
            'SW3': ('STAGE', 'toggle2', 'FALL_N', 'STAGE_N', 'RISE_N')}
@@ -155,8 +155,8 @@ class _Builder:
                 self.add(kind, contacts, name, ref)
             else:
                 name, kind, low, wiper, high, lamp = POTS[ref]
-                # The drawing names L, E and B but not their polarity: L as anode and E as cathode is an open check, B stays free.
-                self.add(kind, {'1': low, '2': wiper, '3': high, 'L': lamp, 'E': GND, 'B': None}, name, ref)
+                # Bourns PTL data sheet, page 4, Circuit: B is plus, E is minus, L is a dummy terminal.
+                self.add(kind, {'1': low, '2': wiper, '3': high, 'L': None, 'E': GND, 'B': lamp}, name, ref)
 
     def flags(self, *nets):
         for net in nets:
@@ -354,8 +354,8 @@ def _envelope() -> Sheet:
         b.panel('J4' if name == 'EOC' else 'J5')
     # Lamps in the sliders: ENV strength, shorted outside their own stage
     for fet, stage in (('Q2', 'RISE'), ('Q3', 'FALL')):
-        b.add('5.6k', ('ENV_CORE', f'{stage}_L'), f'{stage} lamp current')
-        b.add('fet', (f'{stage}_N', GND, f'{stage}_L'), f'{stage} lamp off outside its stage', fet)
+        b.add('5.6k', ('ENV_CORE', f'{stage}_B'), f'{stage} lamp current')
+        b.add('fet', (f'{stage}_N', GND, f'{stage}_B'), f'{stage} lamp off outside its stage', fet)
     b.supply('opamp', 'U2', 5, {'4': VCC, '11': VEE})
     b.supply('ota', 'U3', 3, {'11': VCC, '6': VEE})
     return b.sheet('envelope', 'Speed-limited follower, comparators, outputs and lamps')

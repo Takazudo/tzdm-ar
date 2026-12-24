@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "central": "https://github.com/Takazudo/tzdm-central",
-  "commit": "50d93df50b3607dd2f01ea3782a6ed8952f4a2f6",
+  "commit": "4453426ef4bc17f9bb61516dcf8369328548998b",
   "parts": [
     {
       "manufacturer": "Bourns",
@@ -25,8 +25,8 @@
           "conditions": "IF = 20 mA. The sheet gives no value at 1 mA, where the modules run the lamp."
         },
         "lamp-pins": {
-          "digest": "04b468a6ce200528",
-          "conditions": "The polarity is an assumption. Measure it on a real part before any board is ordered: a wrong reading keeps the lamps dark."
+          "digest": "83c4a60f9f2d6e7d",
+          "conditions": "The hole drawing names the terminals without a polarity; only the figure Circuit gives it. It holds for the whole PTL series and all lamp colours. The modules first used L as plus by mistake, which would have kept every lamp dark; corrected on 2026-12-25."
         },
         "lcsc-identity": {
           "digest": "ba4b9f4540e8d8b1",
@@ -42,7 +42,7 @@
         },
         "pcb-layout": {
           "digest": "55ecec27eb5f5fca",
-          "conditions": "30 mm travel. The drawing is read as seen from the lever side, because its mark 1 stands on the same side as in the top view."
+          "conditions": "30 mm travel. The drawing is read as seen from the lever side, because the bottom view of the same page shows the end with two terminals mirrored against it."
         },
         "pinout": {
           "digest": "6ba72de665c8486d",
@@ -313,6 +313,50 @@
       "not_copied": [
         "vr-num"
       ]
+    },
+    {
+      "manufacturer": "Nexperia",
+      "mpn": "BCM857BS,115",
+      "record": "rec-bcm857bs-115",
+      "facts": {
+        "base-emitter-curve": {
+          "digest": "bf82e316e262ee78",
+          "conditions": "Read visually at 25 C: 60 mV for ten times the current. The simulation models in the modules are fitted to these points. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "exact-identity": {
+          "digest": "551e1fc4250f0254",
+          "conditions": "Ordering table. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "gain": {
+          "digest": "af227d9aa6d02a57",
+          "conditions": "VCE -5 V, 25 C. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "lcsc-identity": {
+          "digest": "de6230465aa10511",
+          "conditions": ""
+        },
+        "leakage": {
+          "digest": "4837981e109368df",
+          "conditions": "VCB -30 V, 25 C. At a lower collector-base voltage the leakage is smaller. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "limits": {
+          "digest": "610d7622ac0a978d",
+          "conditions": "Tamb 25 C. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "manufacturer": {
+          "digest": "c253f36b50a873dd",
+          "conditions": "The sheet still names NXP; its cover page names Nexperia as the successor. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "matching": {
+          "digest": "43652be28770a86e",
+          "conditions": "VCE -5 V, IC -2 mA, 25 C. 2 mV changes the current ratio of the pair by 8 %. The sheet guarantees the matching at 2 mA only, not at smaller currents. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        },
+        "pinout": {
+          "digest": "7fa48fa63a961295",
+          "conditions": "SOT363. Each collector is on the opposite side of its own emitter and base. LCSC copy of the Nexperia data sheet; not read on a Nexperia host."
+        }
+      },
+      "not_copied": []
     },
     {
       "manufacturer": "Qingpu",
@@ -1765,5 +1809,27 @@
       "not_copied": []
     }
   ],
-  "deviations": []
+  "deviations": [
+    {
+      "part": "Nexperia BCM857BS,115",
+      "fact": "base-emitter-curve",
+      "local": "5e3b746d180ef31a",
+      "central": "b2e3ec3ef106a376",
+      "reason": ""
+    },
+    {
+      "part": "Nexperia BCM857BS,115",
+      "fact": "leakage",
+      "local": "fa32c0a2106e3fcc",
+      "central": "ade8e72510cc6ed0",
+      "reason": ""
+    },
+    {
+      "part": "Nexperia BCM857BS,115",
+      "fact": "matching",
+      "local": "ddcab7122e74a4f9",
+      "central": "ce2ad94824027b33",
+      "reason": ""
+    }
+  ]
 }

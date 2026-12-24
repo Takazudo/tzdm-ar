@@ -205,7 +205,7 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-ar.kicad_sym": {
-      "sha256": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2",
+      "sha256": "50b5c1547fdcce9ab7ec06e7101f585c2054c6d297ca7363de3e6b723b084247",
       "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
         "osc: hardware/shared/lib/tzdm-osc.kicad_sym": "54b14166dc2f4b27cac79dc7a37c57f27c691c01e1b40bde446fda3f0e7d4fb4",

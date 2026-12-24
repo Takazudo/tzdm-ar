@@ -53,7 +53,7 @@ PINS = {
     'pull-down': {'1': 'k', '2': 'k', '3': 'a'},                                                                           # BAT54A: common anode
     'clamp': {'1': 'a', '2': 'k', '3': 'mid'},                                                                             # BAT54S: anode 1, cathode 2, 3 common
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
-    'slider': {'1': 'low', '2': 'wiper', '3': 'high', 'L': 'lamp-a', 'E': 'lamp-k', 'B': 'free'},                          # PTL drawing; the polarity of L and E is a hold
+    'slider': {'1': 'low', '2': 'wiper', '3': 'high', 'L': 'free', 'E': 'lamp-k', 'B': 'lamp-a'},                          # PTL, page 4, Circuit: B (+), E (-), L dummy
     'trim': {'1': 'ccw', '2': 'wiper', '3': 'cw'},                                                                         # TC33X drawing
     **dict.fromkeys(('toggle2', 'toggle3'), {'1': 'down', '2': 'common', '3': 'up'}),                                      # 2MS drawing; lever direction is a hold
     'button': {'1': 'a', '2': 'a', '3': 'b', '4': 'b'},                                                                    # PTS645 drawing: 1-2 and 3-4 are joined
@@ -212,7 +212,7 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
     for ref, (name, *_) in spec.POTS.items():
         pot[name] = {n: t.pin(ref, n) for n in ('low', 'wiper', 'high', 'lamp-a', 'lamp-k')}
         t.need((pot[name]['low'], pot[name]['high']) == (gnd, p5), f'{name} slider: up is not +5 V')
-        t.need(t.loose((ref, 'B')), f'{name} slider: pin B is connected')
+        t.need(t.loose((ref, 'L')), f'{name} slider: the dummy pin L is connected')
     lever = {name: {n: t.pin(ref, n) for n in ('down', 'common', 'up')} for ref, (name, *_) in spec.TOGGLES.items()}
 
     # Gate comparator with SIG and the button, reset comparator
@@ -562,8 +562,9 @@ MUTATIONS = {
     # Outputs and panel
     'exchanged STAGE contacts': (r'STAGE', swap('SW3.1', 'SW3.3')),
     'exchanged SHAPE contacts': (r'SHAPE', swap('SW2.1', 'SW2.3')),
-    'exchanged lamps': (r'lamp', swap('RV1.L', 'RV2.L')),
-    'a reversed lamp': (r'RISE lamp', swap('RV1.L', 'RV1.E')),
+    'exchanged lamps': (r'lamp', swap('RV1.B', 'RV2.B')),
+    'a reversed lamp': (r'RISE lamp', swap('RV1.B', 'RV1.E')),
+    'a lamp on the dummy pin L': (r'dummy pin L', swap('RV1.B', 'RV1.L')),
     'a lamp transistor of the other stage': (r'lamp|RISE_N', swap('Q2.1', 'Q3.1')),
     'a lamp transistor with exchanged drain and source': (r'lamp', swap('Q2.2', 'Q2.3')),
     'exchanged EOC and STG outputs': (r'EOC|STG', swap('R105.1', 'R107.1')),

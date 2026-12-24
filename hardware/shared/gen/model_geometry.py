@@ -102,7 +102,7 @@ MODELS = {
     'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut and washer', 'sleeve tab bend']),
     'slider': ('geom-ptl30-10r0-103b2', 'rec-ptl30-10r0-103b2', 'Bourns', 'PTL30-10R0-103B2', ['src-ptl30-10r0-103b2-ds'],
-               ['which of the pins L and E is the anode, and what B is', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
+               ['lamp lit with plus at B and minus at E', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
     'toggle': ('geom-2ms-t1b1m2', 'rec-toggle-2ms1t1b1m2qes-5', 'Dailywell', '2MS1T1B1M2QES-5 and 2MS3T1B1M2QES', ['src-toggle-2ms3t1b1m2qes-dw2'],
                ['equivalence of the drawn part and both ordered parts', 'lever direction against the closed contact', 'nut and washer']),
     'button': ('geom-pts645sm13smtr92', 'rec-pts645sm13smtr92', 'C&K', 'PTS645SM13SMTR92 LFS', ['src-pts645sm13smtr92-drawing'],
