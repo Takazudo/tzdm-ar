@@ -18,6 +18,7 @@
       "cl10a105kb8nnnc",
       "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
+      "hycw-pj301cm-146b",
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "lm13700mx-nopb",
@@ -61,13 +62,12 @@
       "tmux6112pwr",
       "toggle-2ms1t1b1m2qes-5",
       "toggle-2ms3t1b1m2qes",
-      "ua78l05acdr",
-      "wqp518ma"
+      "ua78l05acdr"
     ]
   },
   "sources": {
-    "available": 176,
-    "selected": 176,
+    "available": 177,
+    "selected": 177,
     "linkable": 176,
     "ids": [
       "src-bat54a-215-ds",
@@ -104,6 +104,10 @@
       "src-cl31a106kbhnnne-jlcpcb",
       "src-cl31a106kbhnnne-project",
       "src-cl31a106kbhnnne-spec",
+      "src-hycw-pj301cm-146b-drawing",
+      "src-hycw-pj301cm-146b-jlcpcb",
+      "src-hycw-pj301cm-146b-primary-unavailable",
+      "src-hycw-pj301cm-146b-project",
       "src-idc2-54-01-05pzs-doepfer-bus",
       "src-idc2-54-01-05pzs-drawing",
       "src-idc2-54-01-05pzs-jlcpcb",
@@ -242,10 +246,7 @@
       "src-toggle-2ms3t1b1m2qes-project",
       "src-ua78l05acdr-ds",
       "src-ua78l05acdr-jlcpcb",
-      "src-ua78l05acdr-project",
-      "src-wqp518ma-drawing",
-      "src-wqp518ma-primary-unavailable",
-      "src-wqp518ma-project"
+      "src-ua78l05acdr-project"
     ]
   },
   "fields": [
@@ -378,187 +379,187 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 176,
+      "emitted": 177,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 176
+      "withheld": 177
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 171,
+      "emitted": 172,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 176
+      "withheld": 177
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 176
+      "withheld": 177
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 176
+      "withheld": 177
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 693,
+      "emitted": 694,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 340,
+      "emitted": 339,
       "withheld": 0
     },
     {
@@ -1046,6 +1047,30 @@
     {
       "sourceId": "src-cl31a106kbhnnne-spec",
       "url": "https://product.samsungsem.com/part/download.do?masterKey=CL31A106KBHNNN&type=specsheet",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/87212fd51f06827f30b6071624af04f9.pdf?productCode=C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-project",
+      "url": "https://github.com/Takazudo/tzdm-ar/blob/6e2f0aa5df3fb7d80df11b0e007671ca41e11475/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },
@@ -1882,34 +1907,16 @@
       "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-drawing",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-primary-unavailable",
-      "url": "",
-      "decision": "DENY",
-      "reason": "CONTAINS_WHITESPACE_OR_CONTROL"
-    },
-    {
-      "sourceId": "src-wqp518ma-project",
-      "url": "https://github.com/Takazudo/tzdm-ar/blob/6de85b23d89a0cd65f2b4bb22f2dbd027e952572/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
     }
   ],
   "counts": {
     "generatedPages": 59,
-    "publishedCoverageDomains": 340,
-    "publishedFacts": 693,
+    "publishedCoverageDomains": 339,
+    "publishedFacts": 694,
     "publishedIntegrationRules": 0,
     "publishedInteractions": 21,
     "publishedPinMaps": 55,
     "publishedRecords": 55,
-    "publishedSources": 176
+    "publishedSources": 177
   }
 }
