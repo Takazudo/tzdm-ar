@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "024eddd79eb205cdaa112b2eba680d22e72669d08590db1de24adc26c4cbf326",
+ "circuit_sha256": "db8e08aea2b86c043e2fd3bc53de7dc65327e09be4e32ee0aa068bb3022ef765",
  "stray_pF": {
   "/envelope/BIP_J": 2.64,
   "/envelope/BIP_P": 3.21,
@@ -15,7 +15,7 @@
   "/envelope/EOC_J": 1.49,
   "/envelope/EOC_P": 13.48,
   "/envelope/STG_DRV": 3.94,
-  "/envelope/STG_J": 1.24,
+  "/envelope/STG_J": 1.35,
   "/envelope/STG_P": 9.62,
   "/envelope/TARGET": 4.49,
   "/envelope/TOP_REF": 2.1,

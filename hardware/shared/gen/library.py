@@ -26,14 +26,16 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'osc': ('https://github.com/Takazudo/tzdm-osc', '87f8784da3b4b57fe1f4a2c9a7a963c74fe0aa1e'),
-           'sh': ('https://github.com/Takazudo/tzdm-sh', '79781c23db9d405501b81880876ecd2f0b8c37b0')}
+           'sh': ('https://github.com/Takazudo/tzdm-sh', '79781c23db9d405501b81880876ecd2f0b8c37b0'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843')}
 FOLDER = 'hardware/shared/lib'
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-COPIED = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'TC33X', 'PWR_FLAG', 'Toggle_SPDT',
+COPIED = {'PJ301CM': 'central',
+          **dict.fromkeys(('OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'TC33X', 'PWR_FLAG', 'Toggle_SPDT',
                            'LM393BIPWR', 'TMUX6112PWR', 'BAT54S'), 'osc'),
           **dict.fromkeys(('UA78L05ACDR', 'CD74HC221', 'PTS645_SMT'), 'sh')}
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
-FROM = {spec.BUTTON_FP: 'sh'}         # every other footprint comes from osc, except the ones drawn here
+FROM = {spec.BUTTON_FP: 'sh', spec.JACK_FP: 'central'}         # every other footprint comes from osc, except the ones drawn here
 MESHES = [fp for fp in FOOTPRINTS if fp not in model_geometry.KIND and fp != spec.TRIM_FP]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_SOT-363_SC-70-6', 'IC_TSSOP-14_4.4x5.0', 'IC_TSSOP-16_4.4x5.0')
 
@@ -140,17 +142,25 @@ def shape_file(fp: str) -> str:
     return f'{spec.LIB}.3dshapes/{fp}.wrl'
 
 
+def footprint_path(repo: str, fp: str) -> str:
+    return f'catalog/footprints/{fp}.kicad_mod' if repo == 'central' else f'{FOLDER}/tzdm-{repo}.pretty/{fp}.kicad_mod'
+
+
+def symbol_library(repo: str) -> str:
+    return 'catalog/symbols/PJ301CM.kicad_sym' if repo == 'central' else f'{FOLDER}/tzdm-{repo}.kicad_sym'
+
+
 def build(paths: dict[str, Path]) -> dict[str, bytes]:
-    def show(repo, name):
-        return subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{FOLDER}/{name}'], check=True, capture_output=True).stdout
+    def show(repo, path):
+        return subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{path}'], check=True, capture_output=True).stdout
     there = lambda name, repo='osc': name.replace(spec.LIB, f'tzdm-{repo}')
-    texts = {r: show(r, f'tzdm-{r}.kicad_sym').decode() for r in SOURCES}
+    texts = {r: show(r, symbol_library(r)).decode() for r in SOURCES}
     symbols = [block(texts[r], f'(symbol "{name}"').replace(f'tzdm-{r}', spec.LIB) for name, r in COPIED.items()] + own_symbols()
     out = {SYM: ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_ar_library")\n  (generator_version "10.0")\n  '
                  + '\n  '.join(symbols) + '\n)\n').encode()}
     origin = {SYM: {'from': 'symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py',
-                    'source_sha256': {f'{r}: {FOLDER}/tzdm-{r}.kicad_sym': sha(t.encode()) for r, t in texts.items()}}}
-    receipts = {r: json.loads(show(r, RECEIPT))['files'] for r in SOURCES}
+                    'source_sha256': {f'{r}: {symbol_library(r)}': sha(t.encode()) for r, t in texts.items()}}}
+    receipts = {r: json.loads(show(r, f'{FOLDER}/{RECEIPT}'))['files'] for r in SOURCES if r != 'central'} | {'central': {}}
     own = own_footprints()
     for fp, text in own.items():
         out[f'{spec.LIB}.pretty/{fp}.kicad_mod'] = text.encode()
@@ -158,10 +168,11 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     for name in [*(f'{spec.LIB}.pretty/{fp}.kicad_mod' for fp in FOOTPRINTS if fp not in own), *(shape_file(w) for w in WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
         repo = FROM.get(Path(name).stem, 'osc')
         source = there(name, repo)
-        raw = show(repo, source)
+        path = footprint_path(repo, spec.JACK_FP) if repo == 'central' else f'{FOLDER}/{source}'
+        raw = show(repo, path)
         out[name] = raw.replace(f'tzdm-{repo}'.encode(), spec.LIB.encode()) if name.endswith('.kicad_mod') else raw
-        origin[name] = {'repository': repo, 'from': f'{FOLDER}/{source}', 'source_sha256': sha(raw), 'change': 'none' if raw == out[name] else 'library name only',
-                        **{k: receipts[repo][source][k] for k in ('fidelity', 'licence', 'step', 'step_sha256') if k in receipts[repo][source]}}
+        origin[name] = {'repository': repo, 'from': path, 'source_sha256': sha(raw), 'change': 'none' if raw == out[name] else 'library name only',
+                        **{k: receipts[repo][source][k] for k in ('fidelity', 'licence', 'step', 'step_sha256') if k in receipts[repo].get(source, {})}}
     for fp in model_geometry.KIND:
         out[shape_file(fp)] = model_geometry.wrl(fp).encode()
         origin[shape_file(fp)] = {'generated_by': 'hardware/shared/gen/model_geometry.py'}
@@ -198,7 +209,7 @@ def main() -> int:
             if fp in own_footprints():
                 path.write_text(own_footprints()[fp])
                 continue
-            path.write_bytes(subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{FOLDER}/tzdm-{repo}.pretty/{fp}.kicad_mod'],
+            path.write_bytes(subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{footprint_path(repo, fp)}'],
                                             check=True, capture_output=True).stdout.replace(f'tzdm-{repo}'.encode(), spec.LIB.encode()))
     files = build(paths) if paths else {}
     if a.check:

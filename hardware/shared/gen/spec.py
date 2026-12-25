@@ -14,7 +14,7 @@ GND, VCC, VEE, P5V = 'GND', 'VCC', 'VEE', '+5V'
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
 SOT23, TSSOP14 = 'SOT-23', 'TSSOP-14_4.4x5mm_P0.65mm'
-JACK_FP, SLIDER_FP, TOGGLE_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'Slider_Bourns_PTL30', 'Toggle_Dailywell_2MS_T1B1M2'
+JACK_FP, SLIDER_FP, TOGGLE_FP = 'Jack_3.5mm_HOAUC_PJ301CM', 'Slider_Bourns_PTL30', 'Toggle_Dailywell_2MS_T1B1M2'
 BUTTON_FP = 'SW_CK_PTS645_SMTR92'
 TRIM_FP, POWER_FP = 'Potentiometer_Bourns_TC33X_Vertical', 'IDC-Header_2x05_XUNPU_Vertical'
 
@@ -29,7 +29,7 @@ def _r(value, mpn, lcsc, fp=R0603):
 
 # kind: (symbol, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
-    'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'slider': ('PTL30', '10k linear, red lamp', SLIDER_FP, 'PTL30-10R0-103B2', 'Bourns', 'C17590043'),
     'toggle2': ('Toggle_SPDT', 'ON-ON', TOGGLE_FP, '2MS1T1B1M2QES-5', 'Dailywell', 'C908280'),
     'toggle3': ('Toggle_SPDT', 'ON-OFF-ON', TOGGLE_FP, '2MS3T1B1M2QES', 'Dailywell', ''),
