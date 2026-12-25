@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "eedfe3a1f6b043278d1d9df8c6f05807d5d028c27c5af987e8e3841db882bb1f",
+ "circuit_sha256": "024eddd79eb205cdaa112b2eba680d22e72669d08590db1de24adc26c4cbf326",
  "stray_pF": {
   "/envelope/BIP_J": 2.64,
   "/envelope/BIP_P": 3.21,
@@ -72,11 +72,11 @@
   "BIP_CORE": 15.57,
   "BOT": 8.34,
   "EOC": 2.22,
-  "FALL_L": 2.07,
+  "FALL_B": 8.13,
   "FALL_N": 4.82,
   "IABC": 3.79,
   "READY": 11.83,
-  "RISE_L": 3.82,
+  "RISE_B": 10.12,
   "RISE_N": 3.66,
   "STG": 1.45,
   "TOP": 8.51,

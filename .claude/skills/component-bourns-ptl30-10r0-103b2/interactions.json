@@ -10,7 +10,7 @@
         "fact-ptl30-10r0-103b2-lamp-pins",
         "fact-ptl30-10r0-103b2-lamp"
       ],
-      "conditions": "About 1.1 mA at the peak of ENV and nothing below about 1.6 V, if L is the anode. If E is the anode, both lamps stay dark. Measure one real part before the board is ordered, then judge the brightness.",
+      "conditions": "About 1.1 mA at the peak of ENV and nothing below about 1.6 V, with plus at B and minus at E. Light the lamp of one real part before the board is ordered, then judge the brightness.",
       "verdict": "NEEDS BENCH"
     },
     {

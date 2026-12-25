@@ -323,9 +323,9 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     last = lambda p, pin: p['nets'][pin].split('/')[-1]
     row('contact 3 of every toggle at the top', 0.0 if all(up(p) and (last(p, '1'), last(p, '3')) == LEVER[r] for r, p in toggles.items()) else -1.0, 0.0,
         'up is ASR, curved and RISE if the lever points at the closed contact')
-    row('sliders with the 5 V end at the top and the lamp anode at pin L',
-        min(middle(pad(p, '1'))[1] - middle(pad(p, '3'))[1] if last(p, '3') == '+5V' and p['nets']['1'] == p['nets']['E'] == spec.GND and last(p, 'L').endswith('_L') and 'unconnected' in p['nets']['B']
-            else -1.0 for p in sliders.values()), 0.0, 'terminal 1 is on GND, so up is longer; B stays free')
+    row('sliders with the 5 V end at the top and the lamp anode at pin B',
+        min(middle(pad(p, '1'))[1] - middle(pad(p, '3'))[1] if last(p, '3') == '+5V' and p['nets']['1'] == p['nets']['E'] == spec.GND and last(p, 'B').endswith('_B') and 'unconnected' in p['nets']['L']
+            else -1.0 for p in sliders.values()), 0.0, 'terminal 1 is on GND, so up is longer; the dummy pin L stays free')
 
     # Stack
     row('drawn panel thickness', 0.001 - abs(d['panel_t'] - L.PANEL_T), 0.0, 'none')
@@ -496,7 +496,7 @@ MUTATIONS = {
     'a toggle with swapped contacts': ('contact 3 of every toggle', lambda d: _swap(d, 'SW3')),
     'a slider with swapped ends': ('5 V end at the top', lambda d: _swap(d, 'RV2')),
     'a slider turned around': ('5 V end at the top', lambda d: _part(d, 'RV2', rot=180.0)),
-    'a slider lamp turned around': ('5 V end at the top', lambda d: _part(d, 'RV1', nets=dict(d['parts']['RV1']['nets'], L='GND', E='RISE_L'))),
+    'a slider lamp turned around': ('5 V end at the top', lambda d: _part(d, 'RV1', nets=dict(d['parts']['RV1']['nets'], B='GND', E='RISE_B'))),
     'a thick panel': ('drawn panel thickness', lambda d: d.update(panel_t=3.0)),
     'a thick card': ('beyond the card rear', lambda d: d.update(card_t=3.0)),
 }

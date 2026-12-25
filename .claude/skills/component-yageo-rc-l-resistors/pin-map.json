@@ -111,7 +111,7 @@
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R108: RISE_L, R109: FALL_L"
+          "net": "R108: RISE_B, R109: FALL_B"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

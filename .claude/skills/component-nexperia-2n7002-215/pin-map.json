@@ -26,7 +26,7 @@
           "name": "D",
           "footprint_pad": "3",
           "function": "drain",
-          "net": "Q2: RISE_L, Q3: FALL_L"
+          "net": "Q2: RISE_B, Q3: FALL_B"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with a kicad-cli netlist export"

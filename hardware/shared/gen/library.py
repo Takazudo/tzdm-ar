@@ -125,10 +125,10 @@ def own_symbols() -> list[str]:
          _line((0, 1.905), (2.54, 1.905), (2.54, 2.54)), _line((0, -1.905), (2.54, -1.905), (2.54, -2.54)), _line((2.54, -1.905), (2.54, 0), (0, 0)),
          _line((0, 0), (1.27, 0.635), (1.27, -0.635), (0, 0), fill='outline')],
         [('1', 'G', 'passive', -5.08, 0, 0), ('2', 'S', 'passive', 2.54, -5.08, 90), ('3', 'D', 'passive', 2.54, 5.08, 270)])}, names=False)
-    # Bourns PTL data sheet: schematic (1, 2, 3) and Mounting Hole Detail (L, E, B). It prints no polarity for the lamp.
+    # Bourns PTL data sheet: schematic on page 1 (1, 2, 3) and circuit on page 4: B (+), E (-), L is a dummy terminal.
     slider = _symbol('PTL30', 'RV', 'Slide potentiometer, 30 mm, with a lamp in the lever', {1: ([box(5.08, 7.62)], [
         ('3', 'UPPER END', 'passive', -7.62, 5.08, 0), ('2', 'WIPER', 'passive', -7.62, 2.54, 0), ('1', 'LOWER END', 'passive', -7.62, 0, 0),
-        ('L', 'LAMP L', 'passive', 7.62, 5.08, 180), ('E', 'LAMP E', 'passive', 7.62, 0, 180), ('B', 'B', 'passive', 7.62, -5.08, 180)])})
+        ('B', 'LAMP +', 'passive', 7.62, 5.08, 180), ('E', 'LAMP -', 'passive', 7.62, 0, 180), ('L', 'DUMMY', 'passive', 7.62, -5.08, 180)])})
     return [ota, nand, flop, pair, anodes, fet, slider]
 
 
